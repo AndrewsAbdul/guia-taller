@@ -1080,6 +1080,25 @@ details.ixa .ixa-b .care li::before{content:"✕";background:#e24a4a;color:#fff}
 .rp-err{border:1px solid var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent);border-radius:12px;padding:.55rem .8rem;font-size:.85rem}.rp-err b{color:var(--danger)}.rp-err ul{margin:.3rem 0 0;padding-left:1.1rem}
 .rp-ok{display:flex;gap:.5rem;align-items:center;margin:.7rem 0;font-size:.88rem}
 .rp-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.rp-nav button{padding:.75rem;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.rp-nav button:last-child:not(:disabled){background:var(--yellow);color:#14201A;border-color:var(--yellow)}.rp-nav button:disabled{opacity:.4}
+
+.rp-sec{display:flex;gap:.4rem;margin:.5rem 0}.rp-sec button{flex:1;padding:.6rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.rp-sec button[aria-pressed=true]{background:#14385A!important;color:#fff!important;border-color:#14385A!important}
+.rp-add{display:block;text-align:center;margin:.6rem 0;padding:.9rem;border:2px dashed #E0603A;border-radius:16px;color:#E0603A;font-weight:800;cursor:pointer}
+.rp-io{display:flex;gap:.5rem;margin:.8rem 0}.rp-io button,.rp-io label{flex:1;text-align:center;padding:.6rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.fo-w{position:relative;touch-action:manipulation}.fo-w img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.fm{position:absolute;width:1.7rem;height:1.7rem;margin:-.85rem 0 0 -.85rem;border-radius:50%;background:#F2A81D;border:2px solid #fff;color:#14201A;display:grid;place-items:center;font-weight:800;font-size:.8rem;box-shadow:0 2px 6px rgba(0,0,0,.5);touch-action:none;cursor:pointer}.fm.on{background:#E0603A;color:#fff;transform:scale(1.2)}
+.rp-hint{background:color-mix(in srgb,var(--warn) 18%,transparent);border:1px solid var(--warn);border-radius:12px;padding:.5rem .7rem;font-size:.82rem;margin:.3rem 0}
+.rp-ed{display:grid;gap:.5rem;margin-top:.5rem}.rp-ed label{display:grid;gap:.2rem;font-size:.75rem;font-weight:700;color:var(--muted)}.rp-ed input{font:inherit;font-size:.9rem;padding:.6rem .7rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.rp-del{padding:.55rem;border-radius:12px;border:1px solid var(--danger);background:none;color:var(--danger);font:inherit;font-weight:700;cursor:pointer}
+
+.fx-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid #F2A81D;border-radius:12px;padding:.6rem .75rem;margin:.7rem 0}
+.fx-box h4{margin:0 0 .4rem;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.fx-t{font:inherit;font-size:.72rem;text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);background:none;border:0;cursor:pointer;padding:.2rem}
+.fx-st{font-size:.74rem;color:var(--muted);margin-top:.35rem}
+.fx-ec{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.5;color:var(--ink);word-break:break-word}
+.fx-v{background:color-mix(in srgb,var(--navy) 6%,transparent);border-radius:8px;padding:.35rem .5rem;margin-top:.2rem}
+.fx-r{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;font-weight:800;color:var(--navy);margin-top:.25rem;word-break:break-word}
+.fx-sep{border-top:1px dashed var(--line);margin:.6rem 0 .1rem}
+.rp-aviso{margin:1rem 0 .4rem;padding:.6rem .75rem;border-radius:12px;border:1px solid var(--line);border-left:4px solid #F2A81D;background:var(--surface);color:var(--muted);font-size:.8rem;line-height:1.45}.rp-aviso b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1835,7 +1854,8 @@ function svgLine(o){
     if(!isFinite(h.y)) return;
     const y=sy(h.y);
     g+='<line class="'+(h.solid?'ch-solid':'ch-ref')+'" x1="'+L+'" x2="'+(L+pw)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/>';
-    if(h.label) g+='<text class="ch-txt" x="'+(L+pw-3)+'" y="'+(y-3).toFixed(1)+'" text-anchor="end">'+esc(h.label)+'</text>';
+    if(h.label){ const tw=String(h.label).length*5+4, pts=o.points||[]; let left=false; pts.forEach(p=>{ if(!isFinite(p.x)||!isFinite(p.y)) return; const px=sx(p.x), py=sy(p.y); if(px>L+pw-tw-70&&Math.abs(py-y)<18) left=true; });
+      g+='<text class="ch-txt" x="'+(left?L+4:L+pw-3)+'" y="'+(y-3).toFixed(1)+'" text-anchor="'+(left?'start':'end')+'">'+esc(h.label)+'</text>'; }
   });
   (o.series||[]).forEach((s,i)=>{
     const d=s.pts.filter(p=>isFinite(p[0])&&isFinite(p[1])).map((p,k)=>(k?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join(' ');
@@ -1872,9 +1892,11 @@ function svgLine(o){
 }
 
 function svgBars(o){
-  const W=340,H=214,L=46,R=16,T=16,B=44,pw=W-L-R,ph=H-T-B;
+  let W=340,H=214,L=46,R=16,T=16,B=44; const pw=W-L-R; let ph;
   const bars=(o.bars||[]).filter(b=>isFinite(b.value));
   if(!bars.length) return '';
+  const bw0=pw/bars.length, rot=bars.some(b=>{ const lab=String(b.label||''); let m=lab.length; if(lab.length>9){ const sp=lab.indexOf(' ',Math.floor(lab.length/3)); if(sp>0) m=Math.max(sp,lab.length-sp-1); } return m*4.7>bw0*1.0; });
+  if(rot){ H=238; B=66; } ph=H-T-B;
   const vals=bars.map(b=>b.value).concat((o.hlines||[]).map(h=>h.y).filter(isFinite));
   let ymax=Math.max.apply(null,vals); if(!(ymax>0)) ymax=1;
   let yt=niceTicks(0,ymax*1.12,5);
@@ -1894,14 +1916,22 @@ function svgBars(o){
     g+='<text class="ch-lbl" x="'+cx.toFixed(1)+'" y="'+(y-4).toFixed(1)+'" text-anchor="middle">'+fmtSig(b.value,3)+'</text>';
     const lab=String(b.label||''); let l1=lab,l2='';
     if(lab.length>9){ const sp=lab.indexOf(' ',Math.floor(lab.length/3)); if(sp>0){ l1=lab.slice(0,sp); l2=lab.slice(sp+1); } }
-    g+='<text class="ch-txt" x="'+cx.toFixed(1)+'" y="'+(T+ph+13)+'" text-anchor="middle">'+esc(l1)+'</text>';
-    if(l2) g+='<text class="ch-txt" x="'+cx.toFixed(1)+'" y="'+(T+ph+25)+'" text-anchor="middle">'+esc(l2)+'</text>';
+    if(rot) g+='<text class="ch-txt" x="'+(cx+5).toFixed(1)+'" y="'+(T+ph+12)+'" text-anchor="end" transform="rotate(-40 '+(cx+5).toFixed(1)+' '+(T+ph+12)+')">'+esc(lab)+'</text>';
+    else g+='<text class="ch-txt" x="'+cx.toFixed(1)+'" y="'+(T+ph+13)+'" text-anchor="middle">'+esc(l1)+'</text>';
+    if(l2&&!rot) g+='<text class="ch-txt" x="'+cx.toFixed(1)+'" y="'+(T+ph+25)+'" text-anchor="middle">'+esc(l2)+'</text>';
   });
+  const hplaced=[], vlab=bars.map((b,i)=>{ const cx=L+i*bw+bw/2, yy=sy(Math.max(0,b.value)), hw=fmtSig(b.value,3).length*3.8+3; return [cx-hw,yy-15,cx+hw,yy-2]; }), brect=bars.map((b,i)=>{ const bwv=Math.min(bw*0.64,56), xx=L+i*bw+(bw-bwv)/2; return [xx,sy(Math.max(0,b.value)),xx+bwv,T+ph]; });
   (o.hlines||[]).forEach(h=>{
     if(!isFinite(h.y)) return;
     const y=sy(h.y);
     g+='<line class="'+(h.solid?'ch-solid':'ch-ref')+'" x1="'+L+'" x2="'+(L+pw)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/>';
-    if(h.label) g+='<text class="ch-txt" x="'+(L+pw-3)+'" y="'+(y-3).toFixed(1)+'" text-anchor="end">'+esc(h.label)+'</text>';
+    if(h.label){ const tw=String(h.label).length*5+4, c=[[L+pw-3-tw,y-13,L+pw-3,y-2,'end',L+pw-3,y-3],[L+3,y-13,L+3+tw,y-2,'start',L+3,y-3],[L+pw-3-tw,y+2,L+pw-3,y+13,'end',L+pw-3,y+10],[L+3,y+2,L+3+tw,y+13,'start',L+3,y+10]];
+      const hit=(r,q)=>Math.min(r[2],q[2])-Math.max(r[0],q[0])>1&&Math.min(r[3],q[3])-Math.max(r[1],q[1])>2.5; let pick=null;
+      for(const cand of c){ if(cand[3]<=T+ph&&cand[1]>=T-4&&!vlab.some(q=>hit(cand,q))&&!hplaced.some(q=>hit(cand,q))&&!brect.some(q=>hit(cand,q))){ pick=cand; break; } }
+      if(!pick){ for(const dy of [3,16,29]){ for(let xs=L+pw-3-tw; xs>=L+3 && !pick; xs-=8){ const cand=[xs,y-dy-10,xs+tw,y-dy+1,'start',xs,y-dy]; if(cand[1]>=T-4&&!vlab.some(q=>hit(cand,q))&&!hplaced.some(q=>hit(cand,q))&&!brect.some(q=>hit(cand,q))) pick=cand; } if(pick) break; } }
+      if(!pick) for(const cand of c.slice(0,2)){ if(!vlab.some(q=>hit(cand,q))&&!hplaced.some(q=>hit(cand,q))){ pick=cand; break; } }
+      if(!pick) pick=c[0];
+      hplaced.push(pick); g+='<text class="ch-txt" x="'+pick[5]+'" y="'+pick[6].toFixed(1)+'" text-anchor="'+pick[4]+'">'+esc(h.label)+'</text>'; }
   });
   return '<figure class="chart" data-spec="'+esc(JSON.stringify(specBars(o)))+'"><figcaption>'+esc(o.title)+'</figcaption><svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.title)+'">'+g+'</svg></figure>';
 }
@@ -6575,7 +6605,7 @@ function calcsRed(){
        const t=N=>(8+5+2*N)*tc+2*sil+(r>0?r:0);
        const cic=t(n)*(e>0?e:1);
        out.innerHTML=lcd(fmt(tc,3)+' ms por carácter',1)+lcd(fmt(t(n),1)+' ms por lectura')+lcd(fmt(cic,1)+' ms de ciclo ('+fmt(e>0?e:1,0)+' esclavo'+((e>1)?'s':'')+')')+lcd(fmt(1000/cic,1)+' actualizaciones/s',1);
-       const pts=[]; for(let k=1;k<=Math.max(30,n*1.5);k+=3) pts.push([k,t(k)]);
+       const pts=[]; for(let k=1;k<=Math.min(Math.max(30,n*1.5),600);k+=3) pts.push([k,t(k)]);
        setCh('rm_ch',svgLine({title:'Tiempo por lectura (ms) según los registros leídos',series:[{pts:pts}],points:[{x:n,y:t(n),label:fmt(t(n),1)+' ms'}],xmin:0,ymin:0}));
      }
      bind(['rm_b','rm_f','rm_n','rm_e','rm_r'],f); f();
@@ -6803,7 +6833,7 @@ function svgDonut(o){
   const sl=(o.slices||[]).filter(s=>s.value>0), tot=sl.reduce((a,s)=>a+s.value,0);
   let g='';
   if(!(tot>0)){
-    g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#E3E8EE" stroke-width="'+SW+'"/><text class="ch-txt" x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="12">Sin datos</text>';
+    g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#E3E8EE" stroke-width="'+SW+'"/><text class="ch-txt" x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="12">'+(o.center?'':'Sin datos')+'</text>';
   }else{
     g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#EEF1F5" stroke-width="'+SW+'"/>';
     const C=2*Math.PI*R; let off=0, acc=0;
@@ -7663,14 +7693,26 @@ function vMantExp(v){
 
 
 /* ---------------- VERSIÓN DE LA GUÍA ---------------- */
-const APP_VER = '5.5';
-const APP_FECHA = '2026-11-02';
+const APP_VER = '6.1';
+const APP_FECHA = '2026-12-03';
 const fechaCorta = iso => { const p=String(iso).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso; };
 function appVerHTML(){
   return '<footer class="appver"><span>Guía del taller · Versión '+APP_VER+' · Actualizada el '+fechaCorta(APP_FECHA)+'</span><span class="copy">© '+new Date().getFullYear()+' Andrews A. De los Santos Hernández · Guía del taller. Todos los derechos reservados.</span><button type="button" data-go="acerca">Novedades de la versión</button></footer>';
 }
 const rdFoot = () => '<p class="rd-foot">Generado con la Guía del taller · versión '+APP_VER+' · '+fechaCorta(APP_FECHA)+'</p>';
 const CAMBIOS = [
+ {t:'Versión 6.1', lcd:'Historial ordenado',
+  pasos:['Se quitó del historial la lista antigua con otra numeración (de 6.5 a 1.0). Ahora solo aparece la versión actual y las anteriores en orden.']},
+ {t:'Versión 6.0', lcd:'Alcance, fuentes y avisos',
+  pasos:['En esta pantalla hay tres secciones nuevas: Alcance y límites, Fuentes y referencias y Valores que debes confirmar.','Cada guía de Repara termina ahora con un aviso fijo: las ilustraciones son referenciales y los valores son típicos.','El respaldo completo ya incluye también Mis fotos de Repara.']},
+ {t:'Versión 5.9', lcd:'Cómo se calcula, en todas',
+  pasos:['El recuadro «Cómo se calcula» ahora está también en neumática, hidráulica, armónicos y calidad de energía, variadores, redes, válvulas, Pt100, conversiones y códigos de componentes.','Corrección de etiquetas que se montaban unas sobre otras en gráficas y diagramas.']},
+ {t:'Versión 5.8', lcd:'Cómo se calcula',
+  pasos:['Cada calculadora de la lista nueva muestra, debajo del resultado, el recuadro «Cómo se calcula»: la fórmula, tus números metidos en ella y el resultado final.','Se actualiza al cambiar los datos y se puede ocultar con un toque.','En esta versión: Cables y protecciones, Electricidad general, Antenas y CCTV, conversiones, Instrumentación y parte de Motor.']},
+ {t:'Versión 5.7', lcd:'Respaldo con Mis fotos',
+  pasos:['La copia de seguridad (normal y cifrada) ahora incluye las fotos y marcas de «Mis fotos» de Repara.','Al restaurar o restablecer la guía también se recuperan o se limpian esas fotos.']},
+ {t:'Versión 5.6', lcd:'Repara · Mis fotos',
+  pasos:['Mis fotos: sube la foto de tu propia tarjeta, toca para poner números y escribe el nombre y cómo medir cada componente.','Se guarda en el teléfono y funciona sin internet. Puedes exportar e importar tus fotos como copia de seguridad.']},
  {t:'Versión 5.5', lcd:'Nuevo módulo Repara',
   pasos:['Repara: guías de electrónica industrial con la tarjeta ilustrada y componentes numerados.','Tres guías: fuente conmutada 24 V, módulo de entradas digitales de PLC y tarjeta de potencia de variador.','Cada guía tiene Reconocer (toca un componente), Paso a paso con zoom, mediciones y errores típicos, y Síntomas con causas probables.','Se guarda qué pasos ya hiciste. Buscar encuentra guías, componentes y síntomas.']},
  {t:'Versión 5.4', lcd:'Inicio con pendientes y botón Registrar',
@@ -7826,153 +7868,34 @@ const CAMBIOS = [
          'El estilo Moderno es ahora el predeterminado. Quien ya haya elegido otro en Ajustes conserva su elección.',
          'Aviso de derechos de autor en el pie de cada pantalla: © con el año automático, el nombre del autor y «Todos los derechos reservados». A partir de esta entrega la numeración de versiones empieza en 1.1.',
          'Importante: parámetros, códigos de falla y nombres de menús de Siemens y Rockwell son orientativos y cambian según modelo y versión; confirma en el manual del equipo.']},
- {t:'Versión 6.5', lcd:fechaCorta(APP_FECHA), sub:'Deslizar entre pantallas, despliegue corregido, dashboard renovado y 1000 preguntas de capacitación',
-  pasos:['Gestos: desliza hacia la izquierda para pasar a la sección siguiente del módulo y hacia la derecha para volver a la anterior. Deslizar hacia la derecha en la pantalla de inicio (o en la primera sección de un módulo) abre el menú con todo el contenido. No actúa sobre tablas, campos de texto ni controles.',
-         'Al abrir un tema, el título, la descripción y la etiqueta ya no se encimen: la etiqueta pasa a una línea propia y el encabezado deja de quedarse pegado arriba.',
-         'Capacitación: banco de 1000 preguntas en 9 temas. Cada sesión usa 20 preguntas al azar del tema; nuevo examen largo de 50 preguntas al azar y examen mixto de 20. Las preguntas de cálculo se generan con la respuesta calculada.',
-         'Inicio: panel renovado con indicadores de color, resumen de conformidad, tarjeta de «Continuar» destacada, accesos de reportes y compartir, y módulos en cuadrícula uniforme sin huecos.',
-         'Barra inferior: se oculta al bajar y reaparece al subir, etiquetas con más contraste, más delgada, y el último botón ahora es Favoritos (el menú sigue en el botón de arriba y al deslizar a la derecha).',
-         'Barra de herramientas de las láminas alineada.']},
- {t:'Versión 6.4', lcd:fechaCorta(APP_FECHA), sub:'Más láminas, Allen-Bradley y ABB, capacitación ampliada y pedido de resistencias con plano',
-  pasos:['Láminas nuevas en Normas (LOTO, jerarquía de controles, categorías CAT, grados IP, SIL y PL, normas por tema), Patillajes (colores de conductores, sensores, termopares y Pt100, serial), Unidades (presión, potencia, caudal, temperatura, par y prefijos) y Marcas.',
-         'Marcas: nuevas secciones de Allen-Bradley (familias, direccionamiento SLC y MicroLogix, comunicación, diagnóstico) y ABB (familias, parámetros y fallas frecuentes del ACS510 y ACS550). Confirma siempre en el manual de tu modelo.',
-         'Normas: nueva pestaña Fuentes con las normas de referencia por tema, y un aviso de que los valores son orientativos.',
-         'Capacitación: 144 preguntas en 9 temas, examen mixto de 20 preguntas al azar y reporte por técnico para el supervisor, con firma.',
-         'Pedir a fabricar: adjuntar plano o fotos (salen en la hoja de pedido), proveedores frecuentes y plantillas para repetir pedidos.',
-         'Si cambias el idioma a inglés, un aviso indica que el contenido técnico sigue en español.']},
- {t:'Versión 6.3', lcd:fechaCorta(APP_FECHA), sub:'Apariencia: seguridad plegable, botones más grandes e inicio guiado',
-  pasos:['El bloque rojo «Antes de intervenir» ya no ocupa toda la primera pantalla: es una franja que se abre al tocarla y cuenta cuántos puntos revisaste.',
-         'Botones, casillas, estrellas y campos con tamaño mínimo para tocar con comodidad (44 px), también en el diccionario, la ruta de aprendizaje, FAT/SAT, checklist de redes y Ajustes.',
-         'Inicio guiado: mientras no tengas datos aparece «Primeros pasos» (tu nombre, primera prueba, primer cálculo, primer cuestionario). El anillo vacío dice «sin pruebas».',
-         'Títulos largos como «Instrumentación, PLC y HMI» ya no chocan con la estrella; la numeración de los módulos sigue el orden del menú; las pestañas de subsecciones muestran un degradado cuando hay más a la derecha.']},
- {t:'Versión 6.2', lcd:fechaCorta(APP_FECHA), sub:'Pedido de resistencias automático, °F en toda la guía y cierre de sesión a la mano',
-  pasos:['Pedir a fabricar: la potencia ahora se calcula sola. Escribe el diámetro (o el perímetro en las bandas), el ancho y la densidad de potencia en W/cm², más la tensión, y la guía entrega perímetro, superficie, potencia en W y kW, corriente y resistencia, con la fórmula de cada resultado. También puedes escribir la potencia si ya la conoces.',
-         'Teclado: los campos de texto del pedido (quién solicita, proveedor, fecha, destino, medio y tolerancia) ya abren el teclado normal y no solo el numérico.',
-         'Temperatura: al elegir °F o K en Ajustes, los campos de temperatura de las calculadoras y los valores escritos en toda la guía cambian a esa unidad. Los gráficos de temperatura y los conversores siguen en °C.',
-         'Cerrar sesión: botón visible en la barra de arriba y en el menú (cuando hay control de acceso). Además, cada sección abierta tiene su título fijo arriba y un botón Cerrar sección al final.']},
- {t:'Versión 6.1', lcd:fechaCorta(APP_FECHA), sub:'Capacitación y firma en reportes',
-  pasos:['Nuevo módulo Capacitación (en Aprender): 72 preguntas en 9 temas (seguridad y LOTO, multímetro, instrumentación, PLC, motores, redes, neumática e hidráulica, mantenimiento y calidad de energía), con explicación de cada respuesta.',
-         'Resultado con porcentaje, repaso de errores, constancia de autoevaluación para imprimir y tabla Mis resultados guardada en el teléfono.',
-         'Firma en reportes: en Ajustes, Firma, dibuja tu firma (y la del responsable, si quieres). Aparece en los reportes en PDF y en las órdenes de trabajo, con la fecha en que se guardó.']},
- {t:'Versión 6.0', lcd:fechaCorta(APP_FECHA), sub:'Respaldo cifrado y recordatorio semanal',
-  pasos:['Ajustes, Copia de seguridad: nueva copia cifrada con contraseña (AES-256). Sin la contraseña el archivo no se puede abrir.',
-         'Al restaurar, la guía reconoce las copias cifradas y pide la contraseña antes de mostrar el resumen.',
-         'El aviso de copia ahora aparece después de 7 días sin respaldar (antes 14).']},
- {t:'Versión 5.9', lcd:fechaCorta(APP_FECHA), sub:'Fichas de equipos con código QR',
-  pasos:['Mantenimiento, Fichas: foto, datos de placa (marca, modelo, serie, potencia, tensión, corriente, ubicación), repuestos, enlace al manual, notas e historial de órdenes y paradas de cada equipo.',
-         'Cada ficha tiene un código QR y una etiqueta para imprimir y pegar en el equipo. Al escanearlo se abre la ficha en el teléfono que tiene esos datos.',
-         'Los equipos se crean en Activos y paradas; las fichas se incluyen en el respaldo.']},
- {t:'Versión 5.8', lcd:fechaCorta(APP_FECHA), sub:'Inicio moderno',
-  pasos:['Con el Estilo moderno activado, el Inicio cambia de distribución: buscador grande arriba, tarjeta de estado con anillo y cifras en cuadrícula, favoritos con punto luminoso y herramientas en cuadrícula con el primer módulo de cada grupo más grande y numerado.',
-         'El estilo clásico se queda igual.']},
- {t:'Versión 5.7', lcd:fechaCorta(APP_FECHA), sub:'Estilo moderno opcional',
-  pasos:['Nuevo Estilo moderno en Ajustes, Pantalla y lectura: fondo con luces, tarjetas de cristal, botones con degradado ámbar, barra inferior flotante y láminas más suaves.',
-         'Funciona en modo claro y oscuro. Puedes volver al estilo clásico cuando quieras; tus datos no cambian.']},
- {t:'Versión 5.6', lcd:fechaCorta(APP_FECHA), sub:'Láminas en todos los módulos técnicos',
-  pasos:['Nuevas láminas en Multímetro (2), Lógica de PLC (3), Calidad de energía (2), Neumática e hidráulica (3), Mantenimiento (3) y Extrusión (1).',
-         'Ahora hay 37 láminas repartidas en 10 módulos, todas con el mismo estilo y también en el buscador.']},
- {t:'Versión 5.5', lcd:fechaCorta(APP_FECHA), sub:'Buscador con filtros y más láminas',
-  pasos:['Buscador: filtro por módulo y por tipo (guías, láminas y mapas, calculadoras, fallas), palabras resaltadas, búsquedas recientes y resultados parecidos cuando no hay coincidencia exacta.',
-         'Láminas nuevas en Instrumentación y PLC (4–20 mA y escalado, ciclo de scan, HMI ISA-101, alarmas ISA-18.2 y lazo PID), Motores (arranque y variador) y Calefacción (resistencias).']},
- {t:'Versión 5.4', lcd:fechaCorta(APP_FECHA), sub:'Navegación mejorada y lectura',
-  pasos:['Botón Todas las secciones en cada módulo con muchas secciones: abre un índice en tarjetas numeradas.',
-         'El botón Atrás del teléfono regresa a la pantalla anterior (en vez de salir de la guía), recuerda la posición donde estabas y cada módulo abre en la última sección que usaste.',
-         'Favoritos: toca la estrella en el encabezado de cualquier pantalla y aparece en Inicio. Inicio agrupa las herramientas por tema.',
-         'Ajustes, Pantalla y lectura: tamaño de letra A− y A+, y modo campo con botones grandes y más contraste.']},
- {t:'Versión 5.3', lcd:fechaCorta(APP_FECHA), sub:'Logo personalizable y casco de seguridad',
-  pasos:['Nuevo ícono por defecto: casco de seguridad industrial, en el menú, el código QR y como ícono de la pestaña o del acceso directo.',
-         'En Ajustes, sección Logo de la guía: sube tu imagen (JPG o PNG) o elige otro ícono (casco, técnico, engranaje, rayo, red).',
-         'La imagen se ajusta a un círculo y queda guardada en este teléfono.']},
- {t:'Versión 5.2', lcd:fechaCorta(APP_FECHA), sub:'Estilo lámina en toda la guía',
-  pasos:['Todo el entorno adopta el estilo de las láminas: encabezado de módulo con número, títulos de sección en barra azul marino con borde amarillo, paneles, tablas, avisos de seguridad y botones con el mismo diseño.',
-         'Cada pantalla termina con una franja de pie con el módulo, la sección y su número.',
-         'Funciona en modo claro y oscuro y no cambia tus datos ni los cálculos.']},
- {t:'Versión 5.1', lcd:fechaCorta(APP_FECHA), sub:'Láminas visuales de redes industriales',
-  pasos:['Nueva sección Láminas en Red: 15 láminas tipo infografía (intro y topologías, OSI, cableado, Ethernet y switches, IP, serie, Modbus, Profibus, Profinet, 4–20 mA y HART, ciberseguridad, comparativa, diagnóstico, checklist y casos).',
-         'Cada lámina combina dibujos de equipos (PLC, HMI, variador, switch), mapas, tablas y recuadros de IMPORTANTE y tip de estudio, con tus colores y modo oscuro.',
-         'Se pueden buscar, navegar con anterior y siguiente, imprimir o guardar como PDF y copiar como texto.']},
- {t:'Versión 5.0', lcd:fechaCorta(APP_FECHA), sub:'Diagnóstico guiado y C-more paso a paso',
-  pasos:['Diagnóstico guiado: 19 árboles de decisión por síntoma en Red, Motores, PLC y HMI, y Calefacción. Respondes Sí o No y la guía llega a la causa más probable, con las acciones y un resumen para WhatsApp.',
-         'C-more paso a paso (en Instrumentación, PLC y HMI): proyecto, base de tags, fondo maestro como plantilla, navegación, alarmas, objetos de estado, faceplate de motor, bibliotecas de usuario, pruebas y respaldo.',
-         'Generador de faceplate con índice: tags del panel y lógica de ejemplo para un solo faceplate que sirve a muchos motores (MicroLogix/SLC y Logix).']},
- {t:'Versión 4.9', lcd:fechaCorta(APP_FECHA), sub:'Más de 120 mapas visuales de redes industriales',
-  pasos:['Nueva sección Mapas visuales en Red industrial: más de 120 dibujos de topologías, Ethernet y TCP/IP, Modbus, RS-485, Profibus, Profinet, EtherNet/IP, CAN y DeviceNet, HART, IO-Link, AS-i, OPC UA, MQTT, ciberseguridad, cableado y diagnóstico.',
-         'Guía visual de cableado y conexiones: RJ45, M12, DB9, pares, colores y blindajes.',
-         'Tabla comparativa de 14 protocolos industriales con selección de columnas.',
-         'Checklist de diagnóstico de redes por capas con resumen para WhatsApp, y 17 casos prácticos de fallas de comunicación.']},
- {t:'Versión 4.8', lcd:fechaCorta(APP_FECHA), sub:'Automatización: programa PLC, alarmas, pantallas modelo y pruebas',
-  pasos:['Programa PLC: estructura, modos, bloques estándar de motor, válvula, PID y alarma, escalado, secuencias, comunicación PLC–HMI y con variadores, redes, acceso remoto, respaldo y diagnóstico.',
-         'Alarmas (ISA-18.2): ciclo de vida, prioridad por consecuencia y tiempo, racionalización, alarmas molestas, inundaciones, calculadora de carga y matriz de racionalización con exportación.',
-         'Pantallas modelo y escenarios: máquina pequeña, línea de extrusión, bombas, transporte, correcciones antes y después, arranque, paro de emergencia, falla de comunicación y corte de energía.',
-         'Herramientas: escalado de 4-20 mA con detección de lazo roto y generador de lista de variables.',
-         'FAT / SAT: lista de verificación de pruebas de aceptación con resultado y pendientes por WhatsApp.']},
- {t:'Versión 4.7', lcd:fechaCorta(APP_FECHA), sub:'HMI: plantillas, faceplates y guía de estilo',
-  pasos:['Nueva sección Plantillas HMI en Instrumentación, PLC y HMI: mapa de pantallas, plantilla de pantalla, nomenclatura de variables y faceplates de motor, variador, válvula, PID e instrumento.',
-         'Matriz y redacción de alarmas, niveles de acceso, pantalla de mantenimiento, recetas, comisionamiento y entregables.',
-         'Generador de guía de estilo con colores, tamaños de texto según resolución y distancia, pantallas, nombres y accesos; se copia o se envía por WhatsApp.']},
- {t:'Versión 4.6', lcd:fechaCorta(APP_FECHA), sub:'HMI y norma ISA-101 en Instrumentación y PLC',
-  pasos:['Instrumentación y PLC ahora incluye HMI: fundamentos de diseño de interfaces (filosofía, guía de estilo, jerarquía de pantallas, alto desempeño, color, alarmas, faceplates, navegación, seguridad y pruebas).',
-         'Nueva sección ISA-101: estado de la norma (ANSI/ISA-101.01-2015 e IEC 63303:2024), ciclo de vida, factores humanos, interacción, desempeño y cómo auditar una HMI.',
-         'Laboratorio de HMI: comparación de pantalla tradicional y de alto desempeño, contraste de colores, tamaño de texto por distancia y lista de verificación con resultado por WhatsApp.',
-         'Más de 70 términos de HMI en el diccionario y nuevos pasos en la Ruta de aprendizaje.']},
- {t:'Versión 4.5', lcd:fechaCorta(APP_FECHA), sub:'Diccionario técnico ampliado a más de 2 300 términos',
-  pasos:['El diccionario pasa de unos 560 a más de 2 300 términos de mantenimiento industrial, cada uno con su nombre en inglés, definición y ejemplo.',
-         'Nuevas categorías: Mecánica y lubricación, Materiales y soldadura, y Gestión y confiabilidad.',
-         'Cobertura ampliada de electricidad, motores y variadores, PLC y automatización, instrumentación, redes, neumática e hidráulica, seguridad, calefacción y extrusión de plásticos, y calidad de energía.',
-         'Todo sigue funcionando sin internet, con búsqueda, favoritos, tarjetas de estudio y cuestionarios.']},
- {t:'Versión 4.4', lcd:fechaCorta(APP_FECHA), sub:'Nivel avanzado en toda la guía',
-  pasos:['Cada área tiene ahora una sección «Avanzado» con 73 temas de ingeniería: multímetro, instrumentación, motores y variadores, calefacción, extrusión, fluidos, redes, PLC, calidad de energía y mantenimiento.',
-         'Incluye fórmulas, criterios de selección, normas y diagnóstico de nivel profesional (IEEE 43 y 519, IEC 62443, ISO 4406, NAMUR NE43, MCSA, FMEA, Weibull, OEE y más).',
-         'Cada sección avanzada tiene su propio buscador y aparece en la búsqueda general de la guía.',
-         'La ruta de aprendizaje enlaza los temas avanzados en el nivel 3.']},
- {t:'Versión 4.3', lcd:fechaCorta(APP_FECHA), sub:'Pedir resistencias, patillajes, unidades, normas y marcas',
-  pasos:['Calefacción: nueva sección «Pedir a fabricar». Calcula la resistencia (potencia, tensión, corriente, densidad de potencia), muestra el croquis con medidas y genera la hoja de pedido para PDF, WhatsApp o Excel, con historial numerado.',
-         'Patillajes y pinout: sensores de 2, 3 y 4 hilos, M12, 4–20 mA, termopares, Pt100, encoders, motores, contactores, variadores, USB, consola y enchufes.',
-         'Conversión de unidades: unas 29 magnitudes industriales (presión, caudal, par, viscosidad, calor y más), AWG, 4–20 mA, dB y prefijos.',
-         'Normas: NFPA 70E, IEC 60364, IEC 60204-1, IEC 61131, ISO 13849-1, IEC 62061, IEC 61508, IEC 61511, IEC 60079 e ISA-101, con nivel de dificultad.',
-         'Marcas: Schneider Electric, Omron y Emerson (Unidrive) con familias, software, parámetros, comunicaciones y códigos de falla.',
-         'Diccionario ampliado con términos avanzados de seguridad funcional, control, variadores, calefacción y confiabilidad.',
-         'Ruta de aprendizaje: toda la guía ordenada en tres niveles, de básico a avanzado, con avance marcado.']},
- {t:'Versión 4.2', lcd:fechaCorta(APP_FECHA), sub:'Ajustes ampliados: temas, usuarios, idioma y unidades',
-  pasos:['Aspecto claro, oscuro o automático, y 8 temas de color que cambian toda la guía con un toque.',
-         'Control de acceso: un Administrador con PIN y usuarios de solo visita que pueden consultar, calcular y exportar, pero no modifican nada. Incluye cerrar sesión.',
-         'Privacidad explicada, copia de seguridad y restablecer la aplicación (solo con el administrador, con copia previa opcional).',
-         'Unidades: separador decimal, temperatura y presión por defecto, y conversor de prefijos SI.',
-         'Idioma: español o inglés en menús, secciones y ajustes.']},
- {t:'Versión 4.1', lcd:fechaCorta(APP_FECHA), sub:'Empresa opcional, respaldo y códigos de variadores',
-  pasos:['Ya no aparece ningún nombre de empresa fijo. Puedes escribir la empresa o cliente a quien va dirigido el reporte y sale en WhatsApp, PDF, Excel, imágenes, órdenes de trabajo y calendario. Si la dejas vacía, no sale.',
-         'Ajustes y respaldo: copia de seguridad completa con todas las fotos, para compartir por WhatsApp o guardar, y restauración con vista previa.',
-         'Aviso en el inicio cuando hace falta una copia de seguridad.',
-         'Códigos de falla de variadores: ABB ACS510, PowerFlex 4/40/525 y guía por tipo de falla, con los pasos de revisión.',
-         'Las fotos de las pruebas ahora quedan guardadas en el historial de reportes.',
-         'Aviso visible cuando el tablero de mantenimiento muestra datos de ejemplo.']},
- {t:'Versión 4.0', lcd:fechaCorta(APP_FECHA), sub:'Diccionario, PLC, armónicos y tabla maestra',
-  pasos:['Diccionario técnico con 457 términos en español e inglés, con ejemplos, favoritos, tarjetas de estudio y cuestionario.',
-         'PLC y Ladder: diagramas de escalera, temporizadores con diagramas de tiempo, contadores con simulador, ejercicios con solución y fallas.',
-         'Calidad de energía: tabla de armónicos, simulador de onda, normas IEEE 519 y calculadoras de THD, neutro, resonancia y factor K.',
-         'Tabla maestra de instrumentación con convertidor de unidades y decodificador de tags ISA.',
-         'Fundamentos visuales de redes industriales.',
-         'Término del día en el inicio.']},
- {t:'Versión 3.1', lcd:'15/10/2026', sub:'Evidencias, asignación y versión',
-  pasos:['Fotos de evidencia del equipo en el registro de pruebas, en las órdenes de trabajo y en las solicitudes. Se pueden agregar varias, tomarlas con la cámara o elegirlas de la galería.',
-         'Las fotos salen en los PDF de las órdenes y del registro, y se pueden compartir por WhatsApp.',
-         'Asignar órdenes a los técnicos de campo: lista de técnicos con su WhatsApp, mensaje de asignación, hoja de orden de trabajo en PDF, Excel y calendario.',
-         'La versión y la fecha de actualización aparecen al pie de todas las pantallas.']},
- {t:'Versión 3.0', lcd:'Mantenimiento', sub:'Tablero y gestión',
-  pasos:['Módulo de Mantenimiento: panel con indicadores, órdenes de trabajo, solicitudes, activos y paradas, plan de tareas e indicadores clave (MTBF, MTTR, disponibilidad).',
-         'Vencimientos con aviso al abrir y recordatorios para el calendario del teléfono.',
-         'Exportación de los registros de mantenimiento a WhatsApp, Excel, PDF e imágenes.']},
- {t:'Versión 2.1', lcd:'Red industrial', sub:'Comunicaciones y compartir',
-  pasos:['Menú de Red industrial: protocolos, pinout con diagramas, conceptos, cableado, referencia, fallas y calculadoras.','Código QR para compartir la guía y ícono del técnico para el acceso directo.']},
- {t:'Versión 2.0', lcd:'Rediseño', sub:'Navegación y reportes',
-  pasos:['Inicio con anillo de conformidad, menú lateral, buscador y tema claro u oscuro.','Neumática e hidráulica, motor con variador, componentes electrónicos ampliados.','Centro de exportación de reportes e historial.']},
- {t:'Versión 1.0', lcd:'Base', sub:'Primera versión integrada',
-  pasos:['Guías de multímetro, instrumentación, motores, calefacción y extrusión, con calculadoras.']}
 ];
 function vAcerca(v){
   v.innerHTML=
-   '<section class="qrbox" style="flex-direction:row;gap:.9rem;align-items:center;text-align:left"><div class="ico-prev">'+techSVG(84,true)+'</div><div class="qr-t" style="text-align:left;margin:0"><b>Guía del taller</b><span>Versión '+APP_VER+'</span><span>Actualizada el '+fechaCorta(APP_FECHA)+'</span><span>Creado por: Andrews A. De los Santos Hernández</span></div></section>'+
+   '<section class="qrbox" style="flex-direction:row;gap:.9rem;align-items:center;text-align:left"><div class="ico-prev">'+techSVG(84,true)+'</div><div class="qr-t" style="text-align:left;margin:0"><b>Guía del taller</b><span style="display:block">Versión '+APP_VER+'</span><span style="display:block">Actualizada el '+fechaCorta(APP_FECHA)+'</span><span style="display:block">Creado por: Andrews A. De los Santos Hernández</span></div></section>'+
    '<h2 class="vt">Novedades</h2>'+CAMBIOS.map((c,i)=>itemHTML(c,'mot').replace('<details class="item"','<details class="item"'+(i===0?' open':''))).join('')+
+   '<details class="item"><summary><span class="tt">Alcance y límites<small>Léelo una vez</small></span></summary><div class="body"><ul>'+
+   '<li>La guía es una ayuda de bolsillo para el taller. No sustituye el manual del fabricante, las normas vigentes ni el criterio de un técnico o ingeniero calificado.</li>'+
+   '<li>Las calculadoras usan modelos simplificados y valores típicos. Sirven para estimar y comparar; el dimensionamiento final se confirma con datos de placa, catálogo y norma local.</li>'+
+   '<li>Las guías de Repara usan ilustraciones realistas, no fotos de un equipo en particular: la posición de cada pieza cambia según fabricante y modelo.</li>'+
+   '<li>Antes de intervenir un equipo: bloqueo y etiquetado, verificar ausencia de tensión y esperar la descarga de los capacitores. Los trabajos con energía los hace personal calificado.</li>'+
+   '<li>Funciona sin internet. Lo que registres queda solo en este dispositivo, salvo que hagas un respaldo.</li></ul></div></details>'+
+   '<details class="item"><summary><span class="tt">Fuentes y referencias<small>Dónde confirmar</small></span></summary><div class="body"><ul>'+
+   '<li>Instalaciones eléctricas: NEC (NFPA 70), IEC 60364 y la norma local de tu país; tablas de corriente a plena carga de motores (NEC art. 430).</li>'+
+   '<li>Motores: NEMA MG 1 (desbalance de tensión y reducción de capacidad), IEEE 43 (aislamiento e índice de polarización) y la placa del motor.</li>'+
+   '<li>Calidad de energía: IEEE 519 (límites de distorsión armónica).</li>'+
+   '<li>Instrumentación: ISA 5.1 (identificación), IEC 60751 (Pt100), NAMUR NE43 (niveles de falla 4-20 mA).</li>'+
+   '<li>Grados de protección: IEC 60529 (IP) e IEC 62262 (IK). Zonas explosivas: directivas ATEX e IECEx.</li>'+
+   '<li>Programación y comunicaciones: IEC 61131-3, especificación Modbus de Modbus Organization y manuales de cada fabricante.</li>'+
+   '<li>Confirma siempre la edición vigente de cada norma: los valores cambian entre ediciones.</li></ul></div></details>'+
+   '<details class="item"><summary><span class="tt">Valores que debes confirmar<small>Antes de usarlos en obra</small></span></summary><div class="body"><ul>'+
+   '<li><b>Cables:</b> la ampacidad y la temperatura del conductor dependen de la canalización, el agrupamiento y la norma local; la resistividad se toma a 20 °C.</li>'+
+   '<li><b>Protecciones:</b> la corriente de actuación de 1,45·In, las curvas de disparo y las clases de fusibles son típicas; verifica con la hoja del fabricante.</li>'+
+   '<li><b>Motores:</b> la reducción de capacidad por desbalance, los múltiplos de la corriente de arranque y las clases de aislamiento son de referencia; manda la placa.</li>'+
+   '<li><b>Variadores:</b> el derating por temperatura y altitud, el bus de c.c. y las resistencias de frenado se confirman en el manual del equipo.</li>'+
+   '<li><b>Calefacción:</b> los límites de W/cm², los calores específicos y las resistividades de las aleaciones cambian con el fabricante y la temperatura.</li>'+
+   '<li><b>Fluidos:</b> las reglas de neumática e hidráulica (depósito de 3 a 5 veces el caudal, velocidades recomendadas, Cv sin cavitación) son orientativas.</li>'+
+   '<li><b>Redes:</b> longitudes máximas por velocidad, cargas de unidad y tiempos de Modbus dependen del cable y de los equipos reales.</li>'+
+   '<li><b>Armónicos:</b> los límites de la IEEE 519 y el factor K dependen del punto de acople y del espectro medido.</li></ul></div></details>'+
    '<details class="item"><summary><span class="tt">Dónde se guardan tus datos<small>Importante</small></span></summary><div class="body"><ul>'+
    '<li>Los registros, las órdenes y las fotos se guardan en este teléfono, dentro del navegador.</li>'+
    '<li>La versión en línea y el archivo sin internet guardan por separado: registra en una sola.</li>'+
@@ -16276,11 +16199,14 @@ function ixKind(it){
  if(/plc|cpu|logix|s7|micrologix|slc|scan|ladder|kop|bloque|tag|instrucci|temporiz|contador|entrada|salida/.test(t)) return 'plc';
  return 'gen';
 }
+function ixLbl(cx,name){ const t=String(name); if(t.length<=11) return fgT(cx,52,esc(t),{c:'#fff',w:700,s:9.5}); const m=Math.floor(t.length/2), sp=[t.lastIndexOf(' ',m),t.indexOf(' ',m)].filter(q=>q>0).sort((p,q)=>Math.abs(p-m)-Math.abs(q-m))[0];
+  if(sp>0){ const l1=t.slice(0,sp), l2=t.slice(sp+1), sz=Math.max(l1.length,l2.length)>11?7.6:8.6; return fgT(cx,47,esc(l1),{c:'#fff',w:700,s:sz})+fgT(cx,58,esc(l2),{c:'#fff',w:700,s:sz}); }
+  return fgT(cx,52,esc(t),{c:'#fff',w:700,s:Math.min(8.3,62/(t.length*0.6))}); }
 function ixScene(k,it){
  let N=IX_SC[k].n;
  if(k==='gen'&&it&&(it.pasos||[]).length>=3){const P=it.pasos.map(p=>String(p.p||p)),pick=[0,Math.floor((P.length-1)/3),Math.floor(2*(P.length-1)/3),P.length-1].filter((v,i,a)=>a.indexOf(v)===i),C=['#2a6fd1','#1F5F8F','#d98a14','#2E9B5F'];N=pick.map((j,i)=>[P[j].replace(/[.,;:].*$/,'').split(' ').slice(0,2).join(' ').slice(0,13),C[i],'Paso '+(j+1)+': '+P[j]]);} let s='',w=70,g=22,x0=(350-(N.length*w+(N.length-1)*g))/2;
  N.forEach((n,i)=>{const x=x0+i*(w+g);
-  s+='<g class="ix-nd'+(i===0?' on':'')+'" data-n="'+i+'" data-tip="'+esc(n[0]+'. '+n[2])+'" style="cursor:pointer">'+fgR(x,26,w,44,n[1],'#10233a',8)+fgT(x+w/2,52,esc(n[0]),{c:'#fff',w:700,s:n[0].length>12?8.3:9.5})+'</g>';
+  s+='<g class="ix-nd'+(i===0?' on':'')+'" data-n="'+i+'" data-tip="'+esc(n[0]+'. '+n[2])+'" style="cursor:pointer">'+fgR(x,26,w,44,n[1],'#10233a',8)+ixLbl(x+w/2,n[0])+'</g>';
   if(i<N.length-1) s+=fgW('M'+(x+w)+' 48 H'+(x+w+g),'#2f7ff0')+'<path d="M'+(x+w+g-6)+' 43 L'+(x+w+g)+' 48 L'+(x+w+g-6)+' 53" stroke="#2f7ff0" stroke-width="3" fill="none"/>'+fgF('M'+(x+w)+' 48 H'+(x+w+g),true);
  });
  return fgSvg(96,s+fgT(175,90,'Toca un bloque para ver qué hace',{c:'#4b5d6c',s:9}));
@@ -16803,7 +16729,7 @@ function pidSimbolos(){
    ['Enlace de datos',g=>'<line x1="25" y1="26" x2="85" y2="26" stroke="currentColor" stroke-width="1.6"/><circle cx="40" cy="26" r="2.6" fill="currentColor"/><circle cx="55" cy="26" r="2.6" fill="currentColor"/><circle cx="70" cy="26" r="2.6" fill="currentColor"/>']
   ];
   const cols=3, W=330, ch=66; let g='';
-  cells.forEach((c,i)=>{ const x=(i%cols)*110, y=Math.floor(i/cols)*ch; g+='<g transform="translate('+x+','+y+')">'+c[1]()+'<text x="55" y="'+(ch-6)+'" text-anchor="middle" font-size="8.5" fill="currentColor">'+esc(c[0])+'</text></g>'; });
+  cells.forEach((c,i)=>{ const x=(i%cols)*110, y=Math.floor(i/cols)*ch; let lb=''; if(c[0].length>19){ const m=Math.floor(c[0].length/2), sp=[c[0].lastIndexOf(' ',m),c[0].indexOf(' ',m)].filter(q=>q>0).sort((p,q)=>Math.abs(p-m)-Math.abs(q-m))[0]; const l1=c[0].slice(0,sp), l2=c[0].slice(sp+1); lb='<text x="55" y="'+(ch-15)+'" text-anchor="middle" font-size="8.5" fill="currentColor">'+esc(l1)+'</text><text x="55" y="'+(ch-5)+'" text-anchor="middle" font-size="8.5" fill="currentColor">'+esc(l2)+'</text>'; } else lb='<text x="55" y="'+(ch-6)+'" text-anchor="middle" font-size="8.5" fill="currentColor">'+esc(c[0])+'</text>'; g+='<g transform="translate('+x+','+y+')">'+c[1]()+lb+'</g>'; });
   const H=Math.ceil(cells.length/cols)*ch;
   return '<svg viewBox="0 0 '+W+' '+H+'" class="pin-svg" role="img" aria-label="Símbolos de P&ID" style="color:var(--ink);width:100%;max-width:26rem">'+g+'</svg>';
 }
@@ -16970,7 +16896,7 @@ function vRedFund(v){
 /* ---------------- PLC Y LADDER ---------------- */
 
 /* ---- motor de diagramas de escalera (notación Allen-Bradley) ---- */
-const LD = {RL:20, RR:340, GAP:8, BR:40};
+const LD = {RL:20, RR:340, GAP:8, BR:52};
 const ldE = {
   no:(l,s)=>({k:'no',l:l,s:s}), nc:(l,s)=>({k:'nc',l:l,s:s}),
   ote:(l,s)=>({k:'ote',l:l,s:s}), otl:(l,s)=>({k:'otl',l:l,s:s}), otu:(l,s)=>({k:'otu',l:l,s:s}),
@@ -17780,6 +17706,7 @@ async function restablecerTodo(conCopia){
   clavesTaller().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
   cierraSesionLocal();
   await fotoLimpiaTodas();
+  try{ await repDBabre(); await repFotosVacia(); }catch(e){}
   setTimeout(()=>location.reload(),300);
 }
 
@@ -17991,6 +17918,7 @@ function vAjustes(v){
           Object.keys(o2.ls).forEach(k=>{ if(k.indexOf('taller-')===0&&k!==SES_KEY&&typeof o2.ls[k]==='string'){ try{ localStorage.setItem(k,o2.ls[k]); }catch(x){} } });
           await fotoLimpiaTodas();
           for(const r of (o2.fotos||[])){ if(r&&r.id) await fotoPon(r); }
+          await repFotosRestaura(o2.repFotos);
           box.innerHTML='<div class="verdict ok">'+esc(L('Copia restaurada. Recargando…','Backup restored. Reloading…'))+'</div>';
           setTimeout(()=>{ location.reload(); },700);
         }catch(x){ box.innerHTML='<div class="verdict bad">'+esc(L('No se pudo restaurar completamente la copia.','The backup could not be fully restored.'))+'</div>'; }
@@ -19852,6 +19780,608 @@ let hubFav=[]; try{ const a=JSON.parse(localStorage.getItem(HUB_FAV_KEY)||'[]');
 function hubSaveFav(){ try{ localStorage.setItem(HUB_FAV_KEY,JSON.stringify(hubFav)); }catch(e){} }
 const hubSt={tab:'p',q:'',g:''};
 function hubTabs(){ return [['p',L('Principal','Main')],['m',L('Motor','Motor')],['c',L('Conversión','Conversion')],['r',L('Recursos','Resources')],['t',L('Patillaje','Pinouts')],['f',L('Fórmulas','Formulas')],['s','★ '+L('Favoritos','Favorites')]]; }
+/* ===== v5.8 · «Cómo se calcula»: fórmula con tus datos bajo cada resultado ===== */
+const FXS={};
+let fxOculto=false; try{ fxOculto=localStorage.getItem('taller-fx-hide')==='1'; }catch(e){}
+const fxN=x=>fmtSig(x,4);
+const fxS=id=>{ const e=document.getElementById(id); return e?e.value:''; };
+const fxK=(id,mono)=>fxS(id)==='1'?{n:mono||2,t:String(mono||2)}:{n:Math.sqrt(3),t:'√3'};
+function FX(title,fn){ FXS[title]=fn; }
+function ST(t,f,s,r,chk){ return {t:t,f:f,s:s,r:r,chk:chk||[]}; }
+function fxMount(title,body){
+  const fn=FXS[title]; if(!fn||!body) return;
+  const old=body.querySelector('.hub-fx'); if(old) old.style.display='none';
+  let box=body.querySelector('.fx-box');
+  if(!box){ box=document.createElement('div'); box.className='fx-box'; const ref=old||body.querySelector('.hub-err'); if(ref) ref.parentNode.insertBefore(box,ref); else body.appendChild(box);
+    const upd=()=>setTimeout(()=>fxRender(box,fn,body),0);
+    body.addEventListener('input',upd); body.addEventListener('change',upd);
+    box.addEventListener('click',e=>{ if(e.target.closest('.fx-t')){ fxOculto=!fxOculto; try{ localStorage.setItem('taller-fx-hide',fxOculto?'1':'0'); }catch(x){} fxRender(box,fn,body); } }); }
+  fxRender(box,fn,body);
+}
+function fxRender(box,fn,body){
+  const lc=[...body.querySelectorAll('.lcd')].map(e=>e.textContent);
+  let st=null; try{ st=fn(num,fxS,i=>lc[i]||''); }catch(e){ st=null; }
+  if(!st||!st.length||![...body.querySelectorAll('.out')].some(e=>e.textContent.trim())){ box.style.display='none'; box.removeAttribute('data-chk'); return; }
+  box.style.display='';
+  box.setAttribute('data-chk',JSON.stringify([].concat.apply([],st.map(x=>x.chk))));
+  box.innerHTML='<h4>'+esc(L('Cómo se calcula','How it is calculated'))+'<button type="button" class="fx-t">'+(fxOculto?'Mostrar ▾':'Ocultar ▴')+'</button></h4>'+(fxOculto?'':st.map((x,i)=>(i?'<div class="fx-sep"></div>':'')+'<div class="fx-st">'+esc(x.t)+'</div><div class="fx-ec">'+esc(x.f)+'</div><div class="fx-ec fx-v">'+esc(x.s).replace(/\n/g,'<br>')+'</div><div class="fx-r">'+esc(x.r)+'</div>').join(''));
+}
+/* --- Cables y protecciones --- */
+FX('Dimensionamiento de conductores',(g,s,o)=>{
+  const V=g('cd1_v'),I=g('cd1_i'),fp=g('cd1_fp'),Ln=g('cd1_l'),d=g('cd1_d'),T=isNaN(g('cd1_t'))?70:g('cd1_t'),k=fxK('cd1_s'),m=s('cd1_m');
+  const rho=cbRho(m,T), dvm=d/100*V, smin=k.n*rho*Ln*I*fp/dvm, st=cbStd(smin); if(!st||!(smin>0)) return null;
+  const dv=k.n*rho*Ln*I*fp/st, pc=dv/V*100;
+  return [ST('Sección mínima','S = k · ρ · L · I · cosφ / ΔVmáx','ΔVmáx = '+fxN(d)+' % · '+fxN(V)+' V = '+fxN(dvm)+' V\nS = '+k.t+' · '+fxN(rho)+' · '+fxN(Ln)+' · '+fxN(I)+' · '+fxN(fp)+' / '+fxN(dvm),'S = '+fxN(smin)+' mm² → comercial '+st+' mm²',[[smin,0,0]]),
+   ST('Caída con la sección comercial','ΔV = k · ρ · L · I · cosφ / S','ΔV = '+k.t+' · '+fxN(rho)+' · '+fxN(Ln)+' · '+fxN(I)+' · '+fxN(fp)+' / '+st+'\n%ΔV = '+fxN(dv)+' / '+fxN(V)+' · 100','ΔV = '+fxN(dv)+' V  ('+fxN(pc)+' %)',[[dv,2,0],[pc,2,1]])]; });
+FX('Cálculo de caída de tensión',(g,s,o)=>{
+  const V=g('cd2_v'),I=g('cd2_i'),fp=g('cd2_fp'),Ln=g('cd2_l'),S=g('cd2_a'),T=isNaN(g('cd2_t'))?70:g('cd2_t'),X=isNaN(g('cd2_x'))?0:g('cd2_x'),k=fxK('cd2_s'),m=s('cd2_m');
+  if(!(V>0&&I>0&&Ln>0&&S>0&&fp>0&&fp<=1)) return null;
+  const rho=cbRho(m,T), R=rho/S*1000, sn=Math.sqrt(1-fp*fp), dv=k.n*I*Ln/1000*(R*fp+X*sn), pc=dv/V*100;
+  return [ST('Resistencia del cable','R = ρ / S · 1000','R = '+fxN(rho)+' / '+fxN(S)+' · 1000','R = '+fxN(R)+' Ω/km',[[R,0,0]]),
+   ST('Caída de tensión','ΔV = k · I · L · (R·cosφ + X·senφ) / 1000','senφ = √(1 − '+fxN(fp)+'²) = '+fxN(sn)+'\nΔV = '+k.t+' · '+fxN(I)+' · '+fxN(Ln)+' · ('+fxN(R)+' · '+fxN(fp)+' + '+fxN(X)+' · '+fxN(sn)+') / 1000','ΔV = '+fxN(dv)+' V',[[dv,1,0]]),
+   ST('Porcentaje','%ΔV = ΔV / V · 100','%ΔV = '+fxN(dv)+' / '+fxN(V)+' · 100','%ΔV = '+fxN(pc)+' %',[[pc,2,0]])]; });
+FX('Longitud máxima del cable por caída de tensión',(g,s,o)=>{
+  const V=g('cd3_v'),I=g('cd3_i'),fp=g('cd3_fp'),S=g('cd3_a'),d=g('cd3_d'),T=isNaN(g('cd3_t'))?70:g('cd3_t'),X=isNaN(g('cd3_x'))?0:g('cd3_x'),k=fxK('cd3_s'),m=s('cd3_m');
+  if(!(V>0&&I>0&&S>0&&d>0&&fp>0&&fp<=1)) return null;
+  const R=cbRho(m,T)/S*1000, sn=Math.sqrt(1-fp*fp), dvm=d/100*V, Lm=dvm*1000/(k.n*I*(R*fp+X*sn));
+  return [ST('Longitud máxima','Lmáx = ΔVmáx · 1000 / (k · I · (R·cosφ + X·senφ))','ΔVmáx = '+fxN(d)+' % · '+fxN(V)+' V = '+fxN(dvm)+' V\nR = '+fxN(R)+' Ω/km;  senφ = '+fxN(sn)+'\nLmáx = '+fxN(dvm)+' · 1000 / ('+k.t+' · '+fxN(I)+' · ('+fxN(R)+' · '+fxN(fp)+' + '+fxN(X)+' · '+fxN(sn)+'))','Lmáx = '+fxN(Lm)+' m',[[Lm,0,0]])]; });
+FX('Corriente de cortocircuito en un punto de la línea',(g,s,o)=>{
+  const V=g('cd4_v'),Is=g('cd4_k')*1000,S=g('cd4_a'),Ln=g('cd4_l'),X=isNaN(g('cd4_x'))?0:g('cd4_x'),m=s('cd4_m');
+  if(!(V>0&&Is>0&&S>0&&Ln>=0)) return null;
+  const Xs=V/(Math.sqrt(3)*Is), Rc=cbRho(m,20)/S*Ln, Xc=X/1000*Ln, Z=Math.sqrt(Rc*Rc+(Xs+Xc)*(Xs+Xc)), If=V/(Math.sqrt(3)*Z);
+  return [ST('Impedancias','Xs = V / (√3 · Isc);  Rc = ρ · L / S;  Xc = X · L / 1000','Xs = '+fxN(V)+' / (√3 · '+fxN(Is)+') = '+fxN(Xs*1000)+' mΩ\nRc = '+fxN(cbRho(m,20))+' · '+fxN(Ln)+' / '+fxN(S)+' = '+fxN(Rc*1000)+' mΩ\nXc = '+fxN(X)+' · '+fxN(Ln)+' / 1000 = '+fxN(Xc*1000)+' mΩ','Z = √(Rc² + (Xs + Xc)²) = '+fxN(Z*1000)+' mΩ',[[Z*1000,1,0]]),
+   ST('Corriente al final','Isc = V / (√3 · Z)','Isc = '+fxN(V)+' / (√3 · '+fxN(Z)+')','Isc = '+fxN(If/1000)+' kA',[[If/1000,0,0]])]; });
+FX('Corriente de cortocircuito mínima (fin de línea)',(g,s,o)=>{
+  const U=g('cd5_u'),S=g('cd5_a'),Ln=g('cd5_l'),r=g('cd5_r'),m=s('cd5_m');
+  if(!(U>0&&S>0&&Ln>0&&r>0)) return null;
+  const rho=CB_MAT[m].r, I=0.8*U*S/(1.5*rho*(1+r)*Ln);
+  return [ST('Corriente mínima','Isc_mín = 0,8 · U0 · S / (1,5 · ρ · (1 + m) · L)','Isc_mín = 0,8 · '+fxN(U)+' · '+fxN(S)+' / (1,5 · '+fxN(rho)+' · (1 + '+fxN(r)+') · '+fxN(Ln)+')','Isc_mín = '+fxN(I)+' A',[[I,0,0]])]; });
+FX('Cortocircuito en el secundario de un transformador',(g,s,o)=>{
+  const S=g('cd6_s')*1000,V=g('cd6_v'),u=g('cd6_u'); if(!(S>0&&V>0&&u>0)) return null;
+  const In=S/(Math.sqrt(3)*V), Isc=In/(u/100);
+  return [ST('Corriente nominal','In = S / (√3 · V)','In = '+fxN(S)+' / (√3 · '+fxN(V)+')','In = '+fxN(In)+' A',[[In,0,0]]),
+   ST('Corriente de falla','Isc = In / (uk / 100)','Isc = '+fxN(In)+' / ('+fxN(u)+' / 100)','Isc = '+fxN(Isc/1000)+' kA',[[Isc/1000,1,0]])]; });
+FX('Protección del cable contra cortocircuito (K²S²)',(g,s,o)=>{
+  const S=g('cd7_s'),K=+s('cd7_k'),I=g('cd7_i')*1000,t=g('cd7_t'); if(!(S>0&&I>0)) return null;
+  const tm=Math.pow(K*S/I,2), r=[ST('Tiempo máximo','t máx = (K · S / I)²','t máx = ('+K+' · '+fxN(S)+' / '+fxN(I)+')²','t máx = '+fxN(tm)+' s',[[tm,0,0]]),
+   ST('Energía que soporta el cable','K² · S²','K² · S² = '+K+'² · '+fxN(S)+'² = '+fxN(K*K*S*S)+' A²s','= '+fxN(K*K*S*S/1e6)+' MA²s',[[K*K*S*S/1e6,1,0]])];
+  if(t>0) r.push(ST('Energía que deja pasar la protección','I² · t','I² · t = '+fxN(I)+'² · '+fxN(t),'= '+fxN(I*I*t/1e6)+' MA²s (debe ser ≤ K²S²)',[[I*I*t/1e6,2,0]])); return r; });
+FX('Temperatura del conductor en servicio',(g,s,o)=>{
+  const I=g('cd8_i'),Z=g('cd8_z'),Ta=g('cd8_a'),Tm=+s('cd8_m'); if(!(I>0&&Z>0&&isFinite(Ta))) return null;
+  const T=Ta+(Tm-Ta)*Math.pow(I/Z,2);
+  return [ST('Temperatura','T = Tamb + (Tmáx − Tamb) · (I / Iz)²','T = '+fxN(Ta)+' + ('+Tm+' − '+fxN(Ta)+') · ('+fxN(I)+' / '+fxN(Z)+')²','T = '+fxN(T)+' °C',[[T,0,0]])]; });
+FX('Pérdidas de potencia en cables',(g,s,o)=>{
+  const I=g('cd9_i'),Ln=g('cd9_l'),S=g('cd9_a'),T=isNaN(g('cd9_t'))?70:g('cd9_t'),h=g('cd9_h'),n=s('cd9_s')==='1'?2:3,m=s('cd9_m'); if(!(I>0&&Ln>0&&S>0)) return null;
+  const rho=cbRho(m,T), R=rho/S*Ln, P=n*I*I*R;
+  const r=[ST('Resistencia de un conductor','R = ρ · L / S','R = '+fxN(rho)+' · '+fxN(Ln)+' / '+fxN(S),'R = '+fxN(R*1000)+' mΩ',[[R*1000,1,0]]),
+   ST('Pérdida de potencia','P = n · I² · R','P = '+n+' · '+fxN(I)+'² · '+fxN(R),'P = '+fxN(P)+' W',[[P,0,0]])];
+  if(h>0) r.push(ST('Energía al año','E = P · horas / 1000','E = '+fxN(P)+' · '+fxN(h)+' / 1000','E = '+fxN(P*h/1000)+' kWh/año',[[P*h/1000,2,0]])); return r; });
+FX('Caída de tensión con cargas distribuidas',(g,s,o)=>{
+  const V=g('cd10_v'),fp=g('cd10_fp'),S=g('cd10_a'),X=isNaN(g('cd10_x'))?0:g('cd10_x'),k=fxK('cd10_s'),m=s('cd10_m');
+  let sum=0,tot=0,tt=[]; for(let j=1;j<=4;j++){ const i=g('cd10_i'+j),d=g('cd10_d'+j); if(i>0&&d>0){ sum+=i*d; tot+=i; tt.push(fxN(i)+'·'+fxN(d)); } }
+  if(!(V>0&&S>0&&fp>0&&fp<=1&&sum>0)) return null;
+  const R=cbRho(m,70)/S*1000, sn=Math.sqrt(1-fp*fp), dv=k.n*(R*fp+X*sn)/1000*sum, pc=dv/V*100;
+  return [ST('Suma de corriente por distancia','Σ (Iᵢ · dᵢ)','Σ = '+tt.join(' + '),'Σ = '+fxN(sum)+' A·m',[]),
+   ST('Caída de tensión','ΔV = k · (R·cosφ + X·senφ) / 1000 · Σ(Iᵢ·dᵢ)','R = '+fxN(R)+' Ω/km;  senφ = '+fxN(sn)+'\nΔV = '+k.t+' · ('+fxN(R)+' · '+fxN(fp)+' + '+fxN(X)+' · '+fxN(sn)+') / 1000 · '+fxN(sum),'ΔV = '+fxN(dv)+' V  ('+fxN(pc)+' %)',[[dv,1,0],[pc,2,0]])]; });
+/* --- Electricidad general --- */
+FX('Corriente de empleo (corriente de diseño)',(g,s,o)=>{
+  const P=g('pr1_p'),V=g('pr1_v'),fp=g('pr1_fp'),e=g('pr1_e'),k=fxK('pr1_s',1); if(!(P>0&&V>0&&fp>0&&e>0)) return null;
+  const I=P*1000/(k.n*V*fp*e), S=k.n*V*I/1000;
+  return [ST('Corriente','Ib = P / (k · V · cosφ · η)','Ib = '+fxN(P*1000)+' / ('+k.t+' · '+fxN(V)+' · '+fxN(fp)+' · '+fxN(e)+')','Ib = '+fxN(I)+' A',[[I,0,0]]),
+   ST('Potencia aparente','S = k · V · Ib / 1000','S = '+k.t+' · '+fxN(V)+' · '+fxN(I)+' / 1000','S = '+fxN(S)+' kVA',[[S,1,0]])]; });
+FX('Corrección del factor de potencia',(g,s,o)=>{
+  const P=g('pr2_p'),a=g('pr2_a'),b=g('pr2_b'),V=g('pr2_v'),f=g('pr2_f'),y=s('pr2_c')==='y'; if(!(P>0&&a>0&&a<=1&&b>0&&b<=1&&V>0&&f>0)) return null;
+  const ta=Math.tan(Math.acos(a)), tb=Math.tan(Math.acos(b)), Q=P*(ta-tb), w=2*Math.PI*f, C=y?Q*1000/(w*V*V):Q*1000/(3*w*V*V);
+  return [ST('Potencia reactiva del banco','Qc = P · (tanφ1 − tanφ2)','tanφ1 = '+fxN(ta)+';  tanφ2 = '+fxN(tb)+'\nQc = '+fxN(P)+' · ('+fxN(ta)+' − '+fxN(tb)+')','Qc = '+fxN(Q)+' kvar',[[Q,0,0]]),
+   ST('Capacitancia por fase','C = Qc / (3 · ω · V²)'+(y?'  (estrella: sin el 3, con V de línea)':'  (triángulo)'),'ω = 2π · '+fxN(f)+' = '+fxN(w)+'\nC = '+fxN(Q*1000)+' / ('+(y?'':'3 · ')+fxN(w)+' · '+fxN(V)+'²)','C = '+fxN(C*1e6)+' µF',[[C*1e6,1,0]])]; });
+FX('Puesta a tierra y diferencial (sistema TT)',(g,s,o)=>{
+  const U=+s('pr3_u'),I=+s('pr3_i'); if(!(U>0&&I>0)) return null; const R=U/I;
+  return [ST('Resistencia de tierra máxima','Rt ≤ UL / IΔn','Rt ≤ '+U+' / '+I,'Rt ≤ '+fxN(R)+' Ω',[[R,0,0]])]; });
+FX('Resistencia para un LED',(g,s,o)=>{
+  const Vs=g('pr4_s'),Vf=g('pr4_f'),I=g('pr4_i')/1000; if(!(Vs>Vf&&I>0)) return null; const R=(Vs-Vf)/I, P=(Vs-Vf)*I;
+  return [ST('Resistencia','R = (Vfuente − Vled) / Iled','R = ('+fxN(Vs)+' V − '+fxN(Vf)+' V) / '+fxN(I)+' A  (los mA pasan a A)','R = '+fxN(R)+' Ω',[[R,0,0]]),
+   ST('Potencia que disipa','P = (Vfuente − Vled) · Iled','P = '+fxN(Vs-Vf)+' V · '+fxN(I)+' A','P = '+fxN(P*1000)+' mW',[[P*1000,1,0]])]; });
+FX('Resonancia LC',(g,s,o)=>{
+  const L1=g('pr5_l')/1000,C=g('pr5_c')/1e6; if(!(L1>0&&C>0)) return null; const f=1/(2*Math.PI*Math.sqrt(L1*C)), Z=Math.sqrt(L1/C);
+  return [ST('Frecuencia de resonancia','f₀ = 1 / (2π · √(L · C))','f₀ = 1 / (2π · √('+fxN(L1)+' H · '+fxN(C)+' F))','f₀ = '+fxN(f)+' Hz',[[f,0,0]]),
+   ST('Impedancia característica','Z₀ = √(L / C)','Z₀ = √('+fxN(L1)+' / '+fxN(C)+')','Z₀ = '+fxN(Z)+' Ω',[[Z,1,0]])]; });
+FX('Divisor de tensión',(g,s,o)=>{
+  const V=g('pr6_v'),a=g('pr6_1'),b=g('pr6_2'); if(!(V>0&&a>0&&b>0)) return null; const Vo=V*b/(a+b), I=V/(a+b);
+  return [ST('Tensión de salida','Vout = Vin · R2 / (R1 + R2)','Vout = '+fxN(V)+' · '+fxN(b)+' / ('+fxN(a)+' + '+fxN(b)+')','Vout = '+fxN(Vo)+' V',[[Vo,0,0]]),
+   ST('Corriente del divisor','I = Vin / (R1 + R2)','I = '+fxN(V)+' V / ('+fxN(a+b)+' kΩ)','I = '+fxN(I)+' mA',[[I,1,0]])]; });
+FX('Impedancia en serie: R, L y C',(g,s,o)=>{
+  const R=g('pr8_r'),XL=g('pr8_l'),XC=g('pr8_c'); if(!(R>=0)||isNaN(XL)||isNaN(XC)) return null; const X=XL-XC, Z=Math.sqrt(R*R+X*X);
+  return [ST('Impedancia','Z = √(R² + (XL − XC)²)','Z = √('+fxN(R)+'² + ('+fxN(XL)+' − '+fxN(XC)+')²)','Z = '+fxN(Z)+' Ω',[[Z,0,0]]),
+   ST('Ángulo y factor de potencia','φ = atan((XL − XC) / R);  cosφ = R / Z','φ = atan('+fxN(X)+' / '+fxN(R)+') = '+fxN(Math.atan2(X,R)*180/Math.PI)+'°\ncosφ = '+fxN(R)+' / '+fxN(Z),'cosφ = '+fxN(R/Z),[[R/Z,2,0]])]; });
+FX('Efecto Joule: calor generado',(g,s,o)=>{
+  const I=g('pr9_i'),R=g('pr9_r'),t=g('pr9_t')*60; if(!(I>0&&R>0&&t>0)) return null; const Q=I*I*R*t;
+  return [ST('Energía en joules','Q = I² · R · t','Q = '+fxN(I)+'² · '+fxN(R)+' · '+fxN(t)+' s  (los minutos pasan a segundos)','Q = '+fxN(Q/1000)+' kJ',[[Q/1000,0,0]]),
+   ST('En kWh y kcal','kWh = Q / 3 600 000;  kcal = Q / 4186','kWh = '+fxN(Q)+' / 3 600 000\nkcal = '+fxN(Q)+' / 4186','= '+fxN(Q/3.6e6)+' kWh  ·  '+fxN(Q/4186)+' kcal',[[Q/3.6e6,1,0],[Q/4186,2,0]])]; });
+FX('Transformador: relación y corrientes',(g,s,o)=>{
+  const S=g('pr10_s')*1000,Vp=g('pr10_p'),Vs=g('pr10_q'); if(!(S>0&&Vp>0&&Vs>0)) return null; const a=Vp/Vs, Ip=S/(Math.sqrt(3)*Vp), Is=S/(Math.sqrt(3)*Vs);
+  return [ST('Relación de transformación','a = Vp / Vs','a = '+fxN(Vp)+' / '+fxN(Vs),'a = '+fxN(a),[[a,0,0]]),
+   ST('Corrientes (trifásico)','I = S / (√3 · V)','Ip = '+fxN(S)+' / (√3 · '+fxN(Vp)+')\nIs = '+fxN(S)+' / (√3 · '+fxN(Vs)+')','Ip = '+fxN(Ip)+' A  ·  Is = '+fxN(Is)+' A',[[Ip,1,0],[Is,2,0]])]; });
+/* --- Antenas y CCTV --- */
+FX('Antena: longitud de onda y dipolo',(g,s,o)=>{
+  const f=g('an1_f'),k=g('an1_k'); if(!(f>0&&k>0)) return null; const lam=299.79/f;
+  return [ST('Longitud de onda','λ = 299,79 / f (MHz)','λ = 299,79 / '+fxN(f),'λ = '+fxN(lam*100)+' cm',[[lam*100,0,0]]),
+   ST('Cuarto de onda y dipolo','λ/4 = 0,25 · λ · k;  λ/2 = 0,5 · λ · k','λ/4 = 0,25 · '+fxN(lam*100)+' · '+fxN(k)+'\nλ/2 = 0,5 · '+fxN(lam*100)+' · '+fxN(k),'λ/4 = '+fxN(0.25*lam*100*k)+' cm  ·  λ/2 = '+fxN(0.5*lam*100*k)+' cm',[[0.25*lam*100*k,1,0],[0.5*lam*100*k,2,0]])]; });
+FX('CCTV: almacenamiento de grabación',(g,s,o)=>{
+  const n=g('cc1_n'),b=g('cc1_b'),h=g('cc1_h'),d=g('cc1_d'); if(!(n>0&&b>0&&h>0&&d>0)) return null; const gb=b*3600*h/8/1000, tb=gb*n*d/1000;
+  return [ST('Gigabytes por cámara al día','GB = Mbps × 3600 × horas / 8 / 1000','GB = '+fxN(b)+' · 3600 · '+fxN(h)+' / 8 / 1000','GB = '+fxN(gb),[[gb,0,0]]),
+   ST('Almacenamiento total','TB = GB · cámaras · días / 1000','TB = '+fxN(gb)+' · '+fxN(n)+' · '+fxN(d)+' / 1000','TB = '+fxN(tb)+'  (con 15 % de margen: '+fxN(tb*1.15)+' TB)',[[tb,1,0],[tb*1.15,2,0]])]; });
+FX('CCTV: campo de visión de la lente',(g,s,o)=>{
+  const w=g('cc2_w'),f=g('cc2_f'),d=g('cc2_d'); if(!(w>0&&f>0&&d>0)) return null; const fov=2*Math.atan(w/(2*f))*180/Math.PI, an=d*w/f;
+  return [ST('Ángulo de visión','FOV = 2 · atan(w / 2f)','FOV = 2 · atan('+fxN(w)+' / (2 · '+fxN(f)+'))','FOV = '+fxN(fov)+'°',[[fov,0,0]]),
+   ST('Ancho de la escena','Ancho = distancia · w / f','Ancho = '+fxN(d)+' · '+fxN(w)+' / '+fxN(f),'Ancho = '+fxN(an)+' m',[[an,1,0]])]; });
+/* --- Conversión --- */
+FX('Resistencias: triángulo ↔ estrella',(g,s,o)=>{
+  const a=g('cv1_a'),b=g('cv1_b'),c=g('cv1_c'),dy=s('cv1_m')==='dy'; if(!(a>0&&b>0&&c>0)) return null;
+  if(dy){ const R1=a*c/(a+b+c); return [ST('Triángulo → estrella (R1)','R1 = Rab · Rac / (Rab + Rbc + Rac)','R1 = '+fxN(a)+' · '+fxN(c)+' / ('+fxN(a)+' + '+fxN(b)+' + '+fxN(c)+')','R1 = '+fxN(R1)+' Ω  (R2 y R3 igual, girando las letras)',[])]; }
+  const Rab=(a*b+b*c+c*a)/c; return [ST('Estrella → triángulo (Rab)','Rab = (R1·R2 + R2·R3 + R3·R1) / R3','Rab = ('+fxN(a)+'·'+fxN(b)+' + '+fxN(b)+'·'+fxN(c)+' + '+fxN(c)+'·'+fxN(a)+') / '+fxN(c),'Rab = '+fxN(Rab)+' Ω  (Rbc y Rca igual, girando las letras)',[])]; });
+FX('AWG ↔ milímetros cuadrados',(g,s,o)=>{
+  const v=g('cv2_v'),a=s('cv2_m')==='a'; if(!(v>0||(a&&v>=-3))) return null;
+  if(a){ const d=0.127*Math.pow(92,(36-v)/39), A=Math.PI*d*d/4; return [ST('Diámetro y sección','d = 0,127 · 92^((36 − AWG) / 39);  A = π · d² / 4','d = 0,127 · 92^((36 − '+fxN(v)+') / 39) = '+fxN(d)+' mm\nA = π · '+fxN(d)+'² / 4','A = '+fxN(A)+' mm²',[[A,1,0]])]; }
+  const d=Math.sqrt(4*v/Math.PI), awg=36-39*Math.log(d/0.127)/Math.log(92); return [ST('AWG de una sección','d = √(4A / π);  AWG = 36 − 39 · ln(d / 0,127) / ln 92','d = √(4 · '+fxN(v)+' / π) = '+fxN(d)+' mm\nAWG = 36 − 39 · ln('+fxN(d)+' / 0,127) / ln 92','AWG ≈ '+fxN(awg),[[awg,0,0]])]; });
+FX('Ah ↔ kWh de una batería',(g,s,o)=>{ const a=g('cv3_a'),v=g('cv3_v'); if(!(a>0&&v>0)) return null; const k=a*v/1000;
+  return [ST('Energía','kWh = Ah · V / 1000','kWh = '+fxN(a)+' · '+fxN(v)+' / 1000','= '+fxN(k)+' kWh  ('+fxN(k*1000)+' Wh)',[[k,0,0]])]; });
+FX('RPM ↔ rad/s ↔ velocidad lineal',(g,s,o)=>{ const n=g('cv4_n'),r=g('cv4_r'); if(!(n>0&&r>0)) return null; const w=2*Math.PI*n/60, v=w*r/1000;
+  return [ST('Velocidad angular','ω = 2π · n / 60','ω = 2π · '+fxN(n)+' / 60','ω = '+fxN(w)+' rad/s',[[w,0,0]]),
+   ST('Velocidad lineal en el borde','v = ω · r','v = '+fxN(w)+' · '+fxN(r/1000)+' m  (los mm pasan a m)','v = '+fxN(v)+' m/s  ('+fxN(v*60)+' m/min)',[[v,1,0],[v*60,2,0]])]; });
+/* --- Instrumentación --- */
+FX('Caudal por placa de orificio',(g,s,o)=>{ const Q=g('oq_m'),D=g('oq_d'),x=g('oq_x'); if(!(Q>0&&D>0&&x>=0)) return null; const q=Q*Math.sqrt(x/D);
+  return [ST('Caudal','Q = Qmáx · √(Δp / Δpmáx)','Q = '+fxN(Q)+' · √('+fxN(x)+' / '+fxN(D)+')','Q = '+fxN(q),[[q,0,0]]),
+   ST('Señal 4–20 mA','mA con raíz = 4 + 16 · √(Δp / Δpmáx);  sin raíz = 4 + 16 · Δp / Δpmáx','con raíz = 4 + 16 · √('+fxN(x/D)+')\nsin raíz = 4 + 16 · '+fxN(x/D),'con raíz = '+fxN(4+16*Math.sqrt(x/D))+' mA  ·  sin raíz = '+fxN(4+16*x/D)+' mA',[[4+16*Math.sqrt(x/D),1,0],[4+16*x/D,2,0]])]; });
+FX('Escalado de señal 4–20 mA',(g,s,o)=>{ const a=g('es_a'),b=g('es_b'),m=g('es_ma'); if(!(isFinite(a)&&isFinite(b)&&isFinite(m)&&b!==a)) return null; const v=(m-4)/16*(b-a)+a, p=(m-4)/16*100;
+  return [ST('Valor de ingeniería','Valor = (mA − 4) / 16 · (máx − mín) + mín','Valor = ('+fxN(m)+' − 4) / 16 · ('+fxN(b)+' − '+fxN(a)+') + '+fxN(a),'Valor = '+fxN(v),[[v,0,0]]),
+   ST('Porcentaje del rango','% = (mA − 4) / 16 · 100','% = ('+fxN(m)+' − 4) / 16 · 100','% = '+fxN(p)+' %',[[p,1,0]])]; });
+FX('Banda proporcional y ganancia',(g,s,o)=>{ const b=g('pb_b'); if(!(b>0)) return null; return [ST('Ganancia','Kp = 100 / BP','Kp = 100 / '+fxN(b),'Kp = '+fxN(100/b),[[100/b,0,0]])]; });
+FX('Resistencia máxima de un lazo 4–20 mA',(g,s,o)=>{ const v=g('lz_v'),m=g('lz_m'),r=g('lz_r'); if(!(v>m&&m>0)) return null; const R=(v-m)/0.022;
+  const st=[ST('Resistencia máxima','Rmáx = (Vfuente − Vmín) / 0,022 A','Rmáx = ('+fxN(v)+' − '+fxN(m)+') / 0,022','Rmáx = '+fxN(R)+' Ω',[[R,0,0]])];
+  if(r>=0) st.push(ST('Tensión en el transmisor a 22 mA','V = Vfuente − 0,022 · Rtotal','V = '+fxN(v)+' − 0,022 · '+fxN(r),'V = '+fxN(v-0.022*r)+' V',[[v-0.022*r,1,0]])); return st; });
+FX('Caudal másico y volumétrico',(g,s,o)=>{ const r=g('mv_r'),q=g('mv_q'); if(!(r>0&&q>0)) return null; return [ST('Caudal másico','ṁ = ρ · Q','ṁ = '+fxN(r)+' · '+fxN(q),'ṁ = '+fxN(r*q)+' kg/h  ('+fxN(r*q/1000)+' t/h)',[[r*q,0,0]])]; });
+FX('Número de Reynolds',(g,s,o)=>{ const r=g('re_r'),v=g('re_v'),d=g('re_d')/1000,u=g('re_u')/1000; if(!(r>0&&v>0&&d>0&&u>0)) return null; const Re=r*v*d/u;
+  return [ST('Reynolds','Re = ρ · v · D / μ','Re = '+fxN(r)+' · '+fxN(v)+' · '+fxN(d)+' / '+fxN(u)+'  (mm→m, cP→Pa·s)','Re = '+fxN(Re),[[Re,0,0]])]; });
+FX('Velocidad del fluido en una tubería',(g,s,o)=>{ const q=g('ve_q'),d=g('ve_d')/1000; if(!(q>0&&d>0)) return null; const A=Math.PI*d*d/4, v=q/3600/A;
+  return [ST('Velocidad','v = Q / A;  A = π · D² / 4','A = π · '+fxN(d)+'² / 4 = '+fxN(A)+' m²\nv = ('+fxN(q)+' / 3600) / '+fxN(A),'v = '+fxN(v)+' m/s',[[v,0,0]])]; });
+FX('Sintonía PID: Ziegler-Nichols',(g,s,o)=>{ const K=g('zn_k'),P=g('zn_p'); if(!(K>0&&P>0)) return null;
+  return [ST('P','Kp = 0,5 · Ku','Kp = 0,5 · '+fxN(K),'Kp = '+fxN(0.5*K),[[0.5*K,0,0]]),
+   ST('PI','Kp = 0,45 · Ku;  Ti = Pu / 1,2','Kp = 0,45 · '+fxN(K)+';  Ti = '+fxN(P)+' / 1,2','Kp = '+fxN(0.45*K)+'  ·  Ti = '+fxN(P/1.2)+' s',[[0.45*K,1,0],[P/1.2,1,1]]),
+   ST('PID','Kp = 0,6 · Ku;  Ti = Pu / 2;  Td = Pu / 8','Kp = 0,6 · '+fxN(K)+';  Ti = '+fxN(P)+' / 2;  Td = '+fxN(P)+' / 8','Kp = '+fxN(0.6*K)+'  ·  Ti = '+fxN(P/2)+' s  ·  Td = '+fxN(P/8)+' s',[[0.6*K,2,0],[P/2,2,1],[P/8,2,2]])]; });
+FX('Verificación de un transmisor',(g,s,o)=>{ const x=g('vt_x'),m=g('vt_m'); if(!(isFinite(x)&&isFinite(m))) return null; const id=4+16*x/100, e=(m-id)/16*100;
+  return [ST('Señal ideal','mA ideal = 4 + 16 · % / 100','mA ideal = 4 + 16 · '+fxN(x)+' / 100','mA ideal = '+fxN(id)+' mA',[[id,0,0]]),
+   ST('Error del alcance','Error = (mA medida − mA ideal) / 16 · 100','Error = ('+fxN(m)+' − '+fxN(id)+') / 16 · 100','Error = '+fxN(e)+' %',[[Math.abs(e),1,0]])]; });
+FX('Tiempo de respuesta de un sensor',(g,s,o)=>{ const t=g('tr_t'); if(!(t>0)) return null;
+  return [ST('Tiempos de respuesta','t63 = τ;  t90 = 2,3 · τ;  t99 = 4,6 · τ','t90 = 2,3 · '+fxN(t)+';  t99 = 4,6 · '+fxN(t),'63,2 %: '+fxN(t)+' s  ·  90 %: '+fxN(2.3*t)+' s  ·  99 %: '+fxN(4.6*t)+' s',[[t,0,0],[2.3*t,1,0],[4.6*t,2,0]])]; });
+FX('Exactitud y error máximo',(g,s,o)=>{ const S=g('ex_s'),a=g('ex_a'),l=g('ex_l'); if(!(S>0&&a>=0&&l>0)) return null; const e=a/100*S;
+  return [ST('Error máximo','e = exactitud · alcance / 100','e = '+fxN(a)+' · '+fxN(S)+' / 100','e = ±'+fxN(e),[[e,0,0]]),
+   ST('En esta lectura','% de la lectura = e / lectura · 100','% = '+fxN(e)+' / '+fxN(l)+' · 100','= ±'+fxN(e/l*100)+' %',[[e/l*100,1,0]])]; });
+FX('Nivel por presión hidrostática',(g,s,o)=>{ const r=g('nh_r'),h=g('nh_h'),S=g('nh_s'); if(!(r>0&&h>=0&&S>0)) return null; const P=r*9.80665*h/1000;
+  return [ST('Presión','P = ρ · g · h / 1000','P = '+fxN(r)+' · 9,80665 · '+fxN(h)+' / 1000','P = '+fxN(P)+' kPa',[[P,0,0]]),
+   ST('Porcentaje del rango','% = h / altura máxima · 100','% = '+fxN(h)+' / '+fxN(S)+' · 100','% = '+fxN(h/S*100)+' %',[[h/S*100,1,0]])]; });
+FX('Transmisor diferencial de nivel: rango',(g,s,o)=>{ const r=g('dn_r'),h=g('dn_h'),d=g('dn_o'); if(!(r>0&&h>0&&d>=0)) return null; const k=r*9.80665/1000;
+  return [ST('Alcance y rango','Alcance = ρ · g · h;  LRV = ρ · g · d;  URV = LRV + alcance','Alcance = '+fxN(r)+' · 9,80665 · '+fxN(h)+' / 1000\nLRV = '+fxN(r)+' · 9,80665 · '+fxN(d)+' / 1000','Alcance = '+fxN(k*h)+' kPa  ·  LRV = '+fxN(k*d)+' kPa  ·  URV = '+fxN(k*(d+h))+' kPa',[[k*h,0,0],[k*d,1,0],[k*(d+h),2,0]])]; });
+/* --- Motor --- */
+FX('Cálculo de RPM',(g,s,o)=>{ const p=+s('mr_po'),f=g('mr_f'); if(!(p>0&&f>0)) return null; const n=120*f/p;
+  return [ST('Velocidad sincrónica','n = 120 · f / p','n = 120 · '+fxN(f)+' / '+p,'n = '+fxN(n)+' rpm',[[n,0,0]])]; });
+FX('Velocidad síncrona, deslizamiento y frecuencia',(g,s,o)=>{ const f=g('vf_f'),p=+s('vf_p'); if(!(f>0&&p>0)) return null; const n=120*f/p;
+  return [ST('Velocidad síncrona','ns = 120 · f / p','ns = 120 · '+fxN(f)+' / '+p,'ns = '+fxN(n)+' rpm',[[n,0,0]])]; });
+FX('V/f: tensión para una frecuencia',(g,s,o)=>{ const V=g('vv_v'),f=g('vv_f'),n=g('vv_n'); if(!(V>0&&f>0&&n>0)) return null; const k=V/f;
+  return [ST('Relación V/f','V/f = V / f','V/f = '+fxN(V)+' / '+fxN(f),'V/f = '+fxN(k)+' V/Hz',[[k,0,0]]),
+   ST('Tensión a la frecuencia nueva','V = (V/f) · f nueva','V = '+fxN(k)+' · '+fxN(n),'V ≈ '+fxN(k*n)+' V',[[k*n,1,0]])]; });
+FX('Leyes de afinidad y ahorro de energía',(g,s,o)=>{ const r=g('va_r')/100,P=g('va_p'); if(!(r>0&&P>0)) return null;
+  return [ST('Caudal, presión y potencia','Q₂/Q₁ = n;  H₂/H₁ = n²;  P₂/P₁ = n³','Q = '+fxN(r*100)+' %;  H = '+fxN(r*100)+'² / 100 = '+fxN(r*r*100)+' %\nP = '+fxN(r*100)+'³ / 10 000 = '+fxN(r*r*r*100)+' %','Caudal '+fxN(r*100)+' %  ·  presión '+fxN(r*r*100)+' %  ·  potencia '+fxN(r*r*r*100)+' %',[[r*100,0,0],[r*r*100,1,0],[r*r*r*100,2,0]]),
+   ST('Potencia absorbida','P = P nominal · n³','P = '+fxN(P)+' · '+fxN(r)+'³','P ≈ '+fxN(P*r*r*r)+' kW  (ahorro '+fxN(P-P*r*r*r)+' kW)',[[P*r*r*r,3,0]])]; });
+FX('Clase de aislamiento del motor',(g,s,o)=>{ const c=+s('mt5_c'),a=g('mt5_a'),d=g('mt5_d'),m=g('mt5_m'); if(!(c>0&&isFinite(a)&&isFinite(d)&&isFinite(m))) return null; const T=a+d+m;
+  return [ST('Temperatura total','Ttotal = Tamb + ΔT + margen de punto caliente','Ttotal = '+fxN(a)+' + '+fxN(d)+' + '+fxN(m),'Ttotal = '+fxN(T)+' °C  (margen con la clase '+c+': '+fxN(c-T)+' °C)',[[T,0,0],[c-T,1,0]])]; });
+FX('Motor trifásico en red monofásica',(g,s,o)=>{ const P=g('mt7_p'),V=g('mt7_v'); if(!(P>0&&V>0)) return null; const C=66*P*(230/V)*(230/V);
+  return [ST('Capacitor de marcha (regla práctica)','C ≈ 66 µF por kW a 230 V (se ajusta con (230 / V)²)','C ≈ 66 · '+fxN(P)+(V!==230?' · (230 / '+fxN(V)+')²':''),'C ≈ '+fxN(C)+' µF',[]),
+   ST('Tensión del capacitor','Vc ≥ 1,5 · Vred','Vc ≥ 1,5 · '+fxN(V),'Vc ≥ '+fxN(1.5*V)+' V',[[1.5*V,1,0]])]; });
+/* --- Tanda 2: electricidad básica, motor y mantenimiento --- */
+FX('Ley de Ohm y potencia',(g,s,o)=>{
+  let V=g('o_v'),I=g('o_i'),R=g('o_r'),P=g('o_p'); const h=[V,I,R,P].map(x=>!isNaN(x)); if(h.filter(Boolean).length<2) return null;
+  let t,f,sub;
+  if(h[0]&&h[1]){ R=V/I; P=V*I; t='Con V e I'; f='R = V / I;  P = V · I'; sub='R = '+fxN(V)+' / '+fxN(I)+'\nP = '+fxN(V)+' · '+fxN(I); }
+  else if(h[0]&&h[2]){ I=V/R; P=V*V/R; t='Con V y R'; f='I = V / R;  P = V² / R'; sub='I = '+fxN(V)+' / '+fxN(R)+'\nP = '+fxN(V)+'² / '+fxN(R); }
+  else if(h[1]&&h[2]){ V=I*R; P=I*I*R; t='Con I y R'; f='V = I · R;  P = I² · R'; sub='V = '+fxN(I)+' · '+fxN(R)+'\nP = '+fxN(I)+'² · '+fxN(R); }
+  else if(h[3]&&h[0]){ I=P/V; R=V*V/P; t='Con P y V'; f='I = P / V;  R = V² / P'; sub='I = '+fxN(P)+' / '+fxN(V)+'\nR = '+fxN(V)+'² / '+fxN(P); }
+  else if(h[3]&&h[1]){ V=P/I; R=P/(I*I); t='Con P e I'; f='V = P / I;  R = P / I²'; sub='V = '+fxN(P)+' / '+fxN(I)+'\nR = '+fxN(P)+' / '+fxN(I)+'²'; }
+  else { V=Math.sqrt(P*R); I=Math.sqrt(P/R); t='Con P y R'; f='V = √(P · R);  I = √(P / R)'; sub='V = √('+fxN(P)+' · '+fxN(R)+')\nI = √('+fxN(P)+' / '+fxN(R)+')'; }
+  return [ST(t,f,sub,'V = '+fxN(V)+' V  ·  I = '+fxN(I)+' A  ·  R = '+fxN(R)+' Ω  ·  P = '+fxN(P)+' W',[[V,0,0],[I,1,0],[R,2,0],[P,3,0]])]; });
+FX('Corriente de un motor trifásico',(g,s,o)=>{
+  const p=g('m_p'),v=g('m_v'),fp=g('m_fp'),ef=g('m_e'); if([p,v,fp,ef].some(x=>isNaN(x)||x<=0)) return null; const kw=s('m_u')==='hp'?p*0.746:p, I=kw*1000/(Math.sqrt(3)*v*fp*ef);
+  const r=[]; if(s('m_u')==='hp') r.push(ST('Potencia en kW','kW = HP · 0,746','kW = '+fxN(p)+' · 0,746','kW = '+fxN(kw),[[kw,1,0]]));
+  r.push(ST('Corriente','I = P / (√3 · V · cosφ · η)','I = '+fxN(kw*1000)+' / (√3 · '+fxN(v)+' · '+fxN(fp)+' · '+fxN(ef)+')','I = '+fxN(I)+' A',[[I,0,0]])); return r; });
+FX('Desbalance de tensión',(g,s,o)=>{
+  const a=g('d1'),b=g('d2'),c=g('d3'); if([a,b,c].some(x=>isNaN(x)||x<=0)) return null; const avg=(a+b+c)/3, dm=Math.max(Math.abs(a-avg),Math.abs(b-avg),Math.abs(c-avg)), pct=dm/avg*100;
+  return [ST('Promedio','Vprom = (V1 + V2 + V3) / 3','Vprom = ('+fxN(a)+' + '+fxN(b)+' + '+fxN(c)+') / 3','Vprom = '+fxN(avg)+' V',[[avg,1,0]]),
+   ST('Desbalance','% = (mayor desviación del promedio / Vprom) · 100','% = ('+fxN(dm)+' / '+fxN(avg)+') · 100','Desbalance = '+fxN(pct)+' %',[[pct,0,0]])]; });
+FX('Cálculo de par motor',(g,s,o)=>{
+  const p=g('mp_p'),n=g('mp_n'),t=g('mp_t'),u=s('mp_u'); if(!(n>0)) return null; let T,kw,sub,f,tt;
+  if(p>0){ kw=u==='hp'?p*0.746:(u==='w'?p/1000:p); T=9550*kw/n; tt='Par desde la potencia'; f='T = 9550 · P(kW) / n'; sub=(u==='hp'?'P = '+fxN(p)+' HP · 0,746 = '+fxN(kw)+' kW\n':(u==='w'?'P = '+fxN(p)+' W / 1000 = '+fxN(kw)+' kW\n':''))+'T = 9550 · '+fxN(kw)+' / '+fxN(n); }
+  else if(t>0){ T=t; kw=t*n/9550; tt='Potencia desde el par'; f='P(kW) = T · n / 9550'; sub='P = '+fxN(t)+' · '+fxN(n)+' / 9550'; } else return null;
+  const r=[ST(tt,f,sub,(p>0?'T = '+fxN(T)+' N·m':'P = '+fxN(kw)+' kW'),p>0?[[T,0,0]]:[[kw,3,0]])];
+  r.push(ST('Otras unidades','lb·ft = N·m · 0,73756;  kgf·m = N·m / 9,80665','lb·ft = '+fxN(T)+' · 0,73756\nkgf·m = '+fxN(T)+' / 9,80665','= '+fxN(T*0.73756)+' lb·ft  ·  '+fxN(T/9.80665)+' kgf·m',[[T*0.73756,1,0],[T/9.80665,2,0]])); return r; });
+FX('Corriente, par, eficiencia y amperaje (con gráficas)',(g,s,o)=>{
+  const p=g('mt_p'),v=g('mt_v'),fp=g('mt_fp'),n=g('mt_n'); let ef=g('mt_ef'); if(ef>1) ef/=100; if([p,v,fp,ef].some(x=>isNaN(x)||x<=0)||fp>1||ef>1) return null;
+  const kw=s('mt_pu')==='hp'?p*0.746:p, tri=s('mt_ph')==='tri', I=tri?kw*1000/(Math.sqrt(3)*v*fp*ef):kw*1000/(v*fp*ef), r=[];
+  if(s('mt_pu')==='hp') r.push(ST('Potencia en kW','kW = HP · 0,746','kW = '+fxN(p)+' · 0,746','kW = '+fxN(kw),[[kw,1,0]]));
+  r.push(ST('Corriente nominal',tri?'I = P / (√3 · V · cosφ · η)':'I = P / (V · cosφ · η)','I = '+fxN(kw*1000)+' / ('+(tri?'√3 · ':'')+fxN(v)+' · '+fxN(fp)+' · '+fxN(ef)+')','I = '+fxN(I)+' A',[[I,0,0]]));
+  if(n>0) r.push(ST('Par nominal','T = 9550 · P(kW) / n','T = 9550 · '+fxN(kw)+' / '+fxN(n),'T = '+fxN(9550*kw/n)+' N·m',[[9550*kw/n,s('mt_pu')==='hp'?2:1,0]])); return r; });
+FX('Potencia real a otra tensión',(g,s,o)=>{ const P=g('b_p'),vn=g('b_vn'),vr=g('b_vr'); if([P,vn,vr].some(x=>isNaN(x)||x<=0)) return null; const pr=P*Math.pow(vr/vn,2);
+  return [ST('Potencia a la tensión real','P real = P placa · (Vreal / Vplaca)²','P real = '+fxN(P)+' · ('+fxN(vr)+' / '+fxN(vn)+')²','P real = '+fxN(pr)+' W  ('+fxN((pr/P-1)*100)+' % frente a la placa)',[[pr,0,0],[(pr/P-1)*100,1,0]])]; });
+FX('Consumo y costo de energía',(g,s,o)=>{ const P=g('k_p'),d=g('k_d'),h=g('k_h'),c=g('k_c'); if([P,d,h].some(x=>isNaN(x)||x<0)) return null; const kwh=P*d/100*h;
+  const r=[ST('Energía por día','kWh = P · factor de carga · horas','kWh = '+fxN(P)+' · '+fxN(d/100)+' · '+fxN(h),'= '+fxN(kwh)+' kWh por día  ('+fxN(kwh*30)+' kWh en 30 días)',[[kwh,0,0],[kwh*30,1,0]])];
+  if(!isNaN(c)) r.push(ST('Costo','Costo = kWh · 30 días · tarifa','Costo = '+fxN(kwh)+' · 30 · '+fxN(c),'Costo = '+fxN(kwh*30*c)+' en 30 días',[[kwh*30*c,2,0]])); return r; });
+FX('Corriente y resistencia de la calefacción',(g,s,o)=>{
+  let P=g('h_p'),V=g('h_v'); if(s('h_pu')==='kw') P*=1000; if(isNaN(P)||isNaN(V)||P<=0||V<=0) return null; const tri=s('h_sis')==='tri'; let I,R,sub,f;
+  if(tri){ const y=s('h_con')==='y', Vel=y?V/Math.sqrt(3):V; R=Vel*Vel/(P/3); I=P/(Math.sqrt(3)*V);
+    f='I = P / (√3 · V);   R = Vel² / (P / 3)'+(y?';   Vel = V / √3':''); sub='I = '+fxN(P)+' / (√3 · '+fxN(V)+')\n'+(y?'Vel = '+fxN(V)+' / √3 = '+fxN(Vel)+' V\n':'')+'R = '+fxN(Vel)+'² / ('+fxN(P)+' / 3)'; }
+  else { const n=Math.max(1,Math.round(g('h_n')||1)); R=n*V*V/P; I=P/V; f='I = P / V;   R = n · V² / P'; sub='I = '+fxN(P)+' / '+fxN(V)+'\nR = '+fxN(n)+' · '+fxN(V)+'² / '+fxN(P); }
+  return [ST('Corriente y resistencia',f,sub,'I = '+fxN(I)+' A  ·  R = '+fxN(R)+' Ω por elemento',[[I,0,0],[R,1,0]])]; });
+FX('MTBF, MTTR y disponibilidad inherente',(g,s,o)=>{ const t=g('kp_t'),n=g('kp_n'),r=g('kp_r'); if(!(t>0&&n>0&&r>=0)) return null; const mtbf=t/n,mttr=r/n,d=100*mtbf/(mtbf+mttr);
+  return [ST('MTBF y MTTR','MTBF = tiempo operativo / fallas;  MTTR = horas de reparación / fallas','MTBF = '+fxN(t)+' / '+fxN(n)+'\nMTTR = '+fxN(r)+' / '+fxN(n),'MTBF = '+fxN(mtbf)+' h  ·  MTTR = '+fxN(mttr)+' h',[[mtbf,0,0],[mttr,1,0]]),
+   ST('Disponibilidad inherente','D = MTBF / (MTBF + MTTR) · 100','D = '+fxN(mtbf)+' / ('+fxN(mtbf)+' + '+fxN(mttr)+') · 100','D = '+fxN(d)+' %',[[d,2,0]])]; });
+FX('Disponibilidad operacional',(g,s,o)=>{ const p=g('kd_p'),a=g('kd_a')||0,b=g('kd_b')||0; if(!(p>0)) return null; const d=Math.max(0,100*(1-(a+b)/p));
+  return [ST('Disponibilidad','D = (1 − (paradas planificadas + no planificadas) / tiempo programado) · 100','D = (1 − ('+fxN(a)+' + '+fxN(b)+') / '+fxN(p)+') · 100','D = '+fxN(d)+' %',[[d,0,0]])]; });
+FX('OEE: eficiencia global del equipo',(g,s,o)=>{ const d=g('ko_d'),r=g('ko_r'),c=g('ko_c'); if([d,r,c].some(x=>isNaN(x)||x<=0)) return null; const v=d*r*c/10000;
+  return [ST('OEE','OEE = Disponibilidad · Rendimiento · Calidad','OEE = '+fxN(d)+' % · '+fxN(r)+' % · '+fxN(c)+' % / 10 000','OEE = '+fxN(v)+' %',[[v,0,0]])]; });
+FX('Confiabilidad R(t)',(g,s,o)=>{ const m=g('kr_m'),t=g('kr_t'); if(!(m>0&&t>=0)) return null; const R=100*Math.exp(-t/m);
+  return [ST('Confiabilidad','R(t) = e^(−t / MTBF) · 100','R = e^(−'+fxN(t)+' / '+fxN(m)+') · 100','R = '+fxN(R)+' %  (probabilidad de falla '+fxN(100-R)+' %)',[[R,0,0],[100-R,1,0]])]; });
+FX('Cumplimiento del plan preventivo',(g,s,o)=>{ const p=g('kc_p'),e=g('kc_e'),t=g('kc_t')||0; if(!(p>0&&e>=0)) return null; const c=100*e/p;
+  return [ST('Cumplimiento a tiempo','% a tiempo = hechas a tiempo / programadas · 100','% = '+fxN(e)+' / '+fxN(p)+' · 100','% a tiempo = '+fxN(c)+' %',[[c,0,0]]),
+   ST('Realizadas en total','% realizadas = (a tiempo + tarde) / programadas · 100','% = ('+fxN(e)+' + '+fxN(t)+') / '+fxN(p)+' · 100','% realizadas = '+fxN(100*(e+t)/p)+' %',[[100*(e+t)/p,1,0]])]; });
+FX('Backlog en semanas',(g,s,o)=>{ const h=g('kb_h'),t=g('kb_t'),w=g('kb_s'); if(!(h>=0&&t>0&&w>0)) return null; const x=h/(t*w);
+  return [ST('Backlog','Semanas = horas pendientes / (técnicos · horas útiles por técnico)','Semanas = '+fxN(h)+' / ('+fxN(t)+' · '+fxN(w)+')','Backlog = '+fxN(x)+' semanas',[[x,0,0]])]; });
+FX('Relación preventivo y correctivo',(g,s,o)=>{ const p=g('kv_p'),c=g('kv_c'); if(!(p>=0&&c>=0&&p+c>0)) return null; const x=100*p/(p+c);
+  return [ST('Trabajo planificado','% planificado = preventivas / (preventivas + correctivas) · 100','% = '+fxN(p)+' / ('+fxN(p)+' + '+fxN(c)+') · 100','Planificado = '+fxN(x)+' %  (correctivo '+fxN(100-x)+' %)',[[x,0,0],[100-x,1,0]])]; });
+
+/* ===== v5.9 · bloque A: instrumentación, calefacción, motor y variadores ===== */
+const fxI=x=>fmtSig(x,4);
+FX('Lazo 4-20 mA y unidades de ingeniería',(g,s,o)=>{
+  const ma=g('l_ma'),eu=g('l_eu'),mn=g('l_min'),mx=g('l_max'),ok=!isNaN(mn)&&!isNaN(mx)&&mx!==mn;
+  if(!isNaN(ma)){
+    const pct=(ma-4)/16*100, r=[ST('Porcentaje del rango','% = (mA − 4) / 16 · 100','% = ('+fxN(ma)+' − 4) / 16 · 100','% = '+fxN(pct)+' %',[[pct,0,0]])]; let i=1;
+    if(ok){ const v=mn+(ma-4)/16*(mx-mn); r.push(ST('Valor del proceso','Valor = Vmín + (mA − 4) / 16 · (Vmáx − Vmín)','Valor = '+fxN(mn)+' + ('+fxN(ma)+' − 4) / 16 · ('+fxN(mx)+' − '+fxN(mn)+')','Valor = '+fxN(v),[[v,1,0]])); i=2; }
+    r.push(ST('Tensión sobre 250 Ω','V = I · R','V = '+fxN(ma)+' mA · 250 Ω','V = '+fxN(ma*0.25)+' V',[[ma*0.25,i,0]])); return r;
+  }
+  if(!isNaN(eu)&&ok){ const pct=(eu-mn)/(mx-mn)*100, c=4+pct*0.16;
+    return [ST('Porcentaje del rango','% = (Valor − Vmín) / (Vmáx − Vmín) · 100','% = ('+fxN(eu)+' − '+fxN(mn)+') / ('+fxN(mx)+' − '+fxN(mn)+') · 100','% = '+fxN(pct)+' %',[[pct,1,0]]),
+      ST('Corriente','mA = 4 + % · 0,16','mA = 4 + '+fxN(pct)+' · 0,16','mA = '+fxN(c)+' mA',[[c,0,0]]),
+      ST('Tensión sobre 250 Ω','V = I · R','V = '+fxN(c)+' mA · 250 Ω','V = '+fxN(c*0.25)+' V',[[c*0.25,2,0]])]; }
+  return null; });
+FX('Carga máxima del lazo 4-20 mA',(g,s,o)=>{
+  const vs=g('c_vs'),vm=g('c_vm'),r=g('c_r'); if(isNaN(vs)||isNaN(vm)) return null;
+  const rm=(vs-vm)/0.02, st=[ST('Resistencia máxima','Rmáx = (Vfuente − Vmín transmisor) / 0,020 A','Rmáx = ('+fxN(vs)+' − '+fxN(vm)+') / 0,020','Rmáx = '+fxN(rm)+' Ω',[[rm,0,0]])];
+  if(!isNaN(r)) st.push(ST('Tensión que le llega al transmisor','V = Vfuente − 0,020 · R','V = '+fxN(vs)+' − 0,020 · '+fxN(r),'V = '+fxN(vs-0.02*r)+' V',[[vs-0.02*r,1,0]]));
+  return st; });
+FX('Pt100: temperatura y resistencia',(g,s,o)=>{
+  const A=3.9083e-3,B=-5.775e-7,t=g('p_t'),r=g('p_r');
+  if(!isNaN(t)){ if(t<0||t>850) return null; const R=100*(1+A*t+B*t*t);
+    return [ST('Resistencia (Callendar–Van Dusen, 0 a 850 °C)','R = 100 · (1 + A·t + B·t²)    A = 3,9083·10⁻³, B = −5,775·10⁻⁷','R = 100 · (1 + 0,0039083 · '+fxN(t)+' − 0,0000005775 · '+fxN(t)+'²)','R = '+fxN(R)+' Ω',[[R,0,0]])]; }
+  if(!isNaN(r)){ if(r<100||r>390.48) return null; const T=(-A+Math.sqrt(A*A-4*B*(1-r/100)))/(2*B);
+    return [ST('Temperatura (se despeja la ecuación)','t = (−A + √(A² − 4·B·(1 − R/100))) / (2·B)','t = (−0,0039083 + √(0,0039083² − 4 · (−5,775·10⁻⁷) · (1 − '+fxN(r)+'/100))) / (2 · (−5,775·10⁻⁷))','t = '+fxN(T)+' °C',[[T,0,0]])]; }
+  return null; });
+FX('Escalado de una entrada analógica',(g,s,o)=>{
+  const raw=g('s_raw'),r1=g('s_r1'),r2=g('s_r2'),e1=g('s_e1'),e2=g('s_e2'); if([raw,r1,r2,e1,e2].some(isNaN)||r1===r2) return null;
+  const p=(raw-r1)/(r2-r1), eu=e1+p*(e2-e1);
+  return [ST('Fracción del rango','p = (crudo − crudo4) / (crudo20 − crudo4)','p = ('+fxN(raw)+' − '+fxN(r1)+') / ('+fxN(r2)+' − '+fxN(r1)+')','p = '+fxN(p)+'  ('+fxN(p*100)+' %)',[[p*100,1,0]]),
+    ST('Unidades de ingeniería','Valor = U4 + p · (U20 − U4)','Valor = '+fxN(e1)+' + '+fxN(p)+' · ('+fxN(e2)+' − '+fxN(e1)+')','Valor = '+fxN(eu),[[eu,0,0]])]; });
+FX('Presión de una columna de líquido',(g,s,o)=>{
+  const h=g('h_h'),d=g('h_d'); if(isNaN(h)||isNaN(d)) return null; const k=d*9.80665*h/1000;
+  return [ST('Presión hidrostática','P = ρ · g · h / 1000   (kPa)','P = '+fxN(d)+' · 9,80665 · '+fxN(h)+' / 1000','P = '+fxN(k)+' kPa',[[k,0,0]]),
+    ST('Otras unidades','bar = kPa / 100;  psi = kPa / 6,894757','bar = '+fxN(k)+' / 100;  psi = '+fxN(k)+' / 6,894757','P = '+fxN(k/100)+' bar = '+fxN(k/6.894757)+' psi',[[k/100,1,0],[k/6.894757,2,0]])]; });
+FX('Conversión de presión',(g,s,o)=>{
+  const x=g('u_v'),i=parseInt(fxS('u_u'),10); if(isNaN(x)||!PRES[i]) return null; const kpa=x*PRES[i][1];
+  const j1=i===0?1:0, j2=(i===0||i===1)?2:1; const idx=j=>j<i?j:j-1;
+  return [ST('Pasar a kPa (unidad base)','kPa = valor × factor de la unidad de origen','kPa = '+fxN(x)+' × '+fxN(PRES[i][1])+' ('+PRES[i][0]+')','kPa = '+fxN(kpa),[]),
+    ST('Pasar a cada unidad','destino = kPa / factor de la unidad de destino','Ej.: '+PRES[j1][0]+' = '+fxN(kpa)+' / '+fxN(PRES[j1][1])+'\nEj.: '+PRES[j2][0]+' = '+fxN(kpa)+' / '+fxN(PRES[j2][1]),fxN(kpa/PRES[j1][1])+' '+PRES[j1][0]+' · '+fxN(kpa/PRES[j2][1])+' '+PRES[j2][0],[[kpa/PRES[j1][1],idx(j1),0],[kpa/PRES[j2][1],idx(j2),0]])]; });
+FX('Conversión de temperatura',(g,s,o)=>{
+  const x=g('t_v'),u=fxS('t_u'); if(isNaN(x)) return null;
+  const c=u==='c'?x:(u==='f'?(x-32)*5/9:x-273.15);
+  const a=u==='c'?'°C = '+fxN(x):(u==='f'?'°C = ('+fxN(x)+' − 32) · 5/9':'°C = '+fxN(x)+' − 273,15');
+  return [ST('A grados Celsius','°C = (°F − 32) · 5/9  ·  °C = K − 273,15',a,'°C = '+fxN(c),[[c,0,0]]),
+    ST('A Fahrenheit y Kelvin','°F = °C · 9/5 + 32;  K = °C + 273,15','°F = '+fxN(c)+' · 9/5 + 32;  K = '+fxN(c)+' + 273,15','°F = '+fxN(c*9/5+32)+' · K = '+fxN(c+273.15),[[c*9/5+32,1,0],[c+273.15,2,0]])]; });
+/* --- Calefacción --- */
+FX('Densidad de potencia (W/cm²)',(g,s,o)=>{
+  const gf=s('c_g'),a=g('c_a'),b=g('c_b'),P=g('c_p'); if([a,b,P].some(x=>isNaN(x)||x<=0)) return null;
+  const cil=gf==='cil', area=cil?Math.PI*a*b/100:a*b/100, w=P/area;
+  return [ST('Área calentada','Cilíndrica: A = π · D · L / 100  ·  Plana: A = ancho · largo / 100   (cm²)',cil?'A = π · '+fxN(a)+' · '+fxN(b)+' / 100':'A = '+fxN(a)+' · '+fxN(b)+' / 100','A = '+fxN(area)+' cm²',[[area,2,0]]),
+    ST('Densidad de potencia','W/cm² = P / A','W/cm² = '+fxN(P)+' / '+fxN(area),'W/cm² = '+fxN(w)+'  ('+fxN(w*6.4516)+' W/in²)',[[w,0,0],[w*6.4516,1,0]])]; });
+FX('Calentar un material: potencia y tiempo',(g,s,o)=>{
+  const mat=MATS[parseInt(s('m_m'),10)]; if(!mat) return null;
+  let mass=g('m_kg'); const vol=g('m_l'),st=[]; let tx='';
+  if(isNaN(mass)&&!isNaN(vol)){ mass=vol*mat[2]/1000; tx='m = '+fxN(vol)+' L · '+fxN(mat[2])+' / 1000 = '+fxN(mass)+' kg\n'; }
+  const Ti=g('m_ti'),Tf=g('m_tf'); if(isNaN(mass)||isNaN(Ti)||isNaN(Tf)||mass<=0||Tf<=Ti) return null;
+  let eta=g('m_e'); eta=(isNaN(eta)||eta<=0)?0.85:eta/100; let mg=g('m_mg'); mg=isNaN(mg)?0.2:mg/100;
+  const Q=mass*mat[1]*(Tf-Ti);
+  st.push(ST('Energía para calentar','Q = m · cp · (Tf − Ti)',tx+'Q = '+fxN(mass)+' kg · '+fxN(mat[1])+' J/kg·K · ('+fxN(Tf)+' − '+fxN(Ti)+')','Q = '+fxN(Q)+' J = '+fxN(Q/3.6e6)+' kWh',[[Q/3.6e6,0,0]]));
+  let i=2; const t=g('m_t'),Pd=g('m_p');
+  if(!isNaN(t)&&t>0){ const P=Q/(t*60)/eta*(1+mg)/1000;
+    st.push(ST('Potencia para el tiempo deseado','P = Q / (t · 60) / η · (1 + margen) / 1000','P = '+fxN(Q)+' / ('+fxN(t)+' · 60) / '+fxN(eta)+' · (1 + '+fxN(mg)+') / 1000','P = '+fxN(P)+' kW',[[P,i,0]])); i++; }
+  if(!isNaN(Pd)&&Pd>0){ const min=Q/(Pd*1000*eta)/60;
+    st.push(ST('Tiempo con la potencia disponible','t = Q / (P · 1000 · η) / 60   (min)','t = '+fxN(Q)+' / ('+fxN(Pd)+' · 1000 · '+fxN(eta)+') / 60','t = '+fxN(min)+' min',[[min>120?min/60:min,i,0]])); }
+  return st; });
+FX('Calentador en línea (fluido en flujo)',(g,s,o)=>{
+  const fl=FLUIDOS[parseInt(s('e_f'),10)]; if(!fl) return null; const q=g('e_q'),ti=g('e_ti'),to=g('e_to');
+  let eta=g('e_e'); eta=(isNaN(eta)||eta<=0)?0.9:eta/100; if([q,ti,to].some(isNaN)||q<=0||to<=ti) return null;
+  const mdot=q/60*fl[2], P=mdot*fl[1]*(to-ti)/eta;
+  return [ST('Caudal másico','ṁ = (Q / 60) · ρ   (kg/s)','ṁ = ('+fxN(q)+' / 60) · '+fxN(fl[2]),'ṁ = '+fxN(mdot)+' kg/s',[]),
+    ST('Potencia','P = ṁ · cp · (Tout − Tin) / η','P = '+fxN(mdot)+' · '+fxN(fl[1])+' · ('+fxN(to)+' − '+fxN(ti)+') / '+fxN(eta),'P = '+fxN(P)+' W = '+fxN(P/1000)+' kW',[[P/1000,0,0],[P,1,0]])]; });
+FX('Alambre de resistencia (aleaciones)',(g,s,o)=>{
+  const al=ALLOYS[parseInt(s('w_a'),10)]; if(!al) return null; let d=g('w_dm'); if(isNaN(d)||d<=0) d=AWG[parseInt(s('w_g'),10)][1];
+  const P=g('w_p'),V=g('w_v'); if([P,V].some(x=>isNaN(x)||x<=0)) return null;
+  const R=V*V/P,A=Math.PI*d*d/4,L=R*A/al[1],mass=A*L*al[2],S=Math.PI*d*L*10,load=P/S,I=P/V;
+  return [ST('Resistencia necesaria','R = V² / P','R = '+fxN(V)+'² / '+fxN(P),'R = '+fxN(R)+' Ω',[[R,0,0]]),
+    ST('Sección y longitud del alambre','A = π · d² / 4 (mm²);  L = R · A / ρ  (ρ = '+fxN(al[1])+' Ω·mm²/m)','A = π · '+fxN(d)+'² / 4 = '+fxN(A)+' mm²\nL = '+fxN(R)+' · '+fxN(A)+' / '+fxN(al[1]),'L = '+fxN(L)+' m',[[L,1,0]]),
+    ST('Masa y carga superficial','m = A · L · densidad;  W/cm² = P / (π · d · L · 10)','m = '+fxN(A)+' · '+fxN(L)+' · '+fxN(al[2])+' = '+fxN(mass)+' g\nW/cm² = '+fxN(P)+' / (π · '+fxN(d)+' · '+fxN(L)+' · 10)','Carga = '+fxN(load)+' W/cm²',[[mass,2,0],[load,3,0]]),
+    ST('Corriente y densidad de corriente','I = P / V;  J = I / A','I = '+fxN(P)+' / '+fxN(V)+';  J = '+fxN(I)+' / '+fxN(A),'I = '+fxN(I)+' A · J = '+fxN(I/A)+' A/mm²',[[I,4,0],[I/A,5,0]])]; });
+/* --- Motor --- */
+FX('Cambio de frecuencia (50 Hz y 60 Hz)',(g,s,o)=>{
+  const f0=g('mt_f0'),f1=g('mt_f1'),v0=g('mt_v0'),v1=g('mt_v1'),n0=g('mt_n0'); if([f0,f1,v0,v1].some(x=>isNaN(x)||x<=0)) return null;
+  const ratio=(v1/f1)/(v0/f0), st=[]; let i=0;
+  if(n0>0){ st.push(ST('RPM con la nueva frecuencia','n₂ ≈ n₁ · f₂ / f₁','n₂ ≈ '+fxN(n0)+' · '+fxN(f1)+' / '+fxN(f0),'n₂ ≈ '+fxN(n0*f1/f0)+' rpm',[[n0*f1/f0,0,0]])); i=1; }
+  st.push(ST('Relación V/f frente a la de placa','V/f = (V₂ / f₂) / (V₁ / f₁)','V/f = ('+fxN(v1)+' / '+fxN(f1)+') / ('+fxN(v0)+' / '+fxN(f0)+')','V/f = '+fxN(ratio*100)+' %',[[ratio*100,i,1]]));
+  st.push(ST('Tensión para igual V/f','V₂ = V₁ · f₂ / f₁','V₂ = '+fxN(v0)+' · '+fxN(f1)+' / '+fxN(f0),'V₂ = '+fxN(v0*f1/f0)+' V',[[v0*f1/f0,i+1,0]]));
+  if(ratio<=1) st.push(ST('Par y potencia disponibles','par ≈ V/f;  potencia ≈ V/f · f₂ / f₁','par ≈ '+fxN(ratio*100)+' %;  potencia ≈ '+fxN(ratio)+' · '+fxN(f1)+' / '+fxN(f0),'Par ≈ '+fxN(ratio*100)+' %, potencia ≈ '+fxN(ratio*f1/f0*100)+' %',[[ratio*100,i+2,0],[ratio*f1/f0*100,i+3,0]]));
+  return st; });
+FX('Resistencia del devanado y temperatura (cobre)',(g,s,o)=>{
+  const r1=g('mt_r1'),t1=g('mt_t1'),r2=g('mt_r2'),t2=g('mt_t2'); if(!(r1>0)||isNaN(t1)) return null; const st=[]; let i=0;
+  if(r2>0){ const T=r2/r1*(234.5+t1)-234.5; st.push(ST('Temperatura del devanado','T = R₂ / R₁ · (234,5 + T₁) − 234,5','T = '+fxN(r2)+' / '+fxN(r1)+' · (234,5 + '+fxN(t1)+') − 234,5','T = '+fxN(T)+' °C',[[T,0,0]])); i=1; }
+  if(!isNaN(t2)){ const R=r1*(234.5+t2)/(234.5+t1); st.push(ST('Resistencia a otra temperatura','R₂ = R₁ · (234,5 + T₂) / (234,5 + T₁)','R₂ = '+fxN(r1)+' · (234,5 + '+fxN(t2)+') / (234,5 + '+fxN(t1)+')','R₂ = '+fxN(R)+' Ω',[[R,i,0]])); }
+  return st.length?st:null; });
+FX('Aislamiento corregido a 40 °C',(g,s,o)=>{
+  const ri=g('mt_ri'),ti=g('mt_ti'),vn=g('mt_vn'); if(!(ri>0)||isNaN(ti)) return null;
+  const r40=ri*Math.pow(0.5,(40-ti)/10), mn=1+(vn>0?vn/1000:0);
+  return [ST('Corrección a 40 °C (se duplica cada 10 °C de descenso)','R₄₀ = R · 0,5^((40 − T) / 10)','R₄₀ = '+fxN(ri)+' · 0,5^((40 − '+fxN(ti)+') / 10)','R₄₀ = '+fxN(r40)+' MΩ',[[r40,0,0]]),
+    ST('Mínimo de referencia (IEEE 43)','Rmín = kV nominal + 1 MΩ','Rmín = '+fxN(vn>0?vn/1000:0)+' + 1','Rmín ≈ '+fxN(mn)+' MΩ',[[mn,1,0]])]; });
+FX('Índice de polarización',(g,s,o)=>{
+  const a=g('mt_p1'),b=g('mt_p10'); if(!(a>0)||!(b>0)) return null; const pi=b/a;
+  return [ST('Índice de polarización','PI = R(10 min) / R(1 min)','PI = '+fxN(b)+' / '+fxN(a),'PI = '+fxN(pi),[[pi,0,0]])]; });
+FX('Desbalance de tensión y reducción de capacidad',(g,s,o)=>{
+  const a=g('mt_u1'),b=g('mt_u2'),c=g('mt_u3'); if([a,b,c].some(x=>isNaN(x)||x<=0)) return null;
+  const avg=(a+b+c)/3, dev=Math.max(Math.abs(a-avg),Math.abs(b-avg),Math.abs(c-avg)), pct=dev/avg*100;
+  const st=[ST('Promedio','Vprom = (V₁₂ + V₂₃ + V₁₃) / 3','Vprom = ('+fxN(a)+' + '+fxN(b)+' + '+fxN(c)+') / 3','Vprom = '+fxN(avg)+' V',[[avg,1,0]]),
+    ST('Desbalance (NEMA MG1)','% = máxima desviación / promedio · 100','% = '+fxN(dev)+' / '+fxN(avg)+' · 100','% = '+fxN(pct)+' %',[[pct,0,0]])];
+  if(pct<=5){ const d=derate(pct); st.push(ST('Capacidad del motor','Se interpola la curva de reducción de NEMA (1 % → 100 %, 2 % → 95 %, 3 % → 88 %, 4 % → 82 %, 5 % → 75 %)','Con '+fxN(pct)+' % de desbalance','Capacidad ≈ '+fxN(d*100)+' %',[[d*100,2,0]])); }
+  return st; });
+/* --- Variadores --- */
+FX('Cálculo de RPM actual con variador',(g,s,o)=>{
+  const p=parseInt(s('vr_po'),10),fo=g('vr_f'),np=g('vr_np'),fp=g('vr_fp'),ld=g('vr_ld'),ir=g('vr_i'),nt=g('vr_nt'); if(!(fp>0)) return null;
+  const nsN=120*fp/p,dn=np>0?Math.max(0,nsN-np):0,L=(ld>=0?ld:100)/100,sl=dn*L;
+  const st=[ST('RPM sincrónica de placa','ns = 120 · f / polos','ns = 120 · '+fxN(fp)+' / '+p,'ns = '+fxN(nsN)+' rpm',[[nsN,0,0]])]; let i=1;
+  if(np>0){ st.push(ST('Deslizamiento nominal','Δn = ns − n placa','Δn = '+fxN(nsN)+' − '+fxN(np),'Δn = '+fxN(dn)+' rpm',[[dn,i,0]])); i++; }
+  if(fo>0){ const ns=120*fo/p,nr=Math.max(0,ns-sl);
+    st.push(ST('RPM con la frecuencia del variador','ns = 120 · f / polos;  n real = ns − Δn · carga','ns = 120 · '+fxN(fo)+' / '+p+' = '+fxN(ns)+' rpm\nn real = '+fxN(ns)+' − '+fxN(dn)+' · '+fxN(L),'n real ≈ '+fxN(nr)+' rpm',[[ns,i,0],[nr,i+1,0]])); i+=2;
+    if(ns>0) i++;
+    if(ir>0) st.push(ST('Salida del reductor','n salida = n real / i','n salida = '+fxN(nr)+' / '+fxN(ir),'n salida = '+fxN(nr/ir)+' rpm',[[nr/ir,i,0]])), i++; }
+  if(nt>0){ const fr=(nt+sl)*p/120; st.push(ST('Frecuencia para unas rpm deseadas','f = (n deseada + Δn · carga) · polos / 120','f = ('+fxN(nt)+' + '+fxN(sl)+') · '+p+' / 120','f = '+fxN(fr)+' Hz',[[fr,i,1]])); }
+  return st; });
+FX('Par, potencia y tensión según la frecuencia',(g,s,o)=>{
+  const p=g('vp_p'),n=g('vp_n'),fb=g('vp_fb'),vn=g('vp_vn'),fo=g('vp_f'); if(!(p>0)||!(n>0)||!(fb>0)) return null;
+  const kw=kwDe(p,s('vp_u')),Tn=9550*kw/n;
+  const st=[ST('Par nominal','T = 9550 · P(kW) / n',(s('vp_u')==='hp'?'P = '+fxN(p)+' HP · 0,746 = '+fxN(kw)+' kW\n':'')+'T = 9550 · '+fxN(kw)+' / '+fxN(n),'T = '+fxN(Tn)+' N·m',[[Tn,0,0],[kw,1,0]])];
+  if(fo>0){ const par=fo<=fb?100:100*fb/fo, pot=fo<=fb?100*fo/fb:100;
+    st.push(ST('Par y potencia a la frecuencia de trabajo','Hasta la base: par 100 %, potencia = f / fb.  Sobre la base: potencia 100 %, par = fb / f','par = '+fxN(par)+' %;  potencia = '+fxN(pot)+' %','Par '+fxN(Tn*par/100)+' N·m · potencia '+fxN(kw*pot/100)+' kW',[[Tn*par/100,2,0],[kw*pot/100,3,0]]));
+    if(vn>0) st.push(ST('Tensión de salida','V = Vn · mín(1, f / fb)','V = '+fxN(vn)+' · '+fxN(Math.min(1,fo/fb)),'V ≈ '+fxN(vn*Math.min(1,fo/fb))+' V',[[vn*Math.min(1,fo/fb),4,0]])); }
+  return st; });
+FX('Parámetros para programar el variador',(g,s,o)=>{
+  const V=g('vg_v'),I=g('vg_i'),fp=g('vg_f'),n=g('vg_n'),P=g('vg_p'); if(!(V>0)||!(fp>0)) return null; const st=[]; let i=2;
+  if(I>0){ st.push(ST('Límite de corriente','Imín = 1,1 · I placa;  Imáx = 1,5 · I placa','Imín = 1,1 · '+fxN(I)+';  Imáx = 1,5 · '+fxN(I),fxN(I*1.1)+' a '+fxN(I*1.5)+' A',[[I*1.1,i,0],[I*1.5,i,1]])); i++; }
+  if(n>0){ const pe=Math.max(2,2*Math.round(120*fp/n/2)),ns=120*fp/pe;
+    st.push(ST('Polos y sincrónica','polos = 120 · f / n, redondeado al par más cercano;  ns = 120 · f / polos','polos = 120 · '+fxN(fp)+' / '+fxN(n)+' → '+pe+'\nns = 120 · '+fxN(fp)+' / '+pe,'polos '+pe+' · ns = '+fxN(ns)+' rpm',[[pe,i,0],[ns,i+1,0]]));
+    st.push(ST('Deslizamiento','Δn = ns − n;  Δf = Δn / ns · f','Δn = '+fxN(ns)+' − '+fxN(n)+';  Δf = '+fxN(ns-n)+' / '+fxN(ns)+' · '+fxN(fp),'Δn = '+fxN(ns-n)+' rpm = '+fxN((ns-n)/ns*fp)+' Hz',[[ns-n,i+2,0],[(ns-n)/ns*fp,i+2,1]]));
+    if(P>0) st.push(ST('Par nominal','T = 9550 · P / n','T = 9550 · '+fxN(P)+' / '+fxN(n),'T = '+fxN(9550*P/n)+' N·m',[[9550*P/n,i+3,0]])); }
+  if(!st.length) return null; return st; });
+FX('Selección del variador',(g,s,o)=>{
+  const I=g('vs_in'),fac=parseFloat(s('vs_tc')),T=g('vs_t'),alt=g('vs_a'); if(!(I>0)) return null;
+  const Tt=isNaN(T)?40:T, At=isNaN(alt)?0:alt, dT=1-0.02*Math.max(0,Tt-40), dA=1-0.01*Math.max(0,(At-1000)/100), der=Math.max(0.3,dT*dA), im=I*fac/der;
+  return [ST('Derating','dT = 1 − 0,02 · (T − 40);  dA = 1 − 0,01 · (alt − 1000) / 100;  der = dT · dA','dT = 1 − 0,02 · máx(0, '+fxN(Tt)+' − 40) = '+fxN(dT)+'\ndA = 1 − 0,01 · máx(0, ('+fxN(At)+' − 1000) / 100) = '+fxN(dA),'der = '+fxN(der)+'  ('+fxN(der*100)+' %)',[[der*100,1,0]]),
+    ST('Corriente mínima del variador','Imín = I motor · factor de carga / der','Imín = '+fxN(I)+' · '+fxN(fac)+' / '+fxN(der),'Imín = '+fxN(im)+' A',[[im,0,0]])]; });
+FX('Tiempo de aceleración y rampa',(g,s,o)=>{
+  const J=g('va_j'),n=g('va_n'),Tn=g('va_tn'),pt=g('va_pt'),tl=g('va_tl'); if(!(J>0)||!(n>0)||!(Tn>0)) return null;
+  const ta=Tn*((pt>0?pt:150)/100)-(tl>0?tl:0); if(!(ta>0)) return null; const w=2*Math.PI*n/60,t=J*w/ta;
+  return [ST('Par acelerante','Ta = Tn · (% disponible / 100) − Tcarga','Ta = '+fxN(Tn)+' · '+fxN(pt>0?pt:150)+' / 100 − '+fxN(tl>0?tl:0),'Ta = '+fxN(ta)+' N·m',[[ta,2,0]]),
+    ST('Velocidad angular','ω = 2π · n / 60','ω = 2π · '+fxN(n)+' / 60','ω = '+fxN(w)+' rad/s',[[w,3,0]]),
+    ST('Tiempo de aceleración','t = J · ω / Ta','t = '+fxN(J)+' · '+fxN(w)+' / '+fxN(ta),'t = '+fxN(t)+' s · rampa sugerida ≈ '+fxN(t*1.2)+' s',[[t,0,0],[t*1.2,1,0]])]; });
+FX('Frenado: energía y resistencia',(g,s,o)=>{
+  const J=g('vb_j'),n=g('vb_n'),t=g('vb_t'),vc=g('vb_vc'),c=g('vb_c'); if(!(J>0)||!(n>0)||!(t>0)) return null;
+  const w=2*Math.PI*n/60,E=0.5*J*w*w,Pm=E/t,Pp=2*Pm;
+  const st=[ST('Energía cinética','E = ½ · J · ω²;  ω = 2π · n / 60','ω = '+fxN(w)+' rad/s\nE = 0,5 · '+fxN(J)+' · '+fxN(w)+'²','E = '+fxN(E/1000)+' kJ',[[E/1000,0,0]]),
+    ST('Potencia de frenado','Pmedia = E / t;  Ppico ≈ 2 · Pmedia','Pmedia = '+fxN(E)+' / '+fxN(t)+' = '+fxN(Pm/1000)+' kW','Ppico ≈ '+fxN(Pp/1000)+' kW',[[Pm/1000,1,0],[Pp/1000,2,0]])]; let i=3;
+  if(vc>0){ st.push(ST('Resistencia máxima','R ≤ Vchopper² / Ppico','R ≤ '+fxN(vc)+'² / '+fxN(Pp),'R ≤ '+fxN(vc*vc/Pp)+' Ω',[[vc*vc/Pp,i,0]])); i++; }
+  if(c>0) st.push(ST('Potencia continua de la resistencia','P = E · frenados por hora / 3600','P = '+fxN(E)+' · '+fxN(c)+' / 3600','P ≈ '+fxN(E*c/3600)+' W',[[E*c/3600,i,0]]));
+  return st; });
+FX('Reductor y salida de la máquina',(g,s,o)=>{
+  const p=parseInt(s('vd_po'),10),fo=g('vd_f'),i=g('vd_i'),e=g('vd_e'),tm=g('vd_tm'),nm=g('vd_nm'); if(!(i>0)) return null;
+  const nmot=nm>0?nm:(fo>0?120*fo/p:NaN); if(isNaN(nmot)) return null; const eta=(e>0?e:100)/100;
+  const st=[ST('RPM del motor','n = 120 · f / polos   (o la que escribiste)',nm>0?'n = '+fxN(nm)+' rpm (dato)':'n = 120 · '+fxN(fo)+' / '+p,'n = '+fxN(nmot)+' rpm',[[nmot,0,0]]),
+    ST('RPM a la salida','n salida = n / i','n salida = '+fxN(nmot)+' / '+fxN(i),'n salida = '+fxN(nmot/i)+' rpm',[[nmot/i,1,0]])];
+  if(tm>0) st.push(ST('Par y potencia a la salida','T salida = T · i · η;  P = T · n / 9550 · η','T salida = '+fxN(tm)+' · '+fxN(i)+' · '+fxN(eta)+';  P = '+fxN(tm)+' · '+fxN(nmot)+' / 9550 · '+fxN(eta),'T = '+fxN(tm*i*eta)+' N·m · P = '+fxN(tm*nmot/9550*eta)+' kW',[[tm*i*eta,2,0],[tm*nmot/9550*eta,3,0]]));
+  return st; });
+FX('Ahorro de energía en bombas y ventiladores',(g,s,o)=>{
+  const P=g('vv_p'),v=g('vv_v'),k=g('vv_k'),e=g('vv_e'),h=g('vv_h'),c=g('vv_c'); if(!(P>0)||!(v>0)) return null;
+  const eta=(e>0?e:100)/100,Pv=P*Math.pow(v/100,3)/eta,Ps=P*((k>0?k:85)/100),ah=Ps-Pv;
+  const st=[ST('Potencia con variador (ley cúbica)','P = Pn · (v / 100)³ / η','P = '+fxN(P)+' · ('+fxN(v)+' / 100)³ / '+fxN(eta),'P = '+fxN(Pv)+' kW',[[Pv,0,0]]),
+    ST('Potencia sin variador y ahorro','Psin = Pn · % / 100;  ahorro = Psin − Pcon','Psin = '+fxN(P)+' · '+fxN(k>0?k:85)+' / 100 = '+fxN(Ps)+' kW\nahorro = '+fxN(Ps)+' − '+fxN(Pv),'Ahorro = '+fxN(ah)+' kW',[[Ps,1,0],[ah,2,0]])];
+  if(h>0){ st.push(ST('Energía ahorrada','kWh = ahorro · horas/día · 30','kWh = '+fxN(ah)+' · '+fxN(h)+' · 30','Ahorro = '+fxN(ah*h*30)+' kWh por 30 días',[[ah*h*30,4,0]]));
+    if(c>0) st.push(ST('Dinero ahorrado','Costo = kWh · tarifa','Costo = '+fxN(ah*h*30)+' · '+fxN(c),'Ahorro = '+fxN(ah*h*30*c)+' por 30 días',[[ah*h*30*c,5,0]])); }
+  return st; });
+FX('Bus de corriente continua del variador',(g,s,o)=>{
+  const v=g('vc_v'); if(!(v>0)) return null; const lo=v*1.35,hi=v*Math.SQRT2;
+  return [ST('Bus CC esperado','Con carga ≈ 1,35 · V;  en reposo = √2 · V','Con carga = 1,35 · '+fxN(v)+';  en reposo = 1,414 · '+fxN(v),'≈ '+fxN(lo)+' V con carga · ≈ '+fxN(hi)+' V en reposo',[[lo,0,0],[hi,1,0]])]; });
+
+/* ===== v5.9 · bloque B: neumática, hidráulica, redes, indicadores, armónicos, conversiones ===== */
+const FXU={
+ cu5:[['W',1],['kW',1000],['HP (mecánico)',745.7],['CV (métrico)',735.499],['BTU/h',0.293071],['kcal/h',1.163]],
+ cu6:[['J',1],['kJ',1000],['Wh',3600],['kWh',3.6e6],['kcal',4186.8],['BTU',1055.06]],
+ cu7:[['N·m',1],['kgf·m',9.80665],['lb·ft',1.35582],['lb·in',0.112985],['oz·in',0.00706155]],
+ cu8:[['T (tesla)',1],['mT',1e-3],['µT',1e-6],['G (gauss)',1e-4],['kG',0.1]],
+ cu9:[['° (grados)',1],['rad',180/Math.PI],['vueltas',360],['gon',0.9]]};
+function fxConv(id,units){ return (g,s,o)=>{ const v=g(id+'_v'); if(!isFinite(v)) return null; const a=units[+s(id+'_a')],b=units[+s(id+'_b')]; if(!a||!b) return null; const r=v*a[1]/b[1];
+  return [ST('Conversión por factores','valor destino = valor × (factor origen / factor destino)','destino = '+fxN(v)+' × ('+fxN(a[1])+' / '+fxN(b[1])+')    [factores respecto a '+units[0][0]+']','= '+fxN(r)+' '+b[0].split(' ')[0],[[r,0,0]])]; }; }
+FX('Potencia: kW, HP, CV y BTU/h',fxConv('cu5',FXU.cu5));
+FX('Energía: J, kWh, kcal y BTU',fxConv('cu6',FXU.cu6));
+FX('Par: N·m, kgf·m y lb·ft',fxConv('cu7',FXU.cu7));
+FX('Campo magnético: gauss y tesla',fxConv('cu8',FXU.cu8));
+FX('Ángulo: grados, radianes y vueltas',fxConv('cu9',FXU.cu9));
+FX('Prefijos del SI: convertidor',(g,s,o)=>{ const v=g('rc2_v'); if(!isFinite(v)) return null; const a=RC_SI[+s('rc2_a')],b=RC_SI[+s('rc2_b')]; if(!a||!b) return null; const r=v*a[1]/b[1];
+  return [ST('Por factores de 10','valor destino = valor × (factor origen / factor destino)','destino = '+fxN(v)+' × ('+a[1].toExponential()+' / '+b[1].toExponential()+')','= '+fxN(r)+' '+b[0].split(' ')[0],[[r,0,0]])]; });
+FX('Conversión de caudal',(g,s,o)=>{ const v=g('cq_v'),k=parseFloat(s('cq_u')); if(isNaN(v)||isNaN(k)) return null; const L=v*k;
+  return [ST('A litros por minuto','L/min = valor × factor de la unidad','L/min = '+fxN(v)+' × '+fxN(k),'= '+fxN(L)+' L/min',[[L,0,0]]),
+   ST('A las demás unidades','m³/h = L/min / 16,6667;  L/s = L/min / 60;  cfm = L/min / 28,3168;  gpm = L/min / 3,78541','m³/h = '+fxN(L)+' / 16,6667;  gpm = '+fxN(L)+' / 3,78541','= '+fxN(L/16.6667)+' m³/h · '+fxN(L/3.78541)+' gpm',[[L/16.6667,1,0],[L/3.78541,4,0]])]; });
+FX('Convertidor universal de unidades',(g,s,o)=>{ const cat=s('cv_c'),U=UNID[cat],i=parseInt(s('cv_u'),10),x=g('cv_v'); if(!U||!isFinite(x)||!U.u[i]) return null;
+  if(cat==='Temperatura') return [ST('Pasar por grados Celsius','°C = (°F − 32) · 5/9 · K − 273,15 · (°R − 491,67) · 5/9;  luego se pasa a la unidad pedida','Valor de origen: '+fxN(x)+' '+U.u[i][0],'Ver la tabla de resultados',[])];
+  const base=x*U.u[i][1], j=i===0?1:0, r=base/U.u[j][1];
+  return [ST('Pasar a la unidad base ('+U.b+')','base = valor × factor de la unidad de origen','base = '+fxN(x)+' × '+fxN(U.u[i][1]),'base = '+fxN(base)+' '+U.b,[]),
+    ST('Pasar a cada unidad','destino = base / factor de destino','Ej.: '+U.u[j][0]+' = '+fxN(base)+' / '+fxN(U.u[j][1]),'= '+fxN(r)+' '+U.u[j][0],[[r,1,0]])]; });
+FX('Resistencias y capacitores: serie y paralelo',(g,s,o)=>{
+  const v=[1,2,3,4].map(i=>g('pr7_'+i)).filter(x=>x>0); if(v.length<2) return null; const t=s('pr7_t'),m=s('pr7_m'), suma=(t==='r')===(m==='s');
+  const r=suma?v.reduce((a,b)=>a+b,0):1/v.reduce((a,b)=>a+1/b,0);
+  return [ST(suma?'Suma directa':'Suma de inversos','Resistencias en serie y capacitores en paralelo: Σ valores.  Resistencias en paralelo y capacitores en serie: 1 / Σ(1/valor)',suma?'Total = '+v.map(fxN).join(' + '):'Total = 1 / ('+v.map(x=>'1/'+fxN(x)).join(' + ')+')','Total = '+fxN(r)+'  (mismo prefijo)',[[r,0,0]])]; });
+FX('Resistencias normalizadas E12 y E24',(g,s,o)=>{ const v=g('rc3_v'); if(!(v>0)) return null; const a=rcNear(v,RC_E12),b=rcNear(v,RC_E24);
+  return [ST('Valor más cercano de cada serie','Se compara v/10ⁿ con los valores de la serie y gana el de menor |ln(v / valor)|','v = '+fxN(v)+' Ω → mantisa '+fxN(v/Math.pow(10,Math.floor(Math.log10(v)))),'E12 = '+rcFmtR(a)+' Ω · E24 = '+rcFmtR(b)+' Ω',[[a,0,0],[b,1,0]]),
+   ST('Diferencia con la serie E24','% = (E24 − v) / v · 100','% = ('+fxN(b)+' − '+fxN(v)+') / '+fxN(v)+' · 100','% = '+fxN((b-v)/v*100)+' %',[])]; });
+FX('Dimensionamiento de dispositivos de protección',(g,s,o)=>{ const Ib=g('cd11_b'),Iz=g('cd11_z'); if(!(Ib>0&&Iz>0)) return null; let In=null; for(let i=0;i<CB_IN.length;i++) if(CB_IN[i]>=Ib){ In=CB_IN[i]; break; } if(!In||In>Iz) return null;
+  return [ST('Calibre normalizado','In = primer valor normalizado ≥ Ib   (y debe cumplir Ib ≤ In ≤ Iz)','Ib = '+fxN(Ib)+' A → In = '+In+' A  (Iz = '+fxN(Iz)+' A)','In = '+In+' A',[[In,0,0]]),
+   ST('Corriente de actuación','I₂ = 1,45 · In   (debe ser ≤ 1,45 · Iz)','I₂ = 1,45 · '+In,'I₂ = '+fxN(1.45*In)+' A',[[1.45*In,1,0]])]; });
+FX('¿Estrella o triángulo con mi red?',(g,s,o)=>{ const a=g('mt2_a'),b=g('mt2_b'),r=g('mt2_r'); if(!(a>0&&b>0&&r>0)) return null; const t=r*0.06;
+  return [ST('Comparar la red con la placa (tolerancia ±6 %)','Si |Vred − Vmayor| ≤ 6 % → estrella;  si |Vred − Vmenor| ≤ 6 % → triángulo;  si no → no conectar','tolerancia = 0,06 · '+fxN(r)+' = '+fxN(t)+' V\n|'+fxN(r)+' − '+fxN(b)+'| = '+fxN(Math.abs(r-b))+' V;  |'+fxN(r)+' − '+fxN(a)+'| = '+fxN(Math.abs(r-a))+' V',Math.abs(r-b)<=t?'Estrella (Y)':(Math.abs(r-a)<=t?'Triángulo (Δ)':'No coincide con la placa'),[])]; });
+FX('Carga máxima del lazo 4-20 mA',FXS['Carga máxima del lazo 4-20 mA']);
+/* --- Instrumentación / válvulas / calidad de energía --- */
+FX('Coeficiente Cv de una válvula (líquidos)',(g,s,o)=>{ const q=g('cv_q'),dp=g('cv_p'),sg=g('cv_g'),n=g('cv_n'); if(!(q>0)||!(dp>0)||!(sg>0)) return null; const kv=q*Math.sqrt(sg/dp),cv=kv*1.156,ap=(n>0&&n<100)?n/100:0.7;
+  return [ST('Kv necesario','Kv = Q · √(SG / Δp)   (Q en m³/h, Δp en bar)','Kv = '+fxN(q)+' · √('+fxN(sg)+' / '+fxN(dp)+')','Kv = '+fxN(kv),[[kv,0,0]]),
+   ST('Cv necesario','Cv = 1,156 · Kv','Cv = 1,156 · '+fxN(kv),'Cv = '+fxN(cv),[[cv,1,0]]),
+   ST('Cv de la válvula a elegir','Cv válvula = Cv necesario / apertura normal','Cv = '+fxN(cv)+' / '+fxN(ap),'Cv válvula = '+fxN(cv/ap),[[cv/ap,2,0]])]; });
+FX('Pt100: resistencia y temperatura',(g,s,o)=>{ const A=3.9083e-3,B=-5.775e-7,C=-4.183e-12,t=g('pt_t'),r=g('pt_r');
+  if(isFinite(r)&&r>=18&&r<=390){ let T=(r-100)/0.3851; const R=x=>100*(1+A*x+B*x*x+(x<0?C*(x-100)*x*x*x:0)); for(let i=0;i<30;i++){ const d=(R(T+0.001)-R(T))/0.001; T-=(R(T)-r)/d; }
+    return [ST('Temperatura (se resuelve R(t) = R medida)','R = 100 · (1 + A·t + B·t² [+ C·(t − 100)·t³ si t < 0]);  se despeja t por iteración','R(t) = '+fxN(r)+' Ω  → t por aproximaciones sucesivas','t = '+fxN(T)+' °C',[[T,0,0]])]; }
+  if(isFinite(t)&&t>=-200&&t<=850){ const R=100*(1+A*t+B*t*t+(t<0?C*(t-100)*t*t*t:0));
+    return [ST('Resistencia (Callendar–Van Dusen)','R = 100 · (1 + A·t + B·t²)   con A = 3,9083·10⁻³ y B = −5,775·10⁻⁷','R = 100 · (1 + 0,0039083 · '+fxN(t)+' − 0,0000005775 · '+fxN(t)+'²)','R = '+fxN(R)+' Ω',[[R,0,0]])]; }
+  return null; });
+FX('THD de corriente o de tensión',(g,s,o)=>{ const i1=g('th_1'); if(!(i1>0)) return null; const hs=[3,5,7,9,11,13].map(n=>{ const x=g('th_'+n); return isFinite(x)&&x>0?x:0; }), sq=hs.reduce((a,x)=>a+x*x,0), thd=100*Math.sqrt(sq)/i1, tot=Math.sqrt(i1*i1+sq);
+  return [ST('THD','THD = √(I₃² + I₅² + I₇² + …) / I₁ · 100','Σ armónicos² = '+hs.filter(x=>x>0).map(x=>fxN(x)+'²').join(' + ')+' = '+fxN(sq)+'\nTHD = √'+fxN(sq)+' / '+fxN(i1)+' · 100','THD = '+fxN(thd)+' %',[[thd,0,0]]),
+   ST('Valor RMS total','Itotal = √(I₁² + Σ armónicos²)','Itotal = √('+fxN(i1)+'² + '+fxN(sq)+')','Itotal = '+fxN(tot),[[tot,1,0],[100*(tot/i1-1),2,0]])]; });
+FX('Corriente del neutro por armónicos triples',(g,s,o)=>{ const i=g('nt_i'),h3=g('nt_3'),h9=g('nt_9')||0; if(!(i>0)||!(h3>=0)) return null; const i3=i*h3/100,i9=i*h9/100,neu=3*Math.sqrt(i3*i3+i9*i9);
+  return [ST('Armónicos triples por fase','I₃ = I · %₃ / 100;  I₉ = I · %₉ / 100','I₃ = '+fxN(i)+' · '+fxN(h3)+' / 100 = '+fxN(i3)+' A;  I₉ = '+fxN(i9)+' A','Los triples se suman en el neutro',[]),
+   ST('Corriente del neutro','In = 3 · √(I₃² + I₉²)','In = 3 · √('+fxN(i3)+'² + '+fxN(i9)+'²)','In = '+fxN(neu)+' A  ('+fxN(neu/i*100)+' % de la fase)',[[neu,0,0],[neu/i*100,1,0]])]; });
+FX('Factor de potencia verdadero con armónicos',(g,s,o)=>{ const d=g('pf_d'),t=g('pf_t'),kw=g('pf_k'); if(!(d>0&&d<=1)||!(t>=0)) return null; const pf=d/Math.sqrt(1+Math.pow(t/100,2));
+  const st=[ST('PF verdadero','PF = cosφ / √(1 + THDi²)','PF = '+fxN(d)+' / √(1 + ('+fxN(t)+'/100)²)','PF = '+fxN(pf),[[pf,0,0]])];
+  if(kw>0) st.push(ST('Potencia aparente','S = P / PF','S = '+fxN(kw)+' / '+fxN(pf)+';  solo con desplazamiento: '+fxN(kw)+' / '+fxN(d),'S = '+fxN(kw/pf)+' kVA (frente a '+fxN(kw/d)+' kVA)',[[kw/pf,1,0],[kw/d,2,0]]));
+  return st; });
+FX('Resonancia armónica con un banco de capacitores',(g,s,o)=>{ const kva=g('rs_t'),z=g('rs_z'),kvar=g('rs_c'); if(!(kva>0)||!(z>0)||!(kvar>0)) return null; const ssc=kva/(z/100),h=Math.sqrt(ssc/kvar);
+  return [ST('Potencia de cortocircuito','Ssc = S / (Z% / 100)','Ssc = '+fxN(kva)+' / ('+fxN(z)+' / 100)','Ssc = '+fxN(ssc)+' kVA',[[ssc,1,0]]),
+   ST('Orden armónico de resonancia','h = √(Ssc / kvar)','h = √('+fxN(ssc)+' / '+fxN(kvar)+')','h = '+fxN(h),[[h,0,0]])]; });
+FX('Factor K del transformador',(g,s,o)=>{ const a={1:g('fk_1')}; [3,5,7,9,11,13].forEach(n=>{ const x=g('fk_'+n); a[n]=isFinite(x)&&x>0?x:0; }); if(!(a[1]>0)) return null; let s1=0,s2=0,t1=[],t2=[];
+  Object.keys(a).forEach(n=>{ if(a[n]>0){ s1+=a[n]*a[n]*n*n; s2+=a[n]*a[n]; t1.push(fxN(a[n])+'²·'+n+'²'); t2.push(fxN(a[n])+'²'); } }); const K=s1/s2;
+  return [ST('Factor K','K = Σ(Iₙ² · n²) / Σ Iₙ²','Numerador = '+t1.join(' + ')+' = '+fxN(s1)+'\nDenominador = '+t2.join(' + ')+' = '+fxN(s2),'K = '+fxN(K),[[K,0,0]])]; });
+FX('Límite de la IEEE 519 para la distorsión de demanda',(g,s,o)=>{ const isc=g('ie_i'),il=g('ie_l'); if(!(isc>0)||!(il>0)) return null; const r=isc/il,lim=r<20?5:(r<50?8:(r<100?12:(r<1000?15:20)));
+  return [ST('Relación y límite','Isc/IL < 20 → 5 %;  20 a 50 → 8 %;  50 a 100 → 12 %;  100 a 1000 → 15 %;  ≥ 1000 → 20 %','Isc / IL = '+fxN(isc)+' / '+fxN(il),'Isc/IL = '+fxN(r)+' → límite de TDD '+lim+' %',[[r,0,0],[lim,1,0]])]; });
+FX('Costo de mantenimiento',(g,s,o)=>{ const c=g('kk_c'),h=g('kk_h'),r=g('kk_r'); if(!(c>=0)) return null; const st=[]; let i=0;
+  if(h>0){ st.push(ST('Costo por hora','Costo/h = costo anual / horas de operación','Costo/h = '+fxN(c)+' / '+fxN(h),'= '+fxN(c/h)+' por hora',[[c/h,i,0]])); i++; }
+  if(r>0) st.push(ST('Porcentaje del valor de reposición','% RAV = costo anual / RAV · 100','% = '+fxN(c)+' / '+fxN(r)+' · 100','= '+fxN(100*c/r)+' % del RAV',[[100*c/r,i,0]]));
+  return st.length?st:null; });
+/* --- Neumática --- */
+FX('Neumática: fuerza de un cilindro',(g,s,o)=>{ const D=g('nc_d'),d=g('nc_v'),p=g('nc_p'),e=g('nc_e'); if(!(D>0)||!(p>0)) return null; const eta=(e>0?e:100)/100,dv=d>0?d:0,A1=Math.PI*D*D/4,A2=Math.PI*(D*D-dv*dv)/4,F1=p*0.1*A1*eta,F2=p*0.1*A2*eta;
+  return [ST('Áreas del émbolo','A avance = π · D² / 4;  A retroceso = π · (D² − d²) / 4   (mm²)','A₁ = π · '+fxN(D)+'² / 4 = '+fxN(A1)+' mm²\nA₂ = π · ('+fxN(D)+'² − '+fxN(dv)+'²) / 4 = '+fxN(A2)+' mm²','A₁ = '+fxN(A1)+' mm² · A₂ = '+fxN(A2)+' mm²',[]),
+   ST('Fuerza','F = p · 0,1 · A · η   (p en bar, A en mm², F en N)','F avance = '+fxN(p)+' · 0,1 · '+fxN(A1)+' · '+fxN(eta)+'\nF retroceso = '+fxN(p)+' · 0,1 · '+fxN(A2)+' · '+fxN(eta),'Avance = '+fxN(F1)+' N · retroceso = '+fxN(F2)+' N',[[F1,0,0],[F1/9.80665,1,0],[F2,2,0],[F2/9.80665,3,0]])]; });
+FX('Neumática: consumo de aire de un cilindro',(g,s,o)=>{ const D=g('nk_d'),d=g('nk_v'),c=g('nk_c'),n=g('nk_n'),p=g('nk_p'); if(!(D>0)||!(c>0)||!(n>0)||!(p>0)) return null; const A1=Math.PI*D*D/4,A2=Math.PI*(D*D-(d>0?d*d:0))/4,Vc=(A1+A2)*c/1e6,pc=(p+1.013)/1.013,Qc=Vc*pc,Q=Qc*n;
+  return [ST('Volumen por ciclo (avance + retroceso)','V = (A₁ + A₂) · carrera / 10⁶   (litros)','V = ('+fxN(A1)+' + '+fxN(A2)+') · '+fxN(c)+' / 10⁶','V = '+fxN(Vc)+' L',[]),
+   ST('Aire libre por ciclo','Nl/ciclo = V · (p + 1,013) / 1,013','Nl/ciclo = '+fxN(Vc)+' · ('+fxN(p)+' + 1,013) / 1,013','= '+fxN(Qc)+' Nl por ciclo',[[Qc,2,0]]),
+   ST('Consumo','Q = Nl/ciclo · ciclos por minuto','Q = '+fxN(Qc)+' · '+fxN(n),'Q = '+fxN(Q)+' Nl/min = '+fxN(Q*60/1000)+' m³/h',[[Q,0,0],[Q*60/1000,1,0]])]; });
+FX('Neumática: caudal para una velocidad',(g,s,o)=>{ const D=g('nq_d'),vel=g('nq_vel'),p=g('nq_p'),c=g('nq_c'); if(!(D>0)||!(vel>0)||!(p>0)) return null; const A=Math.PI*D*D/4,QL=A*vel*60/1e6,Q=QL*(p+1.013)/1.013;
+  const st=[ST('Caudal a presión de trabajo','Q = A · v · 60 / 10⁶   (L/min)','Q = '+fxN(A)+' · '+fxN(vel)+' · 60 / 10⁶','Q = '+fxN(QL)+' L/min',[[QL,1,0]]),
+   ST('Caudal de aire libre','Nl/min = Q · (p + 1,013) / 1,013','Nl/min = '+fxN(QL)+' · ('+fxN(p)+' + 1,013) / 1,013','= '+fxN(Q)+' Nl/min',[[Q,0,0]])];
+  if(c>0) st.push(ST('Tiempo por carrera','t = carrera / velocidad','t = '+fxN(c)+' / '+fxN(vel),'t = '+fxN(c/vel)+' s',[[c/vel,2,0]]));
+  return st; });
+FX('Neumática: depósito y compresor',(g,s,o)=>{ const Q=g('nd_q'),dp=g('nd_dp'),t=g('nd_t'),r=g('nd_f'); if(!(Q>0)||!(dp>0)||!(t>0)) return null; const V=Q*t*1.013/dp,rr=(r>=0?r:30),Qc=Q*(1+rr/100);
+  return [ST('Volumen del depósito','V = Q · t · 1,013 / Δp','V = '+fxN(Q)+' · '+fxN(t)+' · 1,013 / '+fxN(dp),'V = '+fxN(V)+' L',[[V,0,0]]),
+   ST('Compresor mínimo','Qc = Q · (1 + reserva / 100);  potencia ≈ Qc / 1000 · 6,5 kW','Qc = '+fxN(Q)+' · (1 + '+fxN(rr)+' / 100)','Qc = '+fxN(Qc)+' Nl/min ≈ '+fxN(Qc/1000*6.5)+' kW',[[Qc,1,0],[Qc/1000*6.5,2,0]])]; });
+FX('Neumática: caída de presión en la tubería',(g,s,o)=>{ const q=g('nt_q'),d=g('nt_d'),L=g('nt_l'),p=g('nt_p'); if(!(q>0)||!(d>0)||!(L>0)||!(p>0)) return null; const x=450*Math.pow(q/60,1.85)*L/(Math.pow(d,5)*(p+1.013));
+  return [ST('Caída de presión','Δp = 450 · q^1,85 · L / (d⁵ · p)   (q en L/s libres, p absoluta)','q = '+fxN(q)+' / 60 = '+fxN(q/60)+' L/s\nΔp = 450 · '+fxN(q/60)+'^1,85 · '+fxN(L)+' / ('+fxN(d)+'⁵ · '+fxN(p+1.013)+')','Δp = '+fxN(x)+' bar',[[x,0,0]]),
+   ST('Porcentaje de la presión','% = Δp / p · 100','% = '+fxN(x)+' / '+fxN(p)+' · 100','% = '+fxN(x/p*100)+' %',[[x/p*100,1,0]])]; });
+FX('Vacío: fuerza de las ventosas',(g,s,o)=>{ const d=g('nv_d'),n=g('nv_n'),vac=g('nv_vac'),sf=g('nv_sf'); if(!(d>0)||!(vac>0)) return null; const k=n>0?n:1,S=sf>0?sf:2,A=Math.PI*Math.pow(d/1000,2)/4,F=vac*1000*A*k,m=F/(9.80665*S);
+  return [ST('Área de una ventosa','A = π · d² / 4   (d en m)','A = π · ('+fxN(d)+' / 1000)² / 4','A = '+fxN(A)+' m²',[]),
+   ST('Fuerza total','F = vacío · 1000 · A · n','F = '+fxN(vac)+' · 1000 · '+fxN(A)+' · '+fxN(k),'F = '+fxN(F)+' N',[[F,0,0]]),
+   ST('Masa máxima','m = F / (g · factor de seguridad)','m = '+fxN(F)+' / (9,80665 · '+fxN(S)+')','m = '+fxN(m)+' kg',[[m,1,0]])]; });
+/* --- Hidráulica --- */
+FX('Hidráulica: fuerza y velocidad de un cilindro',(g,s,o)=>{ const D=g('hc_d'),d=g('hc_v'),p=g('hc_p'),q=g('hc_q'),c=g('hc_c'),e=g('hc_e'); if(!(D>0)||!(p>0)) return null; const eta=(e>0?e:100)/100,A1=Math.PI*D*D/4,A2=Math.PI*(D*D-(d>0?d*d:0))/4,F1=p*0.1*A1*eta/1000,F2=p*0.1*A2*eta/1000;
+  const st=[ST('Áreas y fuerzas','A₁ = π·D²/4;  A₂ = π·(D² − d²)/4;  F = p · 0,1 · A · η / 1000   (kN)','A₁ = '+fxN(A1)+' mm²;  A₂ = '+fxN(A2)+' mm²\nF₁ = '+fxN(p)+' · 0,1 · '+fxN(A1)+' · '+fxN(eta)+' / 1000','F avance = '+fxN(F1)+' kN · retroceso = '+fxN(F2)+' kN',[[F1,0,0],[F2,1,0]])];
+  if(q>0){ const v1=q*1e6/60/A1,v2=q*1e6/60/A2; st.push(ST('Velocidades','v = Q · 10⁶ / 60 / A   (mm/s)','v₁ = '+fxN(q)+' · 10⁶ / 60 / '+fxN(A1)+'\nv₂ = '+fxN(q)+' · 10⁶ / 60 / '+fxN(A2),'Avance = '+fxN(v1)+' mm/s · retroceso = '+fxN(v2)+' mm/s',[[v1,2,0],[v2,3,0]]));
+    if(c>0) st.push(ST('Tiempo por ciclo','t = carrera / v₁ + carrera / v₂','t = '+fxN(c)+' / '+fxN(v1)+' + '+fxN(c)+' / '+fxN(v2),'t = '+fxN(c/v1+c/v2)+' s',[[c/v1+c/v2,4,0]])); }
+  return st; });
+FX('Hidráulica: caudal y potencia de la bomba',(g,s,o)=>{ const D=g('hb_d'),n=g('hb_n'),p=g('hb_p'),ev=g('hb_ev'),et=g('hb_et'); if(!(D>0)||!(n>0)||!(p>0)) return null; const evv=(ev>0?ev:100)/100,etv=(et>0?et:100)/100,Q=D*n*evv/1000,Ph=p*Q/600,Pm=Ph/etv;
+  return [ST('Caudal','Q = cilindrada · rpm · ηv / 1000   (L/min)','Q = '+fxN(D)+' · '+fxN(n)+' · '+fxN(evv)+' / 1000','Q = '+fxN(Q)+' L/min',[[Q,0,0]]),
+   ST('Potencia hidráulica','Ph = p · Q / 600   (kW)','Ph = '+fxN(p)+' · '+fxN(Q)+' / 600','Ph = '+fxN(Ph)+' kW',[[Ph,1,0]]),
+   ST('Potencia del motor','Pm = Ph / ηtotal','Pm = '+fxN(Ph)+' / '+fxN(etv),'Pm = '+fxN(Pm)+' kW = '+fxN(Pm/0.746)+' HP',[[Pm,2,0],[Pm/0.746,3,0]])]; });
+FX('Hidráulica: par y velocidad de un motor hidráulico',(g,s,o)=>{ const D=g('hm_d'),p=g('hm_p'),q=g('hm_q'),em=g('hm_em'),ev=g('hm_ev'); if(!(D>0)||!(p>0)) return null; const emv=(em>0?em:100)/100,T=p*D/(20*Math.PI)*emv;
+  const st=[ST('Par','T = Δp · cilindrada / (20π) · ηm','T = '+fxN(p)+' · '+fxN(D)+' / (20π) · '+fxN(emv),'T = '+fxN(T)+' N·m',[[T,0,0]])];
+  if(q>0){ const evv=(ev>0?ev:100)/100,n=q*1000*evv/D; st.push(ST('Velocidad y potencia','n = Q · 1000 · ηv / cilindrada;  P = T · n / 9550','n = '+fxN(q)+' · 1000 · '+fxN(evv)+' / '+fxN(D)+'\nP = '+fxN(T)+' · '+fxN(n)+' / 9550','n = '+fxN(n)+' rpm · P = '+fxN(T*n/9550)+' kW',[[n,1,0],[T*n/9550,2,0]])); }
+  return st; });
+FX('Hidráulica: acumulador de gas',(g,s,o)=>{ const dv=g('ha_dv'),n=parseFloat(s('ha_n')),p1=g('ha_p1'),p2=g('ha_p2'); let p0=g('ha_p0'); if(!(dv>0)||!(p1>0)||!(p2>p1)) return null; if(!(p0>0)) p0=0.9*p1;
+  const a1=p1+1.013,a2=p2+1.013,V=dv/(Math.pow((p0+1.013)/a1,1/n)-Math.pow((p0+1.013)/a2,1/n));
+  return [ST('Volumen del acumulador','V₀ = ΔV / ((p₀/p₁)^(1/n) − (p₀/p₂)^(1/n))   (presiones absolutas)','p₀ = '+fxN(p0+1.013)+';  p₁ = '+fxN(a1)+';  p₂ = '+fxN(a2)+';  n = '+fxN(n)+'\nV₀ = '+fxN(dv)+' / (('+fxN(p0+1.013)+'/'+fxN(a1)+')^(1/'+fxN(n)+') − ('+fxN(p0+1.013)+'/'+fxN(a2)+')^(1/'+fxN(n)+'))','V₀ = '+fxN(V)+' L',[[V,0,0],[p0,1,0],[a2/(p0+1.013),2,0]])]; });
+FX('Hidráulica: diámetro de tubería y velocidad',(g,s,o)=>{ const q=g('hd_q'),vt=parseFloat(s('hd_t')),d=g('hd_d'); if(!(q>0)||isNaN(vt)) return null; const dr=4.607*Math.sqrt(q/vt);
+  const st=[ST('Diámetro para la velocidad recomendada','d = 4,607 · √(Q / v)   (Q en L/min, v en m/s, d en mm)','d = 4,607 · √('+fxN(q)+' / '+fxN(vt)+')','d = '+fxN(dr)+' mm',[[dr,0,0]])];
+  if(d>0){ const v=21.22*q/(d*d); st.push(ST('Velocidad con tu diámetro','v = 21,22 · Q / d²','v = 21,22 · '+fxN(q)+' / '+fxN(d)+'²','v = '+fxN(v)+' m/s',[[v,1,0]])); }
+  return st; });
+FX('Hidráulica: volumen del depósito',(g,s,o)=>{ const q=g('hv_q'); if(!(q>0)) return null; return [ST('Regla de 3 a 5 veces el caudal','V = k · Q   (k = 3, 4 o 5; Q en L/min, V en litros)','V = 3 · '+fxN(q)+';  4 · '+fxN(q)+';  5 · '+fxN(q),fxN(3*q)+' · '+fxN(4*q)+' · '+fxN(5*q)+' L',[[3*q,0,0],[4*q,1,0],[5*q,2,0]])]; });
+FX('Hidráulica: calentamiento del aceite',(g,s,o)=>{ const P=g('hq_p'),V=g('hq_v'),t=g('hq_t'),T0=g('hq_i'); if(!(P>0)||!(V>0)||!(t>0)) return null; const Ti=isNaN(T0)?30:T0,dT=P*t*60/(V*0.87*1.9);
+  return [ST('Aumento de temperatura','ΔT = P · t · 60 / (V · 0,87 · 1,9)   (P kW, t min, V L; ρ = 0,87 kg/L, cp = 1,9 kJ/kg·K)','ΔT = '+fxN(P)+' · '+fxN(t)+' · 60 / ('+fxN(V)+' · 0,87 · 1,9)','ΔT = '+fxN(dT)+' °C',[[dT,0,0]]),
+   ST('Temperatura final','Tf = Ti + ΔT','Tf = '+fxN(Ti)+' + '+fxN(dT),'Tf = '+fxN(Ti+dT)+' °C',[[Ti+dT,1,0]])]; });
+/* --- Redes --- */
+FX('Modbus RTU: tiempo de comunicación',(g,s,o)=>{ const b=parseFloat(s('rm_b')),bits=Math.round(parseFloat(s('rm_f'))),n=g('rm_n'),e=g('rm_e'),r=g('rm_r'); if(!(n>0)||!(b>0)) return null;
+  const tc=bits/b*1000,sil=b>19200?1.75:3.5*tc,t=(8+5+2*n)*tc+2*sil+(r>0?r:0),ee=e>0?e:1,cic=t*ee;
+  return [ST('Tiempo de un carácter y silencio','tcar = bits / baudios · 1000 (ms);  silencio = 3,5 · tcar  (1,75 ms si > 19 200)','tcar = '+bits+' / '+fxN(b)+' · 1000 = '+fxN(tc)+' ms;  silencio = '+fxN(sil)+' ms','tcar = '+fxN(tc)+' ms',[[tc,0,0]]),
+   ST('Tiempo de una lectura','t = (8 + 5 + 2·N) · tcar + 2 · silencio + retardo   (petición 8 bytes + respuesta 5 + 2N bytes)','t = (8 + 5 + 2·'+fxN(n)+') · '+fxN(tc)+' + 2 · '+fxN(sil)+' + '+fxN(r>0?r:0),'t = '+fxN(t)+' ms',[[t,1,0]]),
+   ST('Ciclo con todos los esclavos','ciclo = t · esclavos;  actualizaciones/s = 1000 / ciclo','ciclo = '+fxN(t)+' · '+fxN(ee)+' = '+fxN(cic)+' ms','Ciclo = '+fxN(cic)+' ms · '+fxN(1000/cic)+' act./s',[[cic,2,0],[1000/cic,3,0]])]; });
+FX('Modbus RTU: generador de trama con CRC',(g,s,o)=>{ const d=g('rt_d'),fn=parseInt(s('rt_fn'),10),r=g('rt_r'),q=g('rt_q'); if(!(d>=0&&d<=247)||isNaN(r)||isNaN(q)||r<0) return null;
+  const a=(r>=40001&&r<=49999)?r-40001:(r>=30001&&r<=39999)?r-30001:(r>=10001&&r<=19999)?r-10001:r;
+  return [ST('Dirección del registro','40001 → 0;  30001 → 0;  10001 → 0   (dirección del protocolo = número − base)','Registro '+fxN(r)+' → dirección '+fxN(a)+' (0x'+Math.round(a).toString(16).toUpperCase().padStart(4,'0')+')','dirección = '+fxN(a),[]),
+   ST('Armado de la trama','[dirección esclavo] [función] [dirección alta] [dirección baja] [cantidad o valor alto/bajo] [CRC bajo] [CRC alto]','Esclavo '+fxN(d)+', función '+fn+', cantidad/valor '+fxN(q),'El CRC-16 se calcula sobre todos los bytes anteriores (ver CRC-16)',[])]; });
+FX('CRC-16 de una trama Modbus',(g,s,o)=>{ const b=hexABytes(fxS('rc_h')); if(!b.length) return null; const c=crc16Modbus(b);
+  return [ST('Algoritmo CRC-16 Modbus','CRC = 0xFFFF; por cada byte: CRC = CRC XOR byte; repetir 8 veces: si el bit 0 es 1 → CRC = (CRC >> 1) XOR 0xA001, si no → CRC = CRC >> 1','Bytes: '+b.map(h2).join(' ')+'  ('+b.length+' bytes)','CRC = '+h2(c&255)+' '+h2(c>>8)+'  (bajo, alto)',[])]; });
+FX('Subred IP',(g,s,o)=>{ const ip2n=x=>{ const m=String(x).trim().split('.'); if(m.length!==4) return null; let n=0; for(const q of m){ if(!/^\d{1,3}$/.test(q)||+q>255) return null; n=n*256+(+q); } return n; }, n2ip=n=>[n>>>24&255,n>>>16&255,n>>>8&255,n&255].join('.');
+  const a=ip2n(fxS('ri_a')),p=parseInt(s('ri_p'),10); if(a===null||isNaN(p)) return null; const mask=(p===0?0:(0xFFFFFFFF<<(32-p))>>>0),red=(a&mask)>>>0,bc=(red|(~mask>>>0))>>>0,hosts=Math.pow(2,32-p)-2;
+  return [ST('Máscara','máscara = los primeros p bits en 1 (p = prefijo)','/'+p+' → '+p+' bits en 1 y '+(32-p)+' en 0','máscara = '+n2ip(mask),[]),
+   ST('Red y difusión','red = IP AND máscara;  difusión = red OR (NOT máscara)','red = '+n2ip(a)+' AND '+n2ip(mask)+' = '+n2ip(red)+'\ndifusión = '+n2ip(bc),'Equipos: '+n2ip(red+1)+' a '+n2ip(bc-1),[]),
+   ST('Cantidad de equipos','equipos = 2^(32 − p) − 2','equipos = 2^'+(32-p)+' − 2','equipos = '+fxN(Math.max(hosts,0)),[[Math.max(hosts,0),4,0]])]; });
+FX('Cargas de unidad en RS-485',(g,s,o)=>{ const n=g('ru_n'),u=parseFloat(s('ru_u')); if(!(n>0)) return null; const tot=n*u,max=Math.floor(32/u);
+  return [ST('Carga total y máximo','carga total = equipos · carga de cada uno;  máximo = 32 / carga de cada uno','total = '+fxN(n)+' · '+fxN(u)+';  máximo = 32 / '+fxN(u),'Total = '+fxN(tot)+' unidades · máximo '+fxN(max)+' equipos',[[tot,0,0],[max,1,0]])]; });
+/* --- Variadores (versión de la lista VFD) --- */
+FX('Corriente del motor y selección del variador',(g,s,o)=>{ let p=g('vi_p'); const u=s('vi_pu'),v=g('vi_v'),e=g('vi_e'),c=g('vi_c'); if([p,v,e,c].some(x=>!(x>0))||e>1||c>1) return null; if(u==='hp') p*=0.746; const I=p*1000/(Math.sqrt(3)*v*e*c),m=s('vi_m')==='v'?1.1:1.25;
+  return [ST('Corriente del motor','I = P · 1000 / (√3 · V · η · cosφ)','I = '+fxN(p)+' · 1000 / (√3 · '+fxN(v)+' · '+fxN(e)+' · '+fxN(c)+')','I = '+fxN(I)+' A',[[I,0,0]]),
+   ST('Potencia aparente','S = √3 · V · I / 1000','S = √3 · '+fxN(v)+' · '+fxN(I)+' / 1000','S = '+fxN(Math.sqrt(3)*v*I/1000)+' kVA',[[Math.sqrt(3)*v*I/1000,1,0]]),
+   ST('Corriente mínima del variador','Ivar ≥ I · margen   (1,10 par variable; 1,25 par constante)','Ivar ≥ '+fxN(I)+' · '+fxN(m),'Ivar ≥ '+fxN(I*m)+' A',[[I*m,2,0]])]; });
+FX('Par, potencia y velocidad',(g,s,o)=>{ const m=s('vt_m'),a=g('vt_a'),t=g('vt_t'),n=g('vt_n'); if(!(n>0)) return null;
+  if(m==='t'&&a>0) return [ST('Par','T = 9550 · P / n   (P en kW)','T = 9550 · '+fxN(a)+' / '+fxN(n),'T = '+fxN(9550*a/n)+' N·m = '+fxN(9550*a/n*0.7376)+' lb·ft',[[9550*a/n,0,0],[9550*a/n*0.7376,1,0]])];
+  if(m==='p'&&t>0) return [ST('Potencia','P = T · n / 9550','P = '+fxN(t)+' · '+fxN(n)+' / 9550','P = '+fxN(t*n/9550)+' kW = '+fxN(t*n/9550/0.746)+' HP',[[t*n/9550,0,0],[t*n/9550/0.746,1,0]])];
+  return null; });
+FX('Tiempo de aceleración',(g,s,o)=>{ const j=g('vr_j'),n=g('vr_n'),tm=g('vr_tm'),tl=g('vr_tl')||0; if([j,n,tm].some(x=>!(x>0))) return null; const w=2*Math.PI*n/60,ta=tm-tl; if(ta<=0) return null;
+  return [ST('Velocidad angular','ω = 2π · n / 60','ω = 2π · '+fxN(n)+' / 60','ω = '+fxN(w)+' rad/s',[[w,1,0]]),
+   ST('Tiempo','t = J · ω / (Tmotor − Tcarga)','t = '+fxN(j)+' · '+fxN(w)+' / ('+fxN(tm)+' − '+fxN(tl)+')','t = '+fxN(j*w/ta)+' s',[[j*w/ta,0,0]])]; });
+FX('Resistencia de frenado',(g,s,o)=>{ const v=g('vb_v'),pp=g('vb_p'),j=g('vb_j'),n1=g('vb_n1'),n2=g('vb_n2')||0,tb=g('vb_tb'),tc=g('vb_tc'); const st=[]; let P=pp,i=0;
+  if(j>0&&n1>n2&&tb>0){ const w1=2*Math.PI*n1/60,w2=2*Math.PI*n2/60,E=0.5*j*(w1*w1-w2*w2);
+    st.push(ST('Energía a disipar','E = ½ · J · (ω₁² − ω₂²);  ω = 2π · n / 60','ω₁ = '+fxN(w1)+';  ω₂ = '+fxN(w2)+'\nE = 0,5 · '+fxN(j)+' · ('+fxN(w1)+'² − '+fxN(w2)+'²)','E = '+fxN(E/1000)+' kJ',[[E/1000,0,0]]));
+    st.push(ST('Potencia durante el frenado','P = E / tfrenado','P = '+fxN(E)+' / '+fxN(tb),'P = '+fxN(E/tb/1000)+' kW',[[E/tb/1000,1,0]])); i=2; if(!(P>0)) P=E/tb/1000;
+    if(tc>=tb){ st.push(ST('Potencia media del ciclo','Pmedia = E / tciclo','Pmedia = '+fxN(E)+' / '+fxN(tc),'Pmedia = '+fxN(E/tc/1000)+' kW',[[E/tc/1000,2,0]])); i=3; } }
+  if(v>0&&P>0) st.push(ST('Resistencia máxima','R ≤ V² / P','R ≤ '+fxN(v)+'² / '+fxN(P*1000),'R ≤ '+fxN(v*v/(P*1000))+' Ω',[[v*v/(P*1000),i,0]]));
+  return st.length?st:null; });
+FX('Corriente de arranque: directo, Y-Δ y arrancador suave',(g,s,o)=>{ const i=g('vs_i'),k=g('vs_k'),l=g('vs_l'); if(![i,k,l].every(x=>x>0)) return null;
+  return [ST('Corrientes de arranque','Directo = In · k;  Y-Δ = In · k / 3;  arrancador suave = In · límite;  variador = 1,1 · In','Directo = '+fxN(i)+' · '+fxN(k)+';  Y-Δ = '+fxN(i)+' · '+fxN(k)+' / 3\nSuave = '+fxN(i)+' · '+fxN(l)+';  variador = 1,1 · '+fxN(i),fxN(i*k)+' A · '+fxN(i*k/3)+' A · '+fxN(i*l)+' A · '+fxN(i*1.1)+' A',[[i*k,0,0],[i*k/3,1,0],[i*l,2,0],[i*1.1,3,0]])]; });
+FX('Servo: resolución y relación de inercia',(g,s,o)=>{ const p=g('vq_p'),x=g('vq_x'),i=g('vq_i'),l=g('vq_l'),jl=g('vq_jl'),jm=g('vq_jm'); if(![p,x,i].every(v=>v>0)) return null; const c=p*x;
+  const st=[ST('Conteos por vuelta','conteos = PPR · multiplicador de cuadratura','conteos = '+fxN(p)+' · '+fxN(x),'= '+fxN(c)+' conteos/vuelta',[[c,0,0]])]; let k=1;
+  if(l>0){ st.push(ST('Conteos por mm y resolución','conteos/mm = conteos · i / avance;  resolución = avance / (conteos · i)','conteos/mm = '+fxN(c)+' · '+fxN(i)+' / '+fxN(l)+'\nresolución = '+fxN(l)+' / ('+fxN(c)+' · '+fxN(i)+')','= '+fxN(c*i/l)+' conteos/mm · '+fxN(l/(c*i))+' mm',[[c*i/l,1,0],[l/(c*i),2,0]])); k=3; }
+  if(jl>0&&jm>0){ const r=jl/(i*i)/jm; st.push(ST('Relación de inercia','r = Jcarga / i² / Jmotor','r = '+fxN(jl)+' / '+fxN(i)+'² / '+fxN(jm),'r = '+fxN(r)+' : 1',[[r,k,0]])); }
+  return st; });
+/* --- Códigos --- */
+FX('Resistencias SMD: código de 3 y 4 cifras',(g,s,o)=>{ const c=fxS('xc1_c').trim().toUpperCase(); if(!/^\d{3,4}$/.test(c)) return null; const n=c.length,m=parseInt(c.slice(0,n-1),10),e=parseInt(c.slice(-1),10),R=m*Math.pow(10,e);
+  return [ST('Valor del código','Las '+(n-1)+' primeras cifras son el valor y la última es el exponente de 10: R = valor × 10^exponente','R = '+m+' × 10^'+e,'R = '+fxN(R)+' Ω',[])]; });
+FX('Condensadores: código de 3 cifras y letra',(g,s,o)=>{ const c=fxS('xc2_c').trim(); if(!/^\d{3}$/.test(c)) return null; const m=parseInt(c.slice(0,2),10),e=parseInt(c[2],10),pf=m*Math.pow(10,e);
+  return [ST('Valor en picofaradios','C = (cifras 1 y 2) × 10^(cifra 3)   pF','C = '+m+' × 10^'+e,'C = '+fxN(pf)+' pF = '+fxN(pf/1000)+' nF = '+fxN(pf/1e6)+' µF',[])]; });
+FX('Inductores: código de colores',(g,s,o)=>{ const a=g('xc3_a'),b=g('xc3_b'),m=parseFloat(fxS('xc3_m')); if([a,b,m].some(isNaN)) return null; const v=(a*10+b)*m;
+  return [ST('Valor en microhenrios','L = (banda 1 · 10 + banda 2) × multiplicador   µH','L = ('+fxN(a)+' · 10 + '+fxN(b)+') × '+fxN(m),'L = '+fxN(v)+' µH',[])]; });
+
 function hubCatalog(){
  const out=[], push=(tab,grp,c,srcn)=>out.push({id:(srcn||grp)+'|'+c.title,tab,grp,c});
  hubCables().forEach(c=>push('p',c.grp,c,'new'));
@@ -19932,6 +20462,7 @@ function vHub(v){
   const it=cat[+det.getAttribute('data-hi')], c=it.c;
   body.innerHTML=(c.hint?'<p class="hint">'+esc(c.hint)+'</p>':'')+c.html+(c.formula?'<p class="hub-fx"><b>'+esc(L('Fórmula','Formula'))+':</b> <code>'+esc(c.formula)+'</code></p>':'')+(c.err&&c.err.length?'<div class="hub-err"><b>'+esc(L('Errores típicos','Typical mistakes'))+'</b><ul>'+c.err.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+(c.noRep?'':'<div class="row"><button class="btn sec" type="button" data-addrep="1">'+esc(L('Agregar al reporte','Add to report'))+'</button></div>');
   try{ c.init(); }catch(x){}
+  try{ fxMount(c.title,body); }catch(x){}
  },true);
  pinta();
  if(typeof hubPend!=='undefined'&&hubPend){ const t=norm(hubPend); hubPend=null; setTimeout(()=>{ const d=Array.from(lista.querySelectorAll('details.item')).filter(x=>norm(x.querySelector('.tt').firstChild.textContent).indexOf(t)===0)[0]; if(d){ d.open=true; d.scrollIntoView({block:'start'}); } },60); }
@@ -20042,7 +20573,7 @@ function navChrome(){
  const hd=document.querySelector('header.top'), mb=document.getElementById('btnMenu');
  if(hd&&mb&&!document.getElementById('btnBack')){
   const b=document.createElement('button'); b.className='ibtn'; b.id='btnBack'; b.type='button'; b.hidden=true; b.setAttribute('aria-label',L('Volver','Back')); b.innerHTML=ico('back'); hd.insertBefore(b,mb);
-  b.addEventListener('click',()=>{ const d2=document.querySelector('.idx'); if(d2){ cierraIdx(); return; } if(state.mod==='rep'&&repSt.guide){ repSt.guide=null; render(); window.scrollTo(0,0); return; } irA(navUltRaiz&&navUltRaiz!=='buscar'?navUltRaiz:'bib'); });
+  b.addEventListener('click',()=>{ const d2=document.querySelector('.idx'); if(d2){ cierraIdx(); return; } if(state.mod==='rep'&&repAtras()) return; irA(navUltRaiz&&navUltRaiz!=='buscar'?navUltRaiz:'bib'); });
   const s=document.createElement('button'); s.className='ibtn'; s.id='btnBuscar'; s.type='button'; s.setAttribute('aria-label',L('Buscar','Search')); s.setAttribute('data-go','buscar'); s.innerHTML=ico('search');
   hd.insertBefore(s,document.getElementById('btnTema'));
  }
@@ -20105,7 +20636,8 @@ function repGuia(v,g){
   const tabs=[['rec','Reconocer'],['pas','Paso a paso'],['sin','Síntomas']];
   v.innerHTML='<h2 class="vt">'+esc(g.titulo)+'</h2>'+
    '<div class="rp-seg"><b>⚠</b> '+esc(g.seg)+'</div>'+
-   '<div class="subs rp-tabs" role="tablist">'+tabs.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(repSt.tab===t[0])+'" class="'+(repSt.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div id="rp_b"></div>';
+   '<div class="subs rp-tabs" role="tablist">'+tabs.map(t=>'<button type="button" role="tab" data-t="'+t[0]+'" aria-selected="'+(repSt.tab===t[0])+'" class="'+(repSt.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div><div id="rp_b"></div>'+
+   '<p class="rp-aviso"><b>Aviso:</b> las ilustraciones son referenciales y los valores son típicos. Confirma con el manual del fabricante y trabaja sin energía, con bloqueo y etiquetado.</p>';
   v.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{ repSt.tab=b.getAttribute('data-t'); repGuia(v,g); window.scrollTo(0,0); }));
   const body=v.querySelector('#rp_b');
   if(repSt.tab==='rec') repRec(body,g); else if(repSt.tab==='pas') repPas(body,g); else repSin(body,g);
@@ -20158,6 +20690,80 @@ VIEWS.rep=vRep;
       const g=repSt.guide?repBusca(repSt.guide):null;
       if(g){ g.c.forEach(c=>{ if(t.indexOf(norm(c.nom+' · '))===0) repSt.comp=c.n; }); g.sin.forEach(s=>{ if(t.indexOf(norm(s.s+' · '))===0) repSt.tab='sin'; }); } } }
   _irA1(mod,sub,titulo); }; }
+
+/* ===== v5.6 · Repara · Mis fotos ===== */
+repSt.sec='guias'; repSt.foto=null; repSt.fm=0; repSt.fed=false;
+let repFotos=[], repFotosOk=false, repDB=null;
+function repDBabre(){ return new Promise(ok=>{ try{ const q=indexedDB.open('taller-rep-fotos',1); q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'}); q.onsuccess=()=>{ repDB=q.result; ok(true); }; q.onerror=()=>ok(false); }catch(e){ ok(false); } }); }
+function repFotosCarga(){ return repDBabre().then(o=>{ if(!o){ repFotosOk=true; return; } return new Promise(ok=>{ try{ const q=repDB.transaction('f').objectStore('f').getAll(); q.onsuccess=()=>{ repFotos=(q.result||[]).sort((a,b)=>b.ts-a.ts); repFotosOk=true; ok(); }; q.onerror=()=>{ repFotosOk=true; ok(); }; }catch(e){ repFotosOk=true; ok(); } }); }); }
+function repFotoGuarda(f){ const i=repFotos.findIndex(x=>x.id===f.id); if(i<0) repFotos.unshift(f); else repFotos[i]=f; if(!repDB) return Promise.resolve(); return new Promise(ok=>{ try{ const t=repDB.transaction('f','readwrite'); t.objectStore('f').put(f); t.oncomplete=()=>ok(); t.onerror=()=>ok(); }catch(e){ ok(); } }); }
+function repFotoBorra(id){ repFotos=repFotos.filter(x=>x.id!==id); if(!repDB) return; try{ repDB.transaction('f','readwrite').objectStore('f').delete(id); }catch(e){} }
+function repRedim(file){ return new Promise((ok,no)=>{ const fr=new FileReader(); fr.onerror=no; fr.onload=()=>{ const im=new Image(); im.onerror=no; im.onload=()=>{ const M=1280, k=Math.min(1,M/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); ok({img:c.toDataURL('image/jpeg',0.8),w:c.width,h:c.height}); }; im.src=fr.result; }; fr.readAsDataURL(file); }); }
+function repFotoById(id){ return repFotos.filter(f=>f.id===id)[0]; }
+function repAtras(){ if(repSt.foto){ if(repSt.fed&&repFotoById(repSt.foto)&&repFotoById(repSt.foto).marks.length){ repSt.fed=false; } else { repSt.foto=null; } render(); window.scrollTo(0,0); return true; } if(repSt.guide){ repSt.guide=null; render(); window.scrollTo(0,0); return true; } return false; }
+function repSecHTML(){ return '<div class="rp-sec"><button type="button" data-sec="guias" aria-pressed="'+(repSt.sec==='guias')+'">Guías</button><button type="button" data-sec="fotos" aria-pressed="'+(repSt.sec==='fotos')+'">Mis fotos'+(repFotos.length?' ('+repFotos.length+')':'')+'</button></div>'; }
+function repSecBind(v){ v.querySelectorAll('[data-sec]').forEach(b=>b.addEventListener('click',()=>{ repSt.sec=b.getAttribute('data-sec'); render(); })); }
+function repMarksHTML(f,sel,ed){ return f.marks.map(m=>'<div class="fm'+(sel===m.n?' on':'')+'" data-m="'+m.n+'" style="left:'+(m.x*100).toFixed(2)+'%;top:'+(m.y*100).toFixed(2)+'%">'+m.n+'</div>').join(''); }
+function repFotosLista(v){
+  v.innerHTML='<p class="intro">Sube la foto de tu propia tarjeta, marca cada componente y escribe qué es. Se guarda en este teléfono y funciona sin internet.</p>'+repSecHTML()+
+   '<label class="rp-add">＋ Agregar foto de una tarjeta<input type="file" id="fo_in" accept="image/*" hidden></label>'+
+   '<div class="rp-list" id="fo_l">'+(repFotosOk?'':'<p class="note">Cargando…</p>')+repFotos.map(f=>'<button type="button" class="rp-card" data-f="'+f.id+'"><img alt="" src="'+f.img+'"><span class="rp-t"><b>'+esc(f.nombre||'Sin nombre')+'</b><small>'+esc(f.lugar||'')+' '+new Date(f.ts).toLocaleDateString('es-DO',{day:'numeric',month:'short'})+'</small><em>'+f.marks.length+' componentes marcados</em></span></button>').join('')+'</div>'+
+   (repFotosOk&&!repFotos.length?'<p class="note">Aún no tienes tarjetas. Toma una foto de una tarjeta de tu taller para empezar.</p>':'')+
+   '<div class="rp-io"><button type="button" id="fo_ex">Exportar mis fotos</button><label>Importar<input type="file" id="fo_im" accept="application/json,.json" hidden></label></div>'+
+   '<p class="note">Las fotos se guardan solo en este navegador. Si borras los datos del sitio se pierden: usa Exportar para tener una copia.</p>';
+  repSecBind(v);
+  v.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{ repSt.foto=b.getAttribute('data-f'); repSt.fed=false; repSt.fm=0; render(); window.scrollTo(0,0); }));
+  v.querySelector('#fo_in').addEventListener('change',async e=>{ const fl=e.target.files[0]; if(!fl) return; try{ const r=await repRedim(fl); const f={id:'f'+Date.now().toString(36),nombre:'',lugar:'',ts:Date.now(),img:r.img,w:r.w,h:r.h,marks:[]}; await repFotoGuarda(f); repSt.foto=f.id; repSt.fed=true; repSt.fm=0; render(); window.scrollTo(0,0); }catch(x){ toast('No se pudo leer la imagen'); } });
+  v.querySelector('#fo_ex').addEventListener('click',()=>{ if(!repFotos.length){ toast('No hay fotos para exportar'); return; } const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({tipo:'taller-rep-fotos',v:1,fotos:repFotos})],{type:'application/json'})); a.download='mis-fotos-repara.json'; document.body.appendChild(a); a.click(); a.remove(); });
+  v.querySelector('#fo_im').addEventListener('change',e=>{ const fl=e.target.files[0]; if(!fl) return; const fr=new FileReader(); fr.onload=async()=>{ try{ const d=JSON.parse(fr.result); if(d.tipo!=='taller-rep-fotos'||!Array.isArray(d.fotos)) throw 0; for(const f of d.fotos){ if(f&&f.id&&f.img&&Array.isArray(f.marks)) await repFotoGuarda(f); } repFotos.sort((a,b)=>b.ts-a.ts); toast('Fotos importadas'); render(); }catch(x){ toast('Archivo no válido'); } }; fr.readAsText(fl); });
+}
+function repFotoVista(v){
+  const f=repFotoById(repSt.foto); if(!f){ repSt.foto=null; repFotosLista(v); return; }
+  const ed=repSt.fed, sel=repSt.fm, m=f.marks.filter(x=>x.n===sel)[0];
+  v.innerHTML='<h2 class="vt">'+esc(f.nombre||'Nueva tarjeta')+'</h2>'+
+   (ed?'<div class="rp-hint">Toca la foto donde está el componente para poner un número. Arrastra un número para moverlo.</div>':'')+
+   '<div class="rp-img fo-img"><div class="fo-w" id="fo_w"><img alt="" src="'+f.img+'">'+repMarksHTML(f,sel,ed)+'</div></div>'+
+   (ed?'<div class="rp-ed"><label>Nombre de la tarjeta<input id="fe_n" value="'+esc(f.nombre)+'" placeholder="Ej. VDF ABB ACS510 · potencia"></label><label>Lugar o equipo<input id="fe_l" value="'+esc(f.lugar)+'" placeholder="Ej. Extrusora 2"></label>'+
+     (m?'<label>Componente '+m.n+' · nombre<input id="fe_cn" value="'+esc(m.nom)+'" placeholder="Ej. Capacitores del bus"></label><label>Cómo medir / nota<input id="fe_cm" value="'+esc(m.nota)+'" placeholder="Ej. 470 µF, ESR bajo"></label><button type="button" class="rp-del" id="fe_bm">Borrar marca '+m.n+'</button>':'<p class="note">Elige una marca para ponerle nombre y nota.</p>')+
+     '<div class="rp-nav"><button type="button" id="fe_el">Eliminar tarjeta</button><button type="button" id="fe_ok">Listo</button></div></div>'
+    :(m?'<div class="rp-det"><h3>'+m.n+' · '+esc(m.nom||'Sin nombre')+'</h3>'+(m.nota?'<p>'+esc(m.nota)+'</p>':'')+'</div>':'<p class="note">Toca un número o un componente de la lista para ver tu nota.</p>')+
+     '<div class="rp-leg">'+f.marks.map(c=>'<button type="button" data-c="'+c.n+'" class="'+(sel===c.n?'on':'')+'"><i>'+c.n+'</i><span>'+esc(c.nom||'Sin nombre')+'</span></button>').join('')+'</div>'+
+     '<div class="rp-nav"><button type="button" id="fe_ed">Editar marcas</button><button type="button" id="fe_bk">‹ Mis fotos</button></div>');
+  const w=v.querySelector('#fo_w'), guarda=()=>repFotoGuarda(f);
+  const redo=()=>{ repFotoVista(v); };
+  if(!ed){
+    v.querySelectorAll('[data-m],[data-c]').forEach(x=>x.addEventListener('click',()=>{ const n=+(x.getAttribute('data-m')||x.getAttribute('data-c')); repSt.fm=n===repSt.fm?0:n; redo(); }));
+    v.querySelector('#fe_ed').addEventListener('click',()=>{ repSt.fed=true; redo(); });
+    v.querySelector('#fe_bk').addEventListener('click',()=>{ repSt.foto=null; render(); });
+    return;
+  }
+  const fr=e=>{ const r=w.getBoundingClientRect(); return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}; };
+  let drag=null, moved=false;
+  w.addEventListener('pointerdown',e=>{ const t=e.target.closest('[data-m]'); moved=false; if(t){ drag=+t.getAttribute('data-m'); repSt.fm=drag; try{ w.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); } else drag=null; w._dn=e.clientX+','+e.clientY; });
+  w.addEventListener('pointermove',e=>{ if(drag==null) return; const p=fr(e), mk=f.marks.filter(x=>x.n===drag)[0], el=w.querySelector('[data-m="'+drag+'"]'); if(!mk||!el) return; mk.x=p.x; mk.y=p.y; el.style.left=(p.x*100)+'%'; el.style.top=(p.y*100)+'%'; moved=true; });
+  w.addEventListener('pointerup',e=>{ if(drag!=null){ guarda(); const d=drag; drag=null; if(!moved){ repSt.fm=d; } redo(); return; }
+    const p=fr(e); const n=f.marks.reduce((a,x)=>Math.max(a,x.n),0)+1; if(n>30){ toast('Máximo 30 marcas'); return; } f.marks.push({n:n,x:p.x,y:p.y,nom:'',nota:''}); repSt.fm=n; guarda(); redo(); });
+  const bind=(id,k)=>{ const i=v.querySelector(id); if(i) i.addEventListener('input',()=>{ if(k==='nombre'||k==='lugar') f[k]=i.value; else if(m) m[k]=i.value; guarda(); }); };
+  bind('#fe_n','nombre'); bind('#fe_l','lugar'); bind('#fe_cn','nom'); bind('#fe_cm','nota');
+  const bm=v.querySelector('#fe_bm'); if(bm) bm.addEventListener('click',()=>{ f.marks=f.marks.filter(x=>x.n!==m.n); f.marks.forEach((x,i)=>x.n=i+1); repSt.fm=0; guarda(); redo(); });
+  v.querySelector('#fe_ok').addEventListener('click',()=>{ guarda(); repSt.fed=false; repSt.fm=0; redo(); });
+  v.querySelector('#fe_el').addEventListener('click',()=>{ if(confirm('¿Eliminar esta tarjeta y sus marcas?')){ repFotoBorra(f.id); repSt.foto=null; render(); } });
+}
+{ const _v0=VIEWS.rep;
+  VIEWS.rep=function(v){
+    if(!repFotosOk&&!repDB){ repFotosCarga().then(()=>{ if(state.mod==='rep'&&(repSt.sec==='fotos'||repSt.foto)) render(); else if(state.mod==='rep'&&!repSt.guide){ const b=document.querySelector('[data-sec=fotos]'); if(b) b.textContent='Mis fotos'+(repFotos.length?' ('+repFotos.length+')':''); } }); }
+    if(repSt.foto) return repFotoVista(v);
+    if(repSt.sec==='fotos'&&!repSt.guide) return repFotosLista(v);
+    _v0(v);
+    if(!repSt.guide){ const h=document.createElement('div'); h.innerHTML=repSecHTML(); v.insertBefore(h.firstChild,v.children[1]||null); repSecBind(v); }
+  }; }
+{ const _irA2=irA; irA=function(mod,sub,titulo){ if(mod==='rep'){ repSt.foto=null; repSt.fed=false; repSt.sec='guias'; } _irA2(mod,sub,titulo); }; }
+
+/* ===== v5.7 · respaldo incluye Mis fotos de Repara ===== */
+function repFotosVacia(){ repFotos=[]; if(!repDB) return Promise.resolve(); return new Promise(ok=>{ try{ const t=repDB.transaction('f','readwrite'); t.objectStore('f').clear(); t.oncomplete=()=>ok(); t.onerror=()=>ok(); }catch(e){ ok(); } }); }
+async function repFotosRestaura(arr){ await repDBabre().then(()=>{}); await repFotosVacia(); for(const f of (arr||[])){ if(f&&f.id&&f.img&&Array.isArray(f.marks)) await repFotoGuarda(f); } }
+{ const _ar=armaRespaldo; armaRespaldo=async function(){ const o=await _ar(); if(!repFotosOk){ await repFotosCarga(); } o.repFotos=repFotos.slice(); return o; };
+  const _rr=resumenDeRespaldo; resumenDeRespaldo=function(o){ const r=_rr(o); r.push(['Fotos de Repara',(o.repFotos||[]).length]); return r; }; }
 
 window.navChrome=navChrome;
 
