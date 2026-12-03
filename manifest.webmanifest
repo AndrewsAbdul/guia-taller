@@ -1,6 +1,6 @@
 {
-  "name": "Guía del taller",
-  "short_name": "Guía taller",
+  "name": "Herramienta",
+  "short_name": "Herramienta",
   "description": "Guía técnica de bolsillo: medición, instrumentación, PLC, motores, redes y mantenimiento.",
   "start_url": "./",
   "scope": "./",
