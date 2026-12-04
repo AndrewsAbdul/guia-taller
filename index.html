@@ -14,7 +14,7 @@
 
 :root{
   --bg:#EBF0F5; --surface:#FFFFFF; --ink:#13202C; --muted:#4B5D6C; --line:#C5D0DB;
-  --navy:#153A5B; --on-navy:#F2F7FB; --yellow:#F2C94C; --blue:#1F5F8F;
+  --navy:#153A5B; --on-navy:#F2F7FB; --yellow:#F2C94C; --blue:#1B5782; --hd:var(--navy);
   --danger:#B3261E; --ok:#1E7B46; --warn:#8A5A00;
   --lcd:#C9D6A6; --lcd-ink:#1B2A14; --focus:#1F5F8F;
   --display:'Barlow Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif;
@@ -26,13 +26,13 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0E1620; --surface:#16222F; --ink:#E6EEF5; --muted:#A1B2C2; --line:#2A3B4C;
-    --navy:#0A2236; --on-navy:#EAF2F9; --blue:#8CC2EA; --danger:#FF8A80; --ok:#6FD39A; --warn:#F2C94C;
+    --navy:#0A2236; --on-navy:#EAF2F9; --blue:#8CC2EA; --hd:var(--blue); --danger:#FF8A80; --ok:#6FD39A; --warn:#F2C94C;
     --lcd:#B9C894; --lcd-ink:#16220F; --focus:#8CC2EA;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1620; --surface:#16222F; --ink:#E6EEF5; --muted:#A1B2C2; --line:#2A3B4C;
-  --navy:#0A2236; --on-navy:#EAF2F9; --blue:#8CC2EA; --danger:#FF8A80; --ok:#6FD39A; --warn:#F2C94C;
+  --navy:#0A2236; --on-navy:#EAF2F9; --blue:#8CC2EA; --hd:var(--blue); --danger:#FF8A80; --ok:#6FD39A; --warn:#F2C94C;
   --lcd:#B9C894; --lcd-ink:#16220F; --focus:#8CC2EA;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);}
@@ -249,8 +249,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:.7r
 .ed-acts{display:flex;gap:.4rem;align-items:center}
 .cor{display:inline-block;font-size:.68rem;font-weight:800;background:#FFF3CC;color:#7A5200;border-radius:6px;padding:.05rem .4rem;margin-left:.4rem}
 .ed-box{border:2px solid #F2A900;border-radius:12px;padding:.7rem .8rem;margin:.6rem 0;background:var(--surface)}
-.ed-box h3{margin:0 0 .2rem;font-size:1rem;color:var(--navy)}
-.ed-h{margin:.8rem 0 .2rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.ed-box h3{margin:0 0 .2rem;font-size:1rem;color:var(--hd)}
+.ed-h{margin:.8rem 0 .2rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--hd)}
 .was{font-size:.72rem;color:#9A6B00;margin-top:.15rem}
 .ed-ev{margin:.6rem 0;padding:.45rem .6rem;border-radius:8px;background:var(--bg);font-size:.85rem}
 .ed-seg{display:flex;gap:.4rem;margin-top:.2rem}.ed-seg button{flex:1;font:inherit;font-weight:800;padding:.5rem 0;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
@@ -1085,6 +1085,36 @@ html.dk .btn-vista{display:inline-flex}
 .ibtn-vista{display:none}
 @media (min-width:600px){.ibtn-vista{display:flex}}
 html.dk .ibtn-vista{background:var(--yellow);color:#14201A}
+
+/* v6.7 · contraste en todas las paletas */
+.fx-box h4,.fx-r,.ed-box h3,.ed-h{color:var(--hd,var(--navy))}
+details.item.hubi .hub-st{color:#B9770E}
+:root[data-theme="dark"] details.item.hubi .hub-st{color:#F2B84B}
+.pp-i.on .pp-c{background:#1E7B46;border-color:#1E7B46}
+.verdict.ok{background:rgba(30,123,70,.09);color:#14653A}
+:root[data-theme="dark"] .verdict.ok{color:#8FE3B3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .verdict.ok{color:#8FE3B3}:root:not([data-theme="light"]) details.item.hubi .hub-st{color:#F2B84B}}
+
+/* v6.8 · lista de calculadoras más cómoda */
+#hb_q.search{height:2.6rem!important;min-height:2.6rem!important;font-size:.84rem!important;padding:0 .85rem!important;border-radius:12px!important;margin:0 0 .4rem!important}
+#hb_t.qk{gap:.4rem;padding:0 2rem .4rem 0;overflow-x:auto;scrollbar-width:none}
+#hb_t.qk::-webkit-scrollbar,#hb_g.qk::-webkit-scrollbar{display:none}
+#hb_t .qk-b{min-height:2.6rem!important;padding:0 .9rem!important;font-size:.84rem!important;font-weight:700;border-radius:12px!important;border-width:1px!important;flex:none}
+#hb_g.qk{display:block;padding:0 0 .4rem;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.hb-gsel{display:flex;align-items:center;gap:.45rem;height:2.6rem;padding:0 .85rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.84rem;color:var(--muted);position:relative}
+.hb-gsel select{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:.84rem;-webkit-appearance:none;appearance:none;padding-right:1.4rem;text-overflow:ellipsis}
+.hb-gsel::after{content:"";position:absolute;right:.9rem;top:50%;width:.5rem;height:.5rem;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+details.item.hubi>summary,div.item.hubi{min-height:2.7rem!important;padding:.35rem .7rem!important;gap:.6rem!important}
+details.item.hubi,div.item.hubi{border-radius:12px!important;margin:0 0 .3rem!important}
+details.item.hubi>summary .tt,div.item.hubi .tt{font-size:.84rem!important}
+details.item.hubi>summary .tt small,div.item.hubi .tt small{font-size:.74rem!important}
+details.item.hubi .hic{width:1.85rem;height:1.85rem;font-size:.62rem}
+details.item.hubi .hic.sm{font-size:.55rem}details.item.hubi .hic.xs{font-size:.46rem}
+details.item.hubi>summary .hub-st,div.item.hubi .hub-st{height:2rem;font-size:1.05rem;padding:0 .3rem}
+details.item.hubi>summary::after{font-size:1.15rem!important}
+details.item.hubi[open]>summary{padding:.45rem .7rem!important}
+#hb_l h3.sec{font-size:.68rem!important;margin:.6rem 0 .3rem!important}
+html.dk #hb_g.qk{max-width:22rem}
 </style>
 <style>
 /* v3.1 · módulo Cotización */
@@ -1157,12 +1187,12 @@ html.dk .ibtn-vista{background:var(--yellow);color:#14201A}
 .rp-del{padding:.55rem;border-radius:12px;border:1px solid var(--danger);background:none;color:var(--danger);font:inherit;font-weight:700;cursor:pointer}
 
 .fx-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid #F2A81D;border-radius:12px;padding:.6rem .75rem;margin:.7rem 0}
-.fx-box h4{margin:0 0 .4rem;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.fx-box h4{margin:0 0 .4rem;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--hd);display:flex;justify-content:space-between;align-items:center}
 .fx-t{font:inherit;font-size:.72rem;text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);background:none;border:0;cursor:pointer;padding:.2rem}
 .fx-st{font-size:.74rem;color:var(--muted);margin-top:.35rem}
 .fx-ec{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.5;color:var(--ink);word-break:break-word}
 .fx-v{background:color-mix(in srgb,var(--navy) 6%,transparent);border-radius:8px;padding:.35rem .5rem;margin-top:.2rem}
-.fx-r{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;font-weight:800;color:var(--navy);margin-top:.25rem;word-break:break-word}
+.fx-r{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;font-weight:800;color:var(--hd);margin-top:.25rem;word-break:break-word}
 .fx-sep{border-top:1px dashed var(--line);margin:.6rem 0 .1rem}
 .rp-aviso{margin:1rem 0 .4rem;padding:.6rem .75rem;border-radius:12px;border:1px solid var(--line);border-left:4px solid #F2A81D;background:var(--surface);color:var(--muted);font-size:.8rem;line-height:1.45}.rp-aviso b{color:var(--ink)}
 </style>
@@ -7744,7 +7774,7 @@ function vMantExp(v){
 
 
 /* ---------------- VERSIÓN DE LA GUÍA ---------------- */
-const APP_VER = '6.6';
+const APP_VER = '6.8';
 const APP_FECHA = '2026-12-03';
 const fechaCorta = iso => { const p=String(iso).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso; };
 function appVerHTML(){
@@ -7752,6 +7782,10 @@ function appVerHTML(){
 }
 const rdFoot = () => '<p class="rd-foot">Generado con la Herramienta · versión '+APP_VER+' · '+fechaCorta(APP_FECHA)+'</p>';
 const CAMBIOS = [
+ {t:'Versión 6.8', lcd:'Lista de calculadoras más cómoda',
+  pasos:['Filas más grandes: letra, íconos, estrella y flecha.','Búsqueda, pestañas y selector «Grupo» al mismo tamaño que una calculadora.','La segunda fila de pestañas pasó a un selector «Grupo» y se quitaron las barritas de desplazamiento.']},
+ {t:'Versión 6.7', lcd:'Letras legibles en todas las paletas',
+  pasos:['«Cómo se calcula» y los títulos de edición ya se leen en el modo oscuro con cualquier paleta.','Se oscureció el color de acento de las paletas claras que no llegaban al contraste mínimo.','Las estrellas de favoritos, el visto de «Primeros pasos» y el aviso verde de «correcto» se ven mejor.']},
  {t:'Versión 6.6', lcd:'Versión de escritorio',
   pasos:['En pantallas anchas (más de 900 px) la app usa todo el ancho: barra lateral fija, calculadoras en 3 columnas, Biblioteca en 6 columnas e Inicio en 2.','Al abrir una calculadora, el formulario queda a la izquierda y el resultado a la derecha.','Nuevo botón en la barra superior (y en Ajustes › Aspecto) para elegir Automático, Teléfono o Escritorio; se recuerda en ese dispositivo.']},
  {t:'Versión 6.5', lcd:'Limpieza y menos repetidos',
@@ -17689,7 +17723,7 @@ const PALS={
     l:{bg:'#E8F3F8',sf:'#FFFFFF',ln:'#BFD8E4',nv:'#0B4F6C',bl:'#0B6E99',ac:'#5BC0EB'},
     d:{bg:'#08171F',sf:'#0F2530',ln:'#1F3D4B',nv:'#06303F',bl:'#6CC4E8',ac:'#5BC0EB'}},
   forest:{n:['Bosque','Forest'],sw:['#1E4D2B','#E9C46A','#2F7D4F','#EAF2EA'],
-    l:{bg:'#EAF2EA',sf:'#FFFFFF',ln:'#C3D5C3',nv:'#1E4D2B',bl:'#2F7D4F',ac:'#E9C46A'},
+    l:{bg:'#EAF2EA',sf:'#FFFFFF',ln:'#C3D5C3',nv:'#1E4D2B',bl:'#2D794C',ac:'#E9C46A'},
     d:{bg:'#0C150E',sf:'#15221A',ln:'#26382B',nv:'#0F2D18',bl:'#7FD39A',ac:'#E9C46A'}},
   sunset:{n:['Atardecer','Sunset'],sw:['#8A3B12','#FFC857','#C2571A','#FAF0E6'],
     l:{bg:'#FAF0E6',sf:'#FFFFFF',ln:'#E3CDB8',nv:'#8A3B12',bl:'#B34A10',ac:'#FFC857'},
@@ -17704,22 +17738,22 @@ const PALS={
     l:{bg:'#EFECF8',sf:'#FFFFFF',ln:'#D0C9E8',nv:'#3F2A7A',bl:'#5B3FC4',ac:'#C9B6FF'},
     d:{bg:'#110E1C',sf:'#1B1730',ln:'#322B52',nv:'#231656',bl:'#B7A3FF',ac:'#C9B6FF'}},
   sky:{n:['Azul cielo','Sky blue'],sw:['#0E4A7A','#FFD166','#1A7FD0','#E8F1FA'],
-    l:{bg:'#E8F1FA',sf:'#FFFFFF',ln:'#BFD3E6',nv:'#0E4A7A',bl:'#1A7FD0',ac:'#FFD166'},
+    l:{bg:'#E8F1FA',sf:'#FFFFFF',ln:'#BFD3E6',nv:'#0E4A7A',bl:'#166FB7',ac:'#FFD166'},
     d:{bg:'#0A121A',sf:'#111F2D',ln:'#243A52',nv:'#06243D',bl:'#8CC8FF',ac:'#FFD166'}},
   teal:{n:['Turquesa','Teal'],sw:['#0B4F55','#F2C94C','#0E9488','#E8F4F3'],
-    l:{bg:'#E8F4F3',sf:'#FFFFFF',ln:'#BFDAD8',nv:'#0B4F55',bl:'#0E9488',ac:'#F2C94C'},
+    l:{bg:'#E8F4F3',sf:'#FFFFFF',ln:'#BFDAD8',nv:'#0B4F55',bl:'#0B796F',ac:'#F2C94C'},
     d:{bg:'#0A1718',sf:'#112527',ln:'#234347',nv:'#052C30',bl:'#6FE0D3',ac:'#F2C94C'}},
   crimson:{n:['Rojo seguridad','Safety red'],sw:['#6B1C1C','#F2C94C','#B3261E','#F6ECEB'],
     l:{bg:'#F6ECEB',sf:'#FFFFFF',ln:'#DEC5C2',nv:'#6B1C1C',bl:'#B3261E',ac:'#F2C94C'},
     d:{bg:'#1A0F0F',sf:'#261616',ln:'#432626',nv:'#3A0F0F',bl:'#FF9C94',ac:'#F2C94C'}},
   magenta:{n:['Magenta','Magenta'],sw:['#7A1F55','#FFD3E6','#C2417D','#F8ECF2'],
-    l:{bg:'#F8ECF2',sf:'#FFFFFF',ln:'#E2C5D4',nv:'#7A1F55',bl:'#C2417D',ac:'#FFD3E6'},
+    l:{bg:'#F8ECF2',sf:'#FFFFFF',ln:'#E2C5D4',nv:'#7A1F55',bl:'#B63D75',ac:'#FFD3E6'},
     d:{bg:'#1A0E15',sf:'#26151E',ln:'#43263A',nv:'#3D0F2A',bl:'#FF9CC8',ac:'#FFD3E6'}},
   copper:{n:['Cobre','Copper'],sw:['#5A3A22','#E8B070','#A8622D','#F4EDE6'],
-    l:{bg:'#F4EDE6',sf:'#FFFFFF',ln:'#DCCBBB',nv:'#5A3A22',bl:'#A8622D',ac:'#E8B070'},
+    l:{bg:'#F4EDE6',sf:'#FFFFFF',ln:'#DCCBBB',nv:'#5A3A22',bl:'#985928',ac:'#E8B070'},
     d:{bg:'#16100B',sf:'#221813',ln:'#3D2D20',nv:'#2A190D',bl:'#E8A670',ac:'#E8B070'}},
   lime:{n:['Verde lima','Lime'],sw:['#2F4A12','#D6E85A','#5E8C1E','#F0F5E6'],
-    l:{bg:'#F0F5E6',sf:'#FFFFFF',ln:'#CFDAB8',nv:'#2F4A12',bl:'#5E8C1E',ac:'#D6E85A'},
+    l:{bg:'#F0F5E6',sf:'#FFFFFF',ln:'#CFDAB8',nv:'#2F4A12',bl:'#4F7619',ac:'#D6E85A'},
     d:{bg:'#0E140A',sf:'#18220F',ln:'#2E4020',nv:'#162508',bl:'#B7E05A',ac:'#D6E85A'}},
   steel:{n:['Acero y oro','Steel and gold'],sw:['#1F2A3A','#E8B923','#33507A','#ECEFF3'],
     l:{bg:'#ECEFF3',sf:'#FFFFFF',ln:'#C8D0DB',nv:'#1F2A3A',bl:'#33507A',ac:'#E8B923'},
@@ -21120,8 +21154,8 @@ function vHub(v){
   if(esF){ grupos.innerHTML=''; form.innerHTML=''; vFormulas(form); return; }
   form.innerHTML='';
   const gs=[]; if(!hubSt.q.trim()&&hubSt.tab!=='s') cat.filter(i=>i.tab===hubSt.tab).forEach(i=>{ if(gs.indexOf(i.grp)<0) gs.push(i.grp); });
-  grupos.innerHTML=gs.length>1?'<button type="button" class="qk-b" data-hg="" aria-pressed="'+(!hubSt.g)+'">'+esc(L('Todas','All'))+'</button>'+gs.map((g,k)=>'<button type="button" class="qk-b" data-hg="'+k+'" aria-pressed="'+(hubSt.g===g)+'">'+esc(g)+'</button>').join(''):'';
-  grupos.querySelectorAll('[data-hg]').forEach(b=>b.addEventListener('click',()=>{ const k=b.getAttribute('data-hg'); hubSt.g=k===''?'':gs[+k]; pinta(); }));
+  grupos.innerHTML=gs.length>1?'<label class="hb-gsel"><span>'+esc(L('Grupo:','Group:'))+'</span><select aria-label="'+esc(L('Grupo','Group'))+'"><option value="">'+esc(L('Todos','All'))+'</option>'+gs.map((g,k)=>'<option value="'+k+'"'+(hubSt.g===g?' selected':'')+'>'+esc(g)+'</option>').join('')+'</select></label>':'';
+  const gsel=grupos.querySelector('select'); if(gsel) gsel.addEventListener('change',()=>{ const k=gsel.value; hubSt.g=k===''?'':gs[+k]; pinta(); });
   const f=visible(); let h='', ult='';
   f.forEach(it=>{ const i=cat.indexOf(it), fav=hubFav.indexOf(it.id)>=0;
    if(hubSt.tab!=='s'&&!hubSt.q.trim()&&!hubSt.g&&it.grp!==ult){ ult=it.grp; h+='<h3 class="sec">'+esc(it.grp)+'</h3>'; }
