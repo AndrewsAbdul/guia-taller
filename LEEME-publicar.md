@@ -1,14 +1,14 @@
-# Guía del taller · instalar como app (versión 4.7)
+# Herramienta · instalar como app (versión 7.0)
 
 Con estos archivos la guía se abre desde una dirección web propia, se instala en el teléfono con el ícono del casco, funciona sin internet y se actualiza sola cuando hay conexión.
 
 ## Publicar gratis con GitHub Pages (una sola vez)
 1. Crea una cuenta en https://github.com (si no tienes).
-2. Toca **New repository**. Nombre: `guia-taller`. Déjalo **Public** y crea el repositorio.
+2. Toca **New repository**. Nombre: `herramienta`. Déjalo **Public** y crea el repositorio.
    (Es público: no pongas datos privados dentro de los archivos. Tus registros NO van aquí, se guardan solo en tu teléfono.)
 3. Toca **uploading an existing file** y sube TODOS los archivos de esta carpeta: index.html, sw.js, manifest.webmanifest y los tres iconos .png. Confirma con **Commit changes**.
 4. Ve a **Settings → Pages**. En *Branch* elige `main` y carpeta `/ (root)`. Guarda.
-5. En uno o dos minutos aparece tu dirección: `https://TU-USUARIO.github.io/guia-taller/`
+5. En uno o dos minutos aparece tu dirección: `https://TU-USUARIO.github.io/herramienta/`
 
 ## Instalar en el teléfono
 - **Android (Chrome):** abre la dirección, espera el aviso "Instalar" o usa el menú ⋮ → **Instalar app**.
