@@ -1,4 +1,4 @@
-# Herramienta · instalar como app (versión 6.3)
+# Guía del taller · instalar como app (versión 4.7)
 
 Con estos archivos la guía se abre desde una dirección web propia, se instala en el teléfono con el ícono del casco, funciona sin internet y se actualiza sola cuando hay conexión.
 
