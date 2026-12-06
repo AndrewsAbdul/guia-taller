@@ -52,6 +52,18 @@ h2.vt{font-family:var(--display);font-weight:700;font-size:1.5rem;margin:.2rem 0
 .lcd{display:inline-block;background:var(--lcd);color:var(--lcd-ink);font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1;padding:.32rem .6rem .28rem;border-radius:4px;border:2px solid rgba(0,0,0,.35);box-shadow:inset 0 2px 0 rgba(0,0,0,.18);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .lcd.sm{font-size:1.05rem;padding:.24rem .5rem .2rem}
 summary .lcd{white-space:nowrap}
+.out:has(>.lcd){display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;align-items:stretch}
+.out:has(>.lcd)>:not(.lcd){grid-column:1/-1}
+.out .lcd{display:flex;flex-direction:column;gap:.2rem;background:#0a1a10;border:1px solid #1f4a2c;box-shadow:none;border-radius:12px;padding:.55rem .75rem .5rem;color:#5dff8a;font-size:1rem;line-height:1.1;letter-spacing:.02em;white-space:normal;text-align:left;text-shadow:0 0 8px rgba(93,255,138,.25)}
+.out .lcd.sm{padding:.55rem .75rem .5rem}
+.out .lcd.lr{flex-direction:column-reverse}
+.out .lcd .lk,.out .lcd[data-l]::before{font:600 .66rem var(--body);letter-spacing:.06em;color:#7fb28d;line-height:1.15;text-shadow:none}
+.out .lcd .lk.up,.out .lcd[data-l]::before{text-transform:uppercase}
+.out .lcd[data-l]::before{content:attr(data-l)}
+.out .lcd .lv{font-size:1.5rem;font-weight:700;overflow-wrap:anywhere}
+.out .lcd.sm .lv{font-size:1.15rem}
+
+.out .lcd .lk .cl{display:none}
 
 details.item{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 .6rem}
 details.item>summary{list-style:none;cursor:pointer;padding:.75rem .85rem;display:flex;gap:.6rem;align-items:center;justify-content:space-between;min-height:3.25rem}
@@ -1841,7 +1853,26 @@ function bind(ids, fn){
   });
 }
 function verdict(cls, txt){ return '<div class="verdict '+cls+'">'+txt+'</div>'; }
-function lcd(t, sm){ return '<span class="lcd'+(sm?' sm':'')+'">'+t+'</span>'; }
+/* v7.0 · etiquetas de resultado: etiqueta arriba, valor grande */
+const LCD_STOP=new Set(['de','del','al','a','en','con','por','que','y','para','es','la','el','los','las','años','año','días','hora','veces','si','sin','o']);
+const LCD_FB=[[/kWh|MWh|\bWh\b/,'Energía'],[/kvar|kVA|\bkW\b|\bMW\b|\bW\b|\bHP\b|\bCV\b|BTU\/h/,'Potencia'],[/\b[kmM]?V\b/,'Tensión'],[/\b[kmM]?A\b/,'Corriente'],[/\bHz\b/,'Frecuencia'],[/Ω/,'Resistencia'],[/°C|°F/,'Temperatura'],[/\b(bar|psi|kPa|MPa|Pa)\b/,'Presión'],[/m³\/h|L\/min|l\/min|L\/s|gpm/,'Caudal'],[/rpm/,'Velocidad'],[/N·m|lb·ft|kgf·m/,'Par'],[/mm²|AWG/,'Sección'],[/%/,'Porcentaje'],[/µF|nF|\bF\b/,'Capacidad'],[/\b(mm|cm|km|m)\b/,'Longitud'],[/\b(ms|min|s|h)\b/,'Tiempo']];
+function lcdSplit(t){
+  const s=String(t).trim(); let m;
+  if((m=s.match(/^(.*?[^\s:=]):\s+(.+)$/))&&/[A-Za-zÁ-ú%]/.test(m[1])&&/\d/.test(m[2])) return {l:m[1],v:m[2],a:0,sp:':'};
+  if((m=s.match(/^([^=<>≤≥≈]*?[A-Za-zÁ-úλΔΩ][^=<>≤≥≈]*?)\s=\s(.+)$/))&&/\d/.test(m[2])) return {l:m[1],v:m[2],a:0,sp:' ='};
+  const tk=s.split(/\s+/), isNum=x=>/^[+\-−≥≤<>≈~±×]?\d[\d.,]*(°|%)?$/.test(x), isSym=x=>/^[≥≤<>≈~±×=+\-−]$/.test(x);
+  let i=tk.findIndex(isNum);
+  if(i>0){ let j=i; while(j>0&&isSym(tk[j-1])) j--; const l=tk.slice(0,j).join(' ').replace(/\s*[:=]$/,''); if(/[A-Za-zÁ-ú]{2}/.test(l)) return {l:l,v:tk.slice(j).join(' '),a:0}; }
+  if(i===0){ let k=1; while(k<tk.length){ const x=tk[k]; const unit=!LCD_STOP.has(x.toLowerCase())&&(/[^A-Za-zÁ-úñÑ]/.test(x)||(x.length<=4&&!/^[a-zñ]{4}$/.test(x))); if(!unit||x.startsWith('(')) break; k++; }
+    const l=tk.slice(k).join(' ').replace(/^\(|\)$/g,''); if(l&&/[A-Za-zÁ-ú0-9]/.test(l)&&k<tk.length) return {l:l,v:tk.slice(0,k).join(' '),a:1}; }
+  let fb=''; for(const [re,n] of LCD_FB) if(re.test(s)){fb=n;break;}
+  return {l:'',v:s,a:0,fb:(s.indexOf(' · ')<0&&fb)||'Resultado'};
+}
+const lcdK=(l,sp)=>'<span class="lk'+(/[a-zñáéíóú][A-Z]|\d|[²³°Ωµ]/.test(l)?'':' up')+'">'+l+(sp?'<i class="cl">'+sp+'</i>':'')+'</span>';
+function lcd(t, sm){ const p=lcdSplit(t), c='lcd'+(sm?' sm':'');
+  if(!p.l) return '<span class="'+c+'" data-l="'+p.fb+'"><span class="lv">'+p.v+'</span></span>';
+  return p.a?'<span class="'+c+' lr"><span class="lv">'+p.v+'</span> '+lcdK(p.l)+'</span>':'<span class="'+c+'">'+lcdK(p.l,p.sp)+' <span class="lv">'+p.v+'</span></span>'; }
+
 const TXT_FLD=/^pf_(sol|prov|fecha|ubic|medio|tol)$/;
 function fld(id,label,value,ph,full,extra){
   const tu=/\(°C\)/.test(label);
@@ -7774,7 +7805,7 @@ function vMantExp(v){
 
 
 /* ---------------- VERSIÓN DE LA GUÍA ---------------- */
-const APP_VER = '7.0';
+const APP_VER = '7.1';
 const APP_FECHA = '2026-12-03';
 const fechaCorta = iso => { const p=String(iso).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso; };
 function appVerHTML(){
@@ -7782,6 +7813,8 @@ function appVerHTML(){
 }
 const rdFoot = () => '<p class="rd-foot">Generado con la Herramienta · versión '+APP_VER+' · '+fechaCorta(APP_FECHA)+'</p>';
 const CAMBIOS = [
+ {t:'Versión 7.1', lcd:'Resultados en tarjetas',
+  pasos:['Todos los resultados de las calculadoras se muestran como tarjetas oscuras: etiqueta arriba y valor grande debajo, igual en toda la app.','Los resultados sin etiqueta propia reciben una según su unidad (Tensión, Corriente, Potencia, etc.) o «Resultado».']},
  {t:'Versión 7.0', lcd:'Señales analógicas',
   pasos:['Nueva calculadora «Señal analógica ↔ % del rango»: 4–20 mA, 0–20 mA, 0–10 V, 1–5 V y 0–5 V; da el porcentaje, el valor del proceso, las equivalencias en los otros tipos de señal y las cuentas del módulo.','En 4–20 mA avisa de falla bajo 3,6 mA o sobre 21 mA (NAMUR NE43).','Nueva calculadora «Salida analógica: % a señal» para PLC y variadores.','Ambas con escala gráfica, «Cómo se calcula» y errores típicos; dos fórmulas nuevas en la lista de Fórmulas.']},
  {t:'Versión 6.9', lcd:'Desbalance de corriente',
@@ -21150,7 +21183,7 @@ XC('p','Instrumentación','Señal analógica ↔ % del rango','Elige el tipo de 
   else return null;
   const val=ok?mn+p/100*(mx-mn):NaN, uu=u?' '+u:'';
   if(ok&&src!=='v') st.push(SS('Valor del proceso','Valor = Vmín + % / 100 × (Vmáx − Vmín)','Valor = '+xn(mn)+' + '+xp(p)+' / 100 × ('+xn(mx)+' − '+xn(mn)+')','Valor = '+xn(val)+uu));
-  const r=[fm(p,1)+' %']; if(ok) r.push(fm(val,2)+uu); r.push(sigTxt(t,x)); const e=equiv(t,p); e.r.forEach(z=>r.push(z)); e.st.forEach(z=>st.push(z));
+  const r=['Porcentaje del rango '+fm(p,1)+' %']; if(ok) r.push('Valor del proceso '+fm(val,2)+uu); r.push('Señal medida '+sigTxt(t,x)); const e=equiv(t,p); e.r.forEach(z=>r.push(z)); e.st.forEach(z=>st.push(z));
   let vd, falla=false;
   if(t[0]==='420'){ st.push(SS('Zona de falla (NAMUR NE43)','Falla si I < 3,6 mA o I > 21 mA','I = '+xn(x)+' mA',x<3.6?'Bajo 3,6 mA: falla':x>21?'Sobre 21 mA: falla':'Sin falla'));
     if(x<3.6){ falla=true; vd=['bad','Bajo 3,6 mA (NAMUR NE43): cable roto, transmisor sin alimentación o falla del sensor. No uses esta lectura. Revisa la tensión en bornes del transmisor, terminales flojos y polaridad.']; }
@@ -21169,7 +21202,7 @@ XC('p','Instrumentación','Salida analógica: % a señal','De la referencia (en 
   const x=sv(t,p), val=ok?mn+p/100*(mx-mn):NaN, uu=u?' '+u:'';
   if(ok&&isFinite(pc)) st.push(SS('Valor de la referencia','Valor = Vmín + % / 100 × (Vmáx − Vmín)','Valor = '+xn(mn)+' + '+xp(p)+' / 100 × ('+xn(mx)+' − '+xn(mn)+')','Valor = '+xn(val)+uu));
   st.push(SS('Señal de salida','S = Smín + % / 100 × (Smáx − Smín)','S = '+xn(t[2])+' + '+xp(p)+' / 100 × ('+xn(t[3])+' − '+xn(t[2])+')','S = '+sigTxt(t,x)));
-  const r=[]; if(ok) r.push(fm(val,2)+uu); r.push(sigTxt(t,x)); if(ok) r.unshift(fm(p,1)+' %'); const e=equiv(t,p); e.r.forEach(z=>r.push(z)); e.st.forEach(z=>st.push(z));
+  const r=[]; if(ok) r.push('Valor '+fm(val,2)+uu); r.push('Señal de salida '+sigTxt(t,x)); if(ok) r.unshift('Referencia '+fm(p,1)+' %'); const e=equiv(t,p); e.r.forEach(z=>r.push(z)); e.st.forEach(z=>st.push(z));
   const vd=(p<0||p>100)?['warn','La referencia está fuera de 0 a 100 %: la salida no puede dar esa señal y se limitará.']:['ok','Dentro del rango de la salida ('+t[1]+').'];
   return {r:r,vd:vd,ch:escala(t,Math.max(t[2],Math.min(t[3],x)),false),st:st}; },
  {ic:['→mA','o'],err:['Dejar la entrada del variador en 0–10 V cuando la salida del PLC es en mA.','No cambiar el parámetro o el puente del tipo de señal (tensión o corriente).','Escalar con 0 mA como inicio en un 4–20 mA.']});

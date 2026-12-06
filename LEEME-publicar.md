@@ -1,4 +1,4 @@
-# Herramienta · instalar como app (versión 7.0)
+# Herramienta · instalar como app (versión 7.1)
 
 Con estos archivos la guía se abre desde una dirección web propia, se instala en el teléfono con el ícono del casco, funciona sin internet y se actualiza sola cuando hay conexión.
 
