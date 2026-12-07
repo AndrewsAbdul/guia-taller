@@ -1127,6 +1127,33 @@ details.item.hubi>summary::after{font-size:1.15rem!important}
 details.item.hubi[open]>summary{padding:.45rem .7rem!important}
 #hb_l h3.sec{font-size:.68rem!important;margin:.6rem 0 .3rem!important}
 html.dk #hb_g.qk{max-width:22rem}
+/* ===== Estilo Terminal (tonos y efectos de la app Oro) ===== */
+html.terminal{--bg:#0d0e13;--surface:#101822;--ink:#e8ecf2;--muted:#9aa4b2;--line:#1d2330;--navy:#0e1a26;--on-navy:#e8ecf2;--yellow:#e2bd62;--blue:#4aa3f0;--danger:#f07065;--ok:#4cd08b;--warn:#e2bd62;--focus:#4aa3f0;--teal:#4aa3f0;--tc1:#0e1a26;--tc2:#0d111a;--tg:rgba(74,163,240,.06);--tb:#1d2735;--tgold:#e2bd62;--tgold2:#c9a13f}
+html.terminal[data-theme="dark"]{--bg:#0d0e13;--surface:#101822;--ink:#e8ecf2;--muted:#9aa4b2;--line:#1d2330;--navy:#0e1a26;--on-navy:#e8ecf2;--yellow:#e2bd62;--blue:#4aa3f0;--danger:#f07065;--ok:#4cd08b;--warn:#e2bd62;--focus:#4aa3f0;--teal:#4aa3f0;--tc1:#0e1a26;--tc2:#0d111a;--tg:rgba(74,163,240,.06);--tb:#1d2735;--tgold:#e2bd62;--tgold2:#c9a13f}
+@media (prefers-color-scheme: light){html.terminal:not([data-theme="dark"]){--bg:#eef1f6;--surface:#fff;--ink:#1a2230;--muted:#515d6e;--line:rgba(40,60,90,.18);--navy:#1c2a40;--on-navy:#f2f5fa;--yellow:#8f5a08;--blue:#1a68ad;--danger:#b3261e;--ok:#16794a;--warn:#8a5a00;--focus:#1a68ad;--teal:#1a68ad;--tc1:#fff;--tc2:#f1f5f9;--tg:rgba(26,104,173,.07);--tb:rgba(40,60,90,.16);--tgold:#e2bd62;--tgold2:#c9a13f}}
+html.terminal[data-theme="light"]{--bg:#eef1f6;--surface:#fff;--ink:#1a2230;--muted:#515d6e;--line:rgba(40,60,90,.18);--navy:#1c2a40;--on-navy:#f2f5fa;--yellow:#8f5a08;--blue:#1a68ad;--danger:#b3261e;--ok:#16794a;--warn:#8a5a00;--focus:#1a68ad;--teal:#1a68ad;--tc1:#fff;--tc2:#f1f5f9;--tg:rgba(26,104,173,.07);--tb:rgba(40,60,90,.16);--tgold:#e2bd62;--tgold2:#c9a13f}
+html.terminal.moderno body{background:radial-gradient(110% 40% at 50% 14%,color-mix(in srgb,var(--teal) 9%,var(--bg)) 0%,var(--bg) 60%) fixed var(--bg)}
+html.terminal.moderno header.top{background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);color:var(--ink);box-shadow:none}
+html.terminal.moderno header.top h1,html.terminal.moderno header.top .ibtn{color:var(--ink)}
+html.terminal.moderno header.top .ibtn{border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--ink) 9%,var(--bg)),color-mix(in srgb,var(--ink) 2%,var(--bg)))}
+html.terminal.moderno .tile,html.terminal.moderno .mini,html.terminal.moderno .lam-gc,html.terminal.moderno details.item,html.terminal.moderno .lam-cc,html.terminal.moderno .lam-p,html.terminal.moderno .res,html.terminal.moderno .qrbox,html.terminal.moderno .nh-pend,html.terminal.moderno .nh-qa button,html.terminal.moderno .nh-search,html.terminal.moderno .pp{background:radial-gradient(95% 70% at 40% 0%,var(--tg),transparent 70%),linear-gradient(170deg,var(--tc1),var(--tc2));border:1px solid var(--tb);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+html.terminal.moderno .pp{border:1px solid color-mix(in srgb,var(--tgold) 55%,transparent);box-shadow:0 0 8px rgba(226,189,98,.08),inset 0 1px 0 rgba(255,255,255,.05)}
+html.terminal.moderno .nh-qa button span,html.terminal.moderno .tile .ti,html.terminal.moderno .mini-i{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal);box-shadow:0 0 6px color-mix(in srgb,var(--teal) 14%,transparent)}
+html.terminal.moderno .tile::after{background:var(--teal);opacity:.05}
+html.terminal.moderno details.item[open]>summary{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 34%,#14202e),#162231)!important;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--teal) 35%,transparent)}
+html.terminal.moderno details.item[open]>summary::after{color:var(--teal)}
+html.terminal.moderno .nh-hero,html.terminal.moderno .modband,html.terminal.moderno .hero{border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);background:radial-gradient(90% 120% at 15% 0%,color-mix(in srgb,var(--teal) 24%,transparent),transparent 70%),linear-gradient(160deg,#10243a,#0d111a);box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 10px color-mix(in srgb,var(--teal) 8%,transparent)}
+html.terminal.moderno .nh-hero h2{background:linear-gradient(90deg,#f0cf7a,var(--tgold) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px rgba(226,189,98,.15))}
+html.terminal.moderno .nh-cont{background:color-mix(in srgb,var(--teal) 14%,rgba(255,255,255,.06));border:1px solid color-mix(in srgb,var(--teal) 40%,transparent)}
+html.terminal.moderno .nh-ci,html.terminal.moderno .mb-num,html.terminal.moderno .hb-y,html.terminal.moderno .lam-n,html.terminal.moderno .lam-gn{background:linear-gradient(135deg,#e8c56d,#c9a13f);color:#1a1405;box-shadow:0 0 7px rgba(226,189,98,.2)}
+html.terminal.moderno .btn.pri{background:linear-gradient(135deg,#3b9bf0,#2272c9);color:#fff;border-bottom:0;box-shadow:0 6px 16px rgba(47,143,224,.32)}
+html.terminal.moderno .subs button[aria-current="true"],html.terminal.moderno .qk-b[aria-pressed=true]{background:color-mix(in srgb,var(--teal) 20%,transparent);color:var(--teal);border:1px solid var(--teal);box-shadow:0 0 6px color-mix(in srgb,var(--teal) 14%,transparent)}
+html.terminal.moderno .dock{background:color-mix(in srgb,var(--bg) 70%,#000);border:1px solid var(--tb);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.terminal.moderno .dock button[aria-current="page"]{color:var(--teal)}
+html.terminal.moderno .dock button[aria-current="page"] .dk-i{background:linear-gradient(135deg,#4aa3f0,#2f7fd0);color:#04121f;box-shadow:0 0 7px rgba(74,163,240,.22)}
+html.terminal.moderno .lam-hd,html.terminal.moderno .lam-ft,html.terminal.moderno .dr-head{background:linear-gradient(135deg,#12304f,#0e1a26)}
+html.terminal.moderno .lam-ph,html.terminal.moderno .lam-tip{background:color-mix(in srgb,var(--teal) 10%,transparent);border-color:color-mix(in srgb,var(--teal) 30%,transparent)}
+html.terminal.moderno .lam-t th,html.terminal.moderno #view th{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
 </style>
 <style>
 /* v3.1 · módulo Cotización */
@@ -7805,7 +7832,7 @@ function vMantExp(v){
 
 
 /* ---------------- VERSIÓN DE LA GUÍA ---------------- */
-const APP_VER = '7.1';
+const APP_VER = '7.2';
 const APP_FECHA = '2026-12-03';
 const fechaCorta = iso => { const p=String(iso).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso; };
 function appVerHTML(){
@@ -7813,6 +7840,8 @@ function appVerHTML(){
 }
 const rdFoot = () => '<p class="rd-foot">Generado con la Herramienta · versión '+APP_VER+' · '+fechaCorta(APP_FECHA)+'</p>';
 const CAMBIOS = [
+ {t:'Versión 7.2', lcd:'Estilo Terminal',
+  pasos:['Nuevo estilo visual «Terminal» con los tonos de la app Oro: fondo casi negro, tarjetas azul marino, acento azul y detalles dorados con brillo suave.','Se elige en Ajustes › Aspecto, junto a Clásico y Moderno, y funciona en modo oscuro y claro.']},
  {t:'Versión 7.1', lcd:'Resultados en tarjetas',
   pasos:['Todos los resultados de las calculadoras se muestran como tarjetas oscuras: etiqueta arriba y valor grande debajo, igual en toda la app.','Los resultados sin etiqueta propia reciben una según su unidad (Tensión, Corriente, Potencia, etc.) o «Resultado».']},
  {t:'Versión 7.0', lcd:'Señales analógicas',
@@ -11718,7 +11747,7 @@ function logoEventos(v,redibuja){
 
 /* ===== Navegación mejorada: índice, atrás, favoritos, lectura ===== */
 const KEY_FAV='taller-fav-v1', KEY_ULT='taller-ult-v1', KEY_UI='taller-ui-v1';
-let IDXPEND=null, FAV=[], ULT={}, UI={fs:100,campo:false,est:'moderno'}, SCR={};
+let IDXPEND=null, FAV=[], ULT={}, UI={fs:100,campo:false,est:'terminal'}, SCR={};
 function cargarFav(){ try{ const a=JSON.parse(localStorage.getItem(KEY_FAV)||'[]'); if(Array.isArray(a)) FAV=a.filter(x=>x&&MODS[x.mod]); }catch(e){} try{ const o=JSON.parse(localStorage.getItem(KEY_ULT)||'{}'); if(o&&typeof o==='object') ULT=o; }catch(e){} try{ const u=JSON.parse(localStorage.getItem(KEY_UI)||'null'); if(u) UI=Object.assign(UI,u); }catch(e){} }
 function guardaFav(){ try{ localStorage.setItem(KEY_FAV,JSON.stringify(FAV)); }catch(e){} }
 function guardaUlt(){ try{ localStorage.setItem(KEY_ULT,JSON.stringify(ULT)); }catch(e){} }
@@ -11769,13 +11798,13 @@ function iniNav(){
     if(e.target.closest('[data-idx]')){ abreIdx(); }
   });
 }
-function aplicaUi(){ document.documentElement.style.fontSize=(UI.fs||100)+'%'; document.documentElement.classList.toggle('campo',!!UI.campo); document.documentElement.classList.toggle('moderno',UI.est==='moderno'); try{ actualizaMetaColor(); }catch(e){} }
+function aplicaUi(){ document.documentElement.style.fontSize=(UI.fs||100)+'%'; document.documentElement.classList.toggle('campo',!!UI.campo); document.documentElement.classList.toggle('moderno',UI.est==='moderno'||UI.est==='terminal'); document.documentElement.classList.toggle('terminal',UI.est==='terminal'); try{ actualizaMetaColor(); }catch(e){} }
 function uiHTML(){
-  return '<p class="note" style="margin:0 0 .5rem">Tamaño de letra: '+UI.fs+'%. El modo campo agranda botones y aumenta el contraste para usar con guantes, con sol o a una mano.</p><div class="row" style="margin:0;gap:.4rem"><button class="btn sec" type="button" data-ui="-">A−</button><button class="btn sec" type="button" data-ui="+">A+</button><button class="btn sec" type="button" data-ui="0">100%</button><button class="btn '+(UI.campo?'pri':'sec')+'" type="button" data-ui="campo">Modo campo: '+(UI.campo?'Activado':'Apagado')+'</button></div><p class="note" style="margin:.7rem 0 .4rem">Estilo visual de la guía:</p><div class="row" style="margin:0;gap:.4rem"><button class="btn '+(UI.est==='moderno'?'sec':'pri')+'" type="button" data-ui="clasico" data-sel="'+(UI.est==='moderno'?0:1)+'">Clásico</button><button class="btn '+(UI.est==='moderno'?'pri':'sec')+'" type="button" data-ui="moderno" data-sel="'+(UI.est==='moderno'?1:0)+'">Moderno</button></div>';
+  return '<p class="note" style="margin:0 0 .5rem">Tamaño de letra: '+UI.fs+'%. El modo campo agranda botones y aumenta el contraste para usar con guantes, con sol o a una mano.</p><div class="row" style="margin:0;gap:.4rem"><button class="btn sec" type="button" data-ui="-">A−</button><button class="btn sec" type="button" data-ui="+">A+</button><button class="btn sec" type="button" data-ui="0">100%</button><button class="btn '+(UI.campo?'pri':'sec')+'" type="button" data-ui="campo">Modo campo: '+(UI.campo?'Activado':'Apagado')+'</button></div><p class="note" style="margin:.7rem 0 .4rem">Estilo visual de la guía:</p><div class="row" style="margin:0;gap:.4rem">'+[['clasico','Clásico'],['moderno','Moderno'],['terminal','Terminal']].map(x=>'<button class="btn '+(UI.est===x[0]?'pri':'sec')+'" type="button" data-ui="'+x[0]+'" data-sel="'+(UI.est===x[0]?1:0)+'">'+x[1]+'</button>').join('')+'</div>';
 }
 function uiEventos(v,redibuja){
   v.querySelectorAll('[data-ui]').forEach(b=>b.addEventListener('click',()=>{ const a=b.getAttribute('data-ui');
-    if(a==='-') UI.fs=Math.max(85,UI.fs-5); else if(a==='+') UI.fs=Math.min(140,UI.fs+5); else if(a==='0') UI.fs=100; else if(a==='clasico'||a==='moderno') UI.est=a; else UI.campo=!UI.campo;
+    if(a==='-') UI.fs=Math.max(85,UI.fs-5); else if(a==='+') UI.fs=Math.min(140,UI.fs+5); else if(a==='0') UI.fs=100; else if(a==='clasico'||a==='moderno'||a==='terminal') UI.est=a; else UI.campo=!UI.campo;
     guardaUi(); aplicaUi(); redibuja(); }));
 }
 
@@ -11981,7 +12010,7 @@ lam('ext','01','EXTRUSIÓN DE PVC','Línea y variables principales',[
 ],'Cambia una variable a la vez y espera a que el proceso se estabilice.',LT.ext);
 
 function homeModerno(v){
-  if(UI.est!=='moderno') return;
+  if(UI.est!=='moderno'&&UI.est!=='terminal') return;
   const hero=v.querySelector('.hero'); if(!hero||v.querySelector('.mh-search')) return;
   const b=document.createElement('button'); b.type='button'; b.className='mh-search'; b.setAttribute('data-go','buscar');
   b.innerHTML=ico('search')+'<span>'+esc(L('Buscar fallas, láminas, cálculos…','Search faults, sheets, calculations…'))+'</span>';
