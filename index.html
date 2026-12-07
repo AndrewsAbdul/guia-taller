@@ -879,8 +879,6 @@ html[data-theme="dark"] .btn[data-sel="1"]{color:#06121D!important}
 :root{--l1:#1E9E6A;--l2:#E0861B;--l3:#6C5BD6;--l4:#D13F52;--n1:#127A50;--n2:#A85A00;--n3:#5646BF;--n4:#B02A40;--lb0:#FFE9C7;--lb1:#D8F0E2;--lb2:#FBD9D6;--lb3:#E4DCF7;--lb4:#D6EAFB;--lb5:#FFF1C9}
 html[data-theme="dark"]{--l1:#3DD598;--l2:#FFB04A;--l3:#9C8CFF;--l4:#FF6B7D;--n1:#3DD598;--n2:#FFB04A;--n3:#A99CFF;--n4:#FF8392;--lb0:#ffffff1a;--lb1:#ffffff1a;--lb2:#ffffff1a;--lb3:#ffffff1a;--lb4:#ffffff1a;--lb5:#ffffff1a}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]){--l1:#3DD598;--l2:#FFB04A;--l3:#9C8CFF;--l4:#FF6B7D;--n1:#3DD598;--n2:#FFB04A;--n3:#A99CFF;--n4:#FF8392;--lb0:#ffffff1a;--lb1:#ffffff1a;--lb2:#ffffff1a;--lb3:#ffffff1a;--lb4:#ffffff1a;--lb5:#ffffff1a}}
-:root[data-pal="forest"]{--l1:#7BC043;--l3:#3F7FD9;--n1:#4A8A1B;--n3:#2D62B3}
-:root[data-pal="forest"][data-theme="dark"]{--l1:#9BE060;--l3:#79A9FF;--n1:#9BE060;--n3:#8DB5FF}
 .lnd{border-radius:16px;padding:.9rem;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--navy) 100%,#fff 8%),var(--navy));border-bottom:4px solid var(--yellow)}
 .lnd-h{display:flex;gap:.75rem;align-items:center}
 .lnd-n{flex:none;width:3rem;height:3rem;border-radius:12px;background:var(--yellow);color:#1A1200;display:grid;place-items:center;font:800 1.35rem/1 var(--display)}
@@ -7832,7 +7830,7 @@ function vMantExp(v){
 
 
 /* ---------------- VERSIÓN DE LA GUÍA ---------------- */
-const APP_VER = '7.2';
+const APP_VER = '7.3';
 const APP_FECHA = '2026-12-03';
 const fechaCorta = iso => { const p=String(iso).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso; };
 function appVerHTML(){
@@ -7840,6 +7838,8 @@ function appVerHTML(){
 }
 const rdFoot = () => '<p class="rd-foot">Generado con la Herramienta · versión '+APP_VER+' · '+fechaCorta(APP_FECHA)+'</p>';
 const CAMBIOS = [
+ {t:'Versión 7.3', lcd:'Paletas simplificadas',
+  pasos:['Quedan tres paletas de color: Industrial, Acero y oro y Noche azul. Si tenías otra elegida, la app vuelve a Industrial.']},
  {t:'Versión 7.2', lcd:'Estilo Terminal',
   pasos:['Nuevo estilo visual «Terminal» con los tonos de la app Oro: fondo casi negro, tarjetas azul marino, acento azul y detalles dorados con brillo suave.','Se elige en Ajustes › Aspecto, junto a Clásico y Moderno, y funciona en modo oscuro y claro.']},
  {t:'Versión 7.1', lcd:'Resultados en tarjetas',
@@ -11748,7 +11748,7 @@ function logoEventos(v,redibuja){
 /* ===== Navegación mejorada: índice, atrás, favoritos, lectura ===== */
 const KEY_FAV='taller-fav-v1', KEY_ULT='taller-ult-v1', KEY_UI='taller-ui-v1';
 let IDXPEND=null, FAV=[], ULT={}, UI={fs:100,campo:false,est:'terminal'}, SCR={};
-function cargarFav(){ try{ const a=JSON.parse(localStorage.getItem(KEY_FAV)||'[]'); if(Array.isArray(a)) FAV=a.filter(x=>x&&MODS[x.mod]); }catch(e){} try{ const o=JSON.parse(localStorage.getItem(KEY_ULT)||'{}'); if(o&&typeof o==='object') ULT=o; }catch(e){} try{ const u=JSON.parse(localStorage.getItem(KEY_UI)||'null'); if(u) UI=Object.assign(UI,u); }catch(e){} }
+function cargarFav(){ try{ const a=JSON.parse(localStorage.getItem(KEY_FAV)||'[]'); if(Array.isArray(a)) FAV=a.filter(x=>x&&MODS[x.mod]); }catch(e){} try{ const o=JSON.parse(localStorage.getItem(KEY_ULT)||'{}'); if(o&&typeof o==='object') ULT=o; }catch(e){} try{ const u=JSON.parse(localStorage.getItem(KEY_UI)||'null'); if(u) UI=Object.assign(UI,u); if(!UI.v73){ UI.est='terminal'; UI.v73=1; guardaUi(); } }catch(e){} }
 function guardaFav(){ try{ localStorage.setItem(KEY_FAV,JSON.stringify(FAV)); }catch(e){} }
 function guardaUlt(){ try{ localStorage.setItem(KEY_ULT,JSON.stringify(ULT)); }catch(e){} }
 function guardaUi(){ try{ localStorage.setItem(KEY_UI,JSON.stringify(UI)); }catch(e){} }
@@ -17798,52 +17798,12 @@ function respaldoAvisoHTML(){
 /* ---- temas de color ---- */
 const PALS={
   industrial:{n:['Industrial','Industrial'],sw:['#153A5B','#F2C94C','#1F5F8F','#EBF0F5']},
-  ocean:{n:['Océano','Ocean'],sw:['#0B4F6C','#5BC0EB','#0B6E99','#E8F3F8'],
-    l:{bg:'#E8F3F8',sf:'#FFFFFF',ln:'#BFD8E4',nv:'#0B4F6C',bl:'#0B6E99',ac:'#5BC0EB'},
-    d:{bg:'#08171F',sf:'#0F2530',ln:'#1F3D4B',nv:'#06303F',bl:'#6CC4E8',ac:'#5BC0EB'}},
-  forest:{n:['Bosque','Forest'],sw:['#1E4D2B','#E9C46A','#2F7D4F','#EAF2EA'],
-    l:{bg:'#EAF2EA',sf:'#FFFFFF',ln:'#C3D5C3',nv:'#1E4D2B',bl:'#2D794C',ac:'#E9C46A'},
-    d:{bg:'#0C150E',sf:'#15221A',ln:'#26382B',nv:'#0F2D18',bl:'#7FD39A',ac:'#E9C46A'}},
-  sunset:{n:['Atardecer','Sunset'],sw:['#8A3B12','#FFC857','#C2571A','#FAF0E6'],
-    l:{bg:'#FAF0E6',sf:'#FFFFFF',ln:'#E3CDB8',nv:'#8A3B12',bl:'#B34A10',ac:'#FFC857'},
-    d:{bg:'#1A110B',sf:'#261A12',ln:'#44301F',nv:'#4A1F08',bl:'#FFA866',ac:'#FFC857'}},
-  graphite:{n:['Grafito','Graphite'],sw:['#2B2F36','#8FA3B8','#3F5870','#EDEEF0'],
-    l:{bg:'#EDEEF0',sf:'#FFFFFF',ln:'#CDD0D5',nv:'#2B2F36',bl:'#3F5870',ac:'#8FA3B8'},
-    d:{bg:'#101214',sf:'#1A1D21',ln:'#2D3238',nv:'#0B0C0E',bl:'#A9BCD0',ac:'#8FA3B8'}},
-  wine:{n:['Vino','Wine'],sw:['#6B1D3A','#F2B8C6','#9B2C54','#F7ECEF'],
-    l:{bg:'#F7ECEF',sf:'#FFFFFF',ln:'#E0C6CD',nv:'#6B1D3A',bl:'#9B2C54',ac:'#F2B8C6'},
-    d:{bg:'#190C11',sf:'#26141B',ln:'#432531',nv:'#3C0E21',bl:'#F08CAD',ac:'#F2B8C6'}},
-  violet:{n:['Violeta','Violet'],sw:['#3F2A7A','#C9B6FF','#5B3FC4','#EFECF8'],
-    l:{bg:'#EFECF8',sf:'#FFFFFF',ln:'#D0C9E8',nv:'#3F2A7A',bl:'#5B3FC4',ac:'#C9B6FF'},
-    d:{bg:'#110E1C',sf:'#1B1730',ln:'#322B52',nv:'#231656',bl:'#B7A3FF',ac:'#C9B6FF'}},
-  sky:{n:['Azul cielo','Sky blue'],sw:['#0E4A7A','#FFD166','#1A7FD0','#E8F1FA'],
-    l:{bg:'#E8F1FA',sf:'#FFFFFF',ln:'#BFD3E6',nv:'#0E4A7A',bl:'#166FB7',ac:'#FFD166'},
-    d:{bg:'#0A121A',sf:'#111F2D',ln:'#243A52',nv:'#06243D',bl:'#8CC8FF',ac:'#FFD166'}},
-  teal:{n:['Turquesa','Teal'],sw:['#0B4F55','#F2C94C','#0E9488','#E8F4F3'],
-    l:{bg:'#E8F4F3',sf:'#FFFFFF',ln:'#BFDAD8',nv:'#0B4F55',bl:'#0B796F',ac:'#F2C94C'},
-    d:{bg:'#0A1718',sf:'#112527',ln:'#234347',nv:'#052C30',bl:'#6FE0D3',ac:'#F2C94C'}},
-  crimson:{n:['Rojo seguridad','Safety red'],sw:['#6B1C1C','#F2C94C','#B3261E','#F6ECEB'],
-    l:{bg:'#F6ECEB',sf:'#FFFFFF',ln:'#DEC5C2',nv:'#6B1C1C',bl:'#B3261E',ac:'#F2C94C'},
-    d:{bg:'#1A0F0F',sf:'#261616',ln:'#432626',nv:'#3A0F0F',bl:'#FF9C94',ac:'#F2C94C'}},
-  magenta:{n:['Magenta','Magenta'],sw:['#7A1F55','#FFD3E6','#C2417D','#F8ECF2'],
-    l:{bg:'#F8ECF2',sf:'#FFFFFF',ln:'#E2C5D4',nv:'#7A1F55',bl:'#B63D75',ac:'#FFD3E6'},
-    d:{bg:'#1A0E15',sf:'#26151E',ln:'#43263A',nv:'#3D0F2A',bl:'#FF9CC8',ac:'#FFD3E6'}},
-  copper:{n:['Cobre','Copper'],sw:['#5A3A22','#E8B070','#A8622D','#F4EDE6'],
-    l:{bg:'#F4EDE6',sf:'#FFFFFF',ln:'#DCCBBB',nv:'#5A3A22',bl:'#985928',ac:'#E8B070'},
-    d:{bg:'#16100B',sf:'#221813',ln:'#3D2D20',nv:'#2A190D',bl:'#E8A670',ac:'#E8B070'}},
-  lime:{n:['Verde lima','Lime'],sw:['#2F4A12','#D6E85A','#5E8C1E','#F0F5E6'],
-    l:{bg:'#F0F5E6',sf:'#FFFFFF',ln:'#CFDAB8',nv:'#2F4A12',bl:'#4F7619',ac:'#D6E85A'},
-    d:{bg:'#0E140A',sf:'#18220F',ln:'#2E4020',nv:'#162508',bl:'#B7E05A',ac:'#D6E85A'}},
   steel:{n:['Acero y oro','Steel and gold'],sw:['#1F2A3A','#E8B923','#33507A','#ECEFF3'],
     l:{bg:'#ECEFF3',sf:'#FFFFFF',ln:'#C8D0DB',nv:'#1F2A3A',bl:'#33507A',ac:'#E8B923'},
     d:{bg:'#0D1117',sf:'#161C25',ln:'#2A3342',nv:'#0C121B',bl:'#9DB8DE',ac:'#E8B923'}},
   night:{n:['Noche azul','Blue night'],sw:['#10223F','#7FD1FF','#2A5FBF','#E9EEF7'],
     l:{bg:'#E9EEF7',sf:'#FFFFFF',ln:'#C3CFE3',nv:'#10223F',bl:'#2A5FBF',ac:'#7FD1FF'},
-    d:{bg:'#070B14',sf:'#0F1626',ln:'#232F4A',nv:'#060C18',bl:'#8FB4FF',ac:'#7FD1FF'}},
-  contrast:{n:['Alto contraste','High contrast'],sw:['#000000','#FFD400','#0033CC','#FFFFFF'],
-    l:{bg:'#FFFFFF',sf:'#FFFFFF',ln:'#000000',nv:'#000000',bl:'#0033CC',ac:'#FFD400',ink:'#000000',mu:'#1F1F1F'},
-    d:{bg:'#000000',sf:'#0A0A0A',ln:'#FFFFFF',nv:'#000000',bl:'#7FB2FF',ac:'#FFD400',ink:'#FFFFFF',mu:'#E6E6E6'}}
-};
+    d:{bg:'#070B14',sf:'#0F1626',ln:'#232F4A',nv:'#060C18',bl:'#8FB4FF',ac:'#7FD1FF'}}};
 function palVars(o){ return '--bg:'+o.bg+';--surface:'+o.sf+';--line:'+o.ln+';--navy:'+o.nv+';--blue:'+o.bl+';--focus:'+o.bl+';--yellow:'+o.ac+(o.ink?';--ink:'+o.ink:'')+(o.mu?';--muted:'+o.mu:''); }
 function palCss(){
   let c='';
